@@ -1,0 +1,671 @@
+/* Josatronic Data Systems — compact technical case-study system */
+
+.cs-story--josatronic-data-systems {
+  --jds-ink: #07111f;
+  --jds-ink-2: #0b192a;
+  --jds-panel: #0e2033;
+  --jds-cyan: #14d9ff;
+  --jds-blue: #2f7dff;
+  --jds-line: #cbd5df;
+  --jds-line-dark: rgba(151, 205, 229, 0.2);
+  --jds-paper: #f3f7fa;
+  --jds-text: #172638;
+  --jds-muted: #5d6b79;
+  background: var(--jds-paper);
+  color: var(--jds-text);
+}
+
+.cs-story--josatronic-data-systems .container {
+  width: min(1180px, 92%);
+}
+
+.cs-story--josatronic-data-systems .cs-hero {
+  min-height: 440px;
+  padding: 42px 0 0;
+  align-items: flex-end;
+  isolation: isolate;
+  background: var(--jds-ink);
+  border-bottom: 1px solid var(--jds-cyan);
+}
+
+.cs-story--josatronic-data-systems .cs-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.23;
+  background-image:
+    linear-gradient(var(--jds-line-dark) 1px, transparent 1px),
+    linear-gradient(90deg, var(--jds-line-dark) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: linear-gradient(to right, #000 0%, transparent 78%);
+}
+
+.cs-story--josatronic-data-systems .cs-hero::after {
+  content: "JDS // GROWTH SYSTEM 01";
+  position: absolute;
+  top: 44px;
+  right: 4%;
+  z-index: 2;
+  color: rgba(202, 238, 249, 0.58);
+  font: 600 0.66rem/1.2 ui-monospace, SFMono-Regular, Consolas, monospace;
+  letter-spacing: 0.16em;
+}
+
+.cs-story--josatronic-data-systems .cs-hero__media {
+  z-index: -2;
+  left: 48%;
+}
+
+.cs-story--josatronic-data-systems .cs-hero__media img {
+  filter: grayscale(1) contrast(1.1) brightness(0.56);
+  object-position: center 28%;
+}
+
+.cs-story--josatronic-data-systems .cs-hero__overlay {
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(7, 17, 31, 1) 0%, rgba(7, 17, 31, 0.96) 42%, rgba(7, 17, 31, 0.45) 100%),
+    linear-gradient(0deg, rgba(7, 17, 31, 0.86), transparent 58%);
+}
+
+.cs-story--josatronic-data-systems .cs-hero__inner {
+  max-width: none;
+  padding-bottom: 0;
+}
+
+.cs-story--josatronic-data-systems .cs-breadcrumb {
+  margin-bottom: 24px;
+  color: #8da3b8;
+  font: 500 0.68rem/1.4 ui-monospace, SFMono-Regular, Consolas, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cs-story--josatronic-data-systems .cs-breadcrumb a {
+  color: #bed0de;
+}
+
+.cs-story--josatronic-data-systems .cs-breadcrumb a:hover {
+  color: var(--jds-cyan);
+  text-decoration: none;
+}
+
+.cs-story--josatronic-data-systems .cs-breadcrumb span[aria-hidden="true"] {
+  color: var(--jds-cyan);
+}
+
+.cs-story--josatronic-data-systems .cs-pill {
+  margin-bottom: 14px;
+  padding: 5px 9px;
+  border: 1px solid rgba(20, 217, 255, 0.48);
+  border-radius: 0;
+  background: rgba(20, 217, 255, 0.06);
+  color: var(--jds-cyan);
+  font: 700 0.66rem/1.2 ui-monospace, SFMono-Regular, Consolas, monospace;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.cs-story--josatronic-data-systems .cs-pill::before {
+  content: "[ ";
+}
+
+.cs-story--josatronic-data-systems .cs-pill::after {
+  content: " ]";
+}
+
+.cs-story--josatronic-data-systems .cs-hero h1 {
+  max-width: 700px;
+  margin-bottom: 8px;
+  color: #f6fbff;
+  font-size: clamp(2.35rem, 5vw, 4.35rem);
+  font-weight: 650;
+  line-height: 0.96;
+  letter-spacing: -0.055em;
+}
+
+.cs-story--josatronic-data-systems .cs-hero__subtitle {
+  color: #9fb3c4;
+  font: 500 0.8rem/1.5 ui-monospace, SFMono-Regular, Consolas, monospace;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.cs-story--josatronic-data-systems .cs-hero__metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  width: 100%;
+  margin: 34px 0 0;
+  border: 1px solid var(--jds-line-dark);
+  border-bottom: 0;
+  background: rgba(6, 18, 31, 0.9);
+}
+
+.cs-story--josatronic-data-systems .cs-hero__metrics li {
+  position: relative;
+  min-width: 0;
+  padding: 13px 18px 14px 42px;
+  border: 0;
+  border-right: 1px solid var(--jds-line-dark);
+  border-radius: 0;
+  background: transparent;
+}
+
+.cs-story--josatronic-data-systems .cs-hero__metrics li:last-child {
+  border-right: 0;
+}
+
+.cs-story--josatronic-data-systems .cs-hero__metrics li::before {
+  content: "";
+  position: absolute;
+  top: 20px;
+  left: 18px;
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--jds-cyan);
+  border-radius: 50%;
+  background: var(--jds-cyan);
+  box-shadow: 0 0 0 4px rgba(20, 217, 255, 0.09), 0 0 12px rgba(20, 217, 255, 0.55);
+}
+
+.cs-story--josatronic-data-systems .cs-hero__metrics strong {
+  color: #ecfbff;
+  font: 700 0.98rem/1.1 ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+.cs-story--josatronic-data-systems .cs-hero__metrics span {
+  color: #839aac;
+  font: 500 0.64rem/1.3 ui-monospace, SFMono-Regular, Consolas, monospace;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.cs-story--josatronic-data-systems .cs-section {
+  padding: 46px 0;
+}
+
+.cs-story--josatronic-data-systems .cs-layout {
+  grid-template-columns: minmax(0, 1fr) 286px;
+  gap: 18px;
+}
+
+.cs-story--josatronic-data-systems .cs-main {
+  gap: 0;
+  border-top: 1px solid var(--jds-line);
+  border-left: 1px solid var(--jds-line);
+}
+
+.cs-story--josatronic-data-systems .cs-block {
+  position: relative;
+  padding: 22px 24px 23px;
+  border: 0;
+  border-right: 1px solid var(--jds-line);
+  border-bottom: 1px solid var(--jds-line);
+  border-radius: 0;
+  background: rgba(255, 255, 255, 0.74);
+  box-shadow: none;
+}
+
+.cs-story--josatronic-data-systems .cs-block::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 7px;
+  height: 7px;
+  border-top: 1px solid var(--jds-blue);
+  border-left: 1px solid var(--jds-blue);
+}
+
+.cs-story--josatronic-data-systems .cs-block--accent {
+  background:
+    linear-gradient(90deg, rgba(20, 217, 255, 0.06), transparent 46%),
+    #e9f2f7;
+  border-color: var(--jds-line);
+}
+
+.cs-story--josatronic-data-systems .cs-block h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 10px;
+  color: var(--jds-ink);
+  font-size: clamp(1.2rem, 2vw, 1.45rem);
+  font-weight: 720;
+  letter-spacing: -0.025em;
+}
+
+.cs-story--josatronic-data-systems .cs-block h2::before {
+  content: "//";
+  color: var(--jds-blue);
+  font: 700 0.72rem/1 ui-monospace, SFMono-Regular, Consolas, monospace;
+  letter-spacing: -0.08em;
+}
+
+.cs-story--josatronic-data-systems .cs-block h3 {
+  margin-bottom: 9px;
+  color: #20364a;
+  font: 700 0.7rem/1.3 ui-monospace, SFMono-Regular, Consolas, monospace;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.cs-story--josatronic-data-systems .cs-block p {
+  color: var(--jds-muted);
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+.cs-story--josatronic-data-systems .cs-list {
+  padding-left: 0;
+  list-style: none;
+  color: var(--jds-muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.cs-story--josatronic-data-systems .cs-list li {
+  position: relative;
+  padding-left: 16px;
+}
+
+.cs-story--josatronic-data-systems .cs-list li + li {
+  margin-top: 6px;
+}
+
+.cs-story--josatronic-data-systems .cs-list li::before {
+  content: "›";
+  position: absolute;
+  left: 0;
+  color: var(--jds-blue);
+  font: 700 1rem/1.3 ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+.cs-story--josatronic-data-systems .cs-list--check li {
+  padding-left: 17px;
+}
+
+.cs-story--josatronic-data-systems .cs-list--check li::before {
+  content: "+";
+  top: 0;
+  color: #0085a3;
+  font-size: 0.9rem;
+}
+
+.cs-story--josatronic-data-systems .cs-tags {
+  gap: 6px;
+}
+
+.cs-story--josatronic-data-systems .cs-tags li {
+  padding: 6px 9px;
+  border: 1px solid #a8c3d0;
+  border-radius: 0;
+  background: #edf6fa;
+  color: #145b72;
+  font: 650 0.67rem/1.2 ui-monospace, SFMono-Regular, Consolas, monospace;
+  letter-spacing: 0.035em;
+}
+
+.cs-story--josatronic-data-systems .cs-execGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--jds-line);
+  border-left: 1px solid var(--jds-line);
+}
+
+.cs-story--josatronic-data-systems .cs-execGrid > div {
+  padding: 14px;
+  border-right: 1px solid var(--jds-line);
+  border-bottom: 1px solid var(--jds-line);
+  background: rgba(243, 247, 250, 0.6);
+}
+
+.cs-story--josatronic-data-systems .cs-resultsGrid {
+  gap: 0;
+  border-top: 1px solid var(--jds-line);
+  border-left: 1px solid var(--jds-line);
+}
+
+.cs-story--josatronic-data-systems .cs-resultsGrid > div {
+  padding: 14px;
+  border-right: 1px solid var(--jds-line);
+  border-bottom: 1px solid var(--jds-line);
+}
+
+.cs-story--josatronic-data-systems .cs-aside {
+  top: 76px;
+}
+
+.cs-story--josatronic-data-systems .cs-asideCard {
+  position: relative;
+  padding: 20px;
+  overflow: hidden;
+  border: 1px solid #26425b;
+  border-radius: 0;
+  background: var(--jds-ink-2);
+  box-shadow: 10px 10px 0 rgba(22, 54, 78, 0.1);
+}
+
+.cs-story--josatronic-data-systems .cs-asideCard::before {
+  content: "SERVICE NODE / ACTIVE";
+  display: block;
+  margin: -20px -20px 17px;
+  padding: 8px 12px;
+  border-bottom: 1px solid #26425b;
+  color: var(--jds-cyan);
+  background: #081523;
+  font: 600 0.6rem/1.2 ui-monospace, SFMono-Regular, Consolas, monospace;
+  letter-spacing: 0.11em;
+}
+
+.cs-story--josatronic-data-systems .cs-asideCard h3 {
+  color: #f2f9fc;
+  font: 700 0.78rem/1.3 ui-monospace, SFMono-Regular, Consolas, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cs-story--josatronic-data-systems .cs-asideList {
+  gap: 0;
+  margin-bottom: 17px;
+  border-top: 1px solid var(--jds-line-dark);
+}
+
+.cs-story--josatronic-data-systems .cs-asideList li {
+  padding: 8px 2px;
+  border-bottom: 1px solid var(--jds-line-dark);
+  border-radius: 0;
+  background: transparent;
+  color: #aabfce;
+  font: 500 0.7rem/1.35 ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+.cs-story--josatronic-data-systems .cs-asideList li::before {
+  content: "01 ";
+  color: #47728d;
+}
+
+.cs-story--josatronic-data-systems .cs-btn {
+  min-height: 40px;
+  padding: 10px 13px;
+  border-width: 1px;
+  border-radius: 0;
+  font: 700 0.69rem/1.2 ui-monospace, SFMono-Regular, Consolas, monospace;
+  letter-spacing: 0.04em;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.cs-story--josatronic-data-systems .cs-btn:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.cs-story--josatronic-data-systems .cs-btn--primary {
+  border-color: var(--jds-cyan);
+  background: var(--jds-cyan);
+  color: var(--jds-ink);
+}
+
+.cs-story--josatronic-data-systems .cs-btn--primary:hover {
+  border-color: #73eaff;
+  background: #73eaff;
+}
+
+.cs-story--josatronic-data-systems .cs-btn--ghost {
+  border-color: #476378;
+  color: #b7cad7;
+}
+
+.cs-story--josatronic-data-systems .cs-btn--ghost:hover {
+  border-color: var(--jds-cyan);
+  color: var(--jds-cyan);
+}
+
+.cs-story--josatronic-data-systems .cs-section--soft {
+  padding: 38px 0 44px;
+  border-top: 1px solid var(--jds-line);
+  background-color: #e8eff4;
+  background-image:
+    linear-gradient(rgba(59, 88, 108, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59, 88, 108, 0.08) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.cs-story--josatronic-data-systems .cs-relatedHead {
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #aabac5;
+}
+
+.cs-story--josatronic-data-systems .cs-relatedHead h2 {
+  color: var(--jds-ink);
+  font-size: 1.35rem;
+  letter-spacing: -0.025em;
+}
+
+.cs-story--josatronic-data-systems .cs-relatedHead a {
+  color: #146b83;
+  font: 700 0.68rem/1.2 ui-monospace, SFMono-Regular, Consolas, monospace;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.cs-story--josatronic-data-systems .ss-storyGrid {
+  gap: 12px;
+}
+
+.cs-story--josatronic-data-systems .ss-story {
+  border: 1px solid #b4c2cc;
+  border-radius: 0;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: none;
+}
+
+.cs-story--josatronic-data-systems .ss-story__media {
+  border-radius: 0;
+}
+
+.cs-story--josatronic-data-systems .ss-story__media img {
+  filter: saturate(0.45) contrast(1.04);
+}
+
+.cs-story--josatronic-data-systems .ss-story__body > span {
+  color: #17728b;
+  font: 700 0.62rem/1.2 ui-monospace, SFMono-Regular, Consolas, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cs-story--josatronic-data-systems .ss-story__body h3 {
+  color: var(--jds-ink);
+}
+
+.cs-story--josatronic-data-systems .ss-story__link {
+  color: #146b83;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.72rem;
+}
+
+.cs-story--josatronic-data-systems .cs-cta {
+  position: relative;
+  padding: 44px 0;
+  overflow: hidden;
+  border-top: 1px solid #1e4c69;
+  background: var(--jds-ink);
+}
+
+.cs-story--josatronic-data-systems .cs-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.45;
+  background:
+    linear-gradient(90deg, transparent 49.9%, rgba(20, 217, 255, 0.12) 50%, transparent 50.1%),
+    linear-gradient(rgba(70, 118, 146, 0.12) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 28px;
+}
+
+.cs-story--josatronic-data-systems .cs-cta__inner {
+  position: relative;
+  max-width: 720px;
+}
+
+.cs-story--josatronic-data-systems .cs-cta__inner h2 {
+  margin-bottom: 8px;
+  color: #f3fbff;
+  font-size: clamp(1.7rem, 3vw, 2.35rem);
+  letter-spacing: -0.04em;
+}
+
+.cs-story--josatronic-data-systems .cs-cta__inner p {
+  margin-bottom: 17px;
+  color: #8fa5b6;
+  font-size: 0.9rem;
+}
+
+.cs-story--josatronic-data-systems .cs-btn--white {
+  width: auto;
+  border-color: var(--jds-cyan);
+  background: transparent;
+  color: var(--jds-cyan);
+}
+
+.cs-story--josatronic-data-systems .cs-btn--white:hover {
+  background: var(--jds-cyan);
+  color: var(--jds-ink);
+}
+
+@media (max-width: 960px) {
+  .cs-story--josatronic-data-systems .cs-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .cs-story--josatronic-data-systems .cs-asideCard {
+    box-shadow: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .cs-story--josatronic-data-systems .cs-hero {
+    min-height: 410px;
+    padding-top: 28px;
+  }
+
+  .cs-story--josatronic-data-systems .cs-hero::after {
+    top: 26px;
+  }
+
+  .cs-story--josatronic-data-systems .cs-hero__media {
+    left: 25%;
+    opacity: 0.58;
+  }
+
+  .cs-story--josatronic-data-systems .cs-execGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .cs-story--josatronic-data-systems .cs-resultsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .cs-story--josatronic-data-systems .container {
+    width: min(100% - 28px, 1180px);
+  }
+
+  .cs-story--josatronic-data-systems .cs-hero {
+    min-height: 390px;
+    padding: 22px 0 0;
+  }
+
+  .cs-story--josatronic-data-systems .cs-hero::before {
+    background-size: 44px 44px;
+  }
+
+  .cs-story--josatronic-data-systems .cs-hero::after {
+    display: none;
+  }
+
+  .cs-story--josatronic-data-systems .cs-hero__media {
+    left: 0;
+    opacity: 0.35;
+  }
+
+  .cs-story--josatronic-data-systems .cs-breadcrumb {
+    gap: 5px;
+    margin-bottom: 16px;
+    font-size: 0.58rem;
+  }
+
+  .cs-story--josatronic-data-systems .cs-pill {
+    margin-bottom: 10px;
+    font-size: 0.59rem;
+  }
+
+  .cs-story--josatronic-data-systems .cs-hero h1 {
+    max-width: 340px;
+    font-size: clamp(2.15rem, 12vw, 3rem);
+  }
+
+  .cs-story--josatronic-data-systems .cs-hero__subtitle {
+    font-size: 0.67rem;
+  }
+
+  .cs-story--josatronic-data-systems .cs-hero__metrics {
+    margin-top: 25px;
+  }
+
+  .cs-story--josatronic-data-systems .cs-hero__metrics li {
+    min-width: 0;
+    padding: 11px 7px 12px 24px;
+  }
+
+  .cs-story--josatronic-data-systems .cs-hero__metrics li::before {
+    top: 17px;
+    left: 9px;
+    width: 6px;
+    height: 6px;
+  }
+
+  .cs-story--josatronic-data-systems .cs-hero__metrics strong {
+    font-size: 0.78rem;
+  }
+
+  .cs-story--josatronic-data-systems .cs-hero__metrics span {
+    font-size: 0.5rem;
+    letter-spacing: 0.04em;
+  }
+
+  .cs-story--josatronic-data-systems .cs-section {
+    padding: 28px 0;
+  }
+
+  .cs-story--josatronic-data-systems .cs-block {
+    padding: 18px 16px 19px;
+  }
+
+  .cs-story--josatronic-data-systems .cs-block p {
+    font-size: 0.88rem;
+  }
+
+  .cs-story--josatronic-data-systems .cs-section--soft {
+    padding: 28px 0 32px;
+  }
+
+  .cs-story--josatronic-data-systems .cs-relatedHead {
+    align-items: flex-end;
+  }
+
+  .cs-story--josatronic-data-systems .cs-cta {
+    padding: 36px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-story--josatronic-data-systems .cs-btn {
+    transition: none;
+  }
+}

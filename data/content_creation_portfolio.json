@@ -1,0 +1,45 @@
+{
+  "_readme": "Same video fields as data/real_estate_featured_videos.json, organized by category tabs. Each category: \"label\" (tab name) + \"items\" with url, title, meta, badge. Omit key or null = use defaults; \"\" = hide. badge unset = defaults then category label. Optional flat \"videos\" list (like real estate) auto-groups tabs by badge when categories is empty.",
+  "section_title": "Our Portfolio",
+  "section_subtitle": "Explore content built across industries, crafted to engage and convert.",
+  "defaults": {
+    "meta": "",
+    "badge": ""
+  },
+  "categories": [
+    {
+      "label": "Real Estate",
+      "items": [
+        {
+          "url": "https://www.youtube.com/watch?v=0GzGht2E2-8",
+          "title": "",
+          "meta": "",
+          "badge": "Real Estate Content"
+        }
+      ]
+    },
+    {
+      "label": "E-commerce",
+      "items": [
+        {
+          "url": "https://www.youtube.com/watch?v=DbLsiivFX-4",
+          "title": "",
+          "meta": "",
+          "badge": "E-commerce Content"
+        }
+
+      ]
+    },
+    {
+      "label": "Testimonials",
+      "items": [
+     {
+          "url": "https://www.youtube.com/watch?v=E0TtmSczruM",
+          "title": "",
+          "meta": "",
+          "badge": "Testimonials Content"
+        }
+      ]
+    }
+  ]
+}

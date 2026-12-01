@@ -1,0 +1,26 @@
+{% extends 'admin/base.html' %}
+{% block title %}Users | Admin{% endblock %}
+{% block admin_content %}
+<div class="adm-toolbar">
+  <a class="btn red" href="{{ url_for('admin_user_new') }}">Add user</a>
+</div>
+<p class="adm-hint">Roles: <strong>Super admin</strong> (full access), <strong>Blog editor</strong> (posts only), <strong>Leads manager</strong> (leads only).</p>
+<div class="card">
+  <table class="table">
+    <thead><tr><th>Username</th><th>Email</th><th>Role</th><th>Active</th><th></th></tr></thead>
+    <tbody>
+      {% for u in users %}
+      <tr>
+        <td>{{ u.username }}</td>
+        <td>{{ u.email or '—' }}</td>
+        <td>{{ role_labels.get(u.role, u.role) }}</td>
+        <td>{{ 'Yes' if u.is_active else 'No' }}</td>
+        <td><a href="{{ url_for('admin_user_edit', user_id=u.id) }}">Edit</a></td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5">No users yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

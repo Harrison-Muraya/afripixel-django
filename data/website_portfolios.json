@@ -1,0 +1,267 @@
+{
+  "ecommerce": {
+    "slug": "ecommerce-websites",
+    "title": "E-commerce Websites Built to Sell",
+    "eyebrow": "AfriPixel · E-commerce",
+    "summary": "Custom online stores that showcase products, simplify ordering and accept payments — built for conversion across Kenya and beyond.",
+    "stat_value": "180+",
+    "stat_label": "E-commerce projects delivered",
+    "projects_heading": "E-commerce Websites We've Built",
+    "projects_lead": "Switch between live stores to see how we design product discovery, checkout and multi-device shopping experiences.",
+    "industries_heading": "Online stores for every industry",
+    "industries": [
+      {
+        "label": "Fashion",
+        "key": "fashion"
+      },
+      {
+        "label": "Electronics",
+        "key": "electronics"
+      },
+      {
+        "label": "Beauty",
+        "key": "beauty"
+      },
+      {
+        "label": "Food",
+        "key": "food"
+      },
+      {
+        "label": "Automotive",
+        "key": "automotive"
+      },
+      {
+        "label": "Wholesale",
+        "key": "wholesale"
+      }
+    ],
+    "features_heading": "E-commerce capabilities",
+    "features_subheading": "Built for online selling",
+    "features_note": "Capabilities we implement to match each store's catalogue, payments and fulfilment needs.",
+    "features": [
+      {
+        "label": "Shopping & Checkout",
+        "icon": "cart",
+        "detail": "Cart flows and checkout paths designed to convert browsers into buyers."
+      },
+      {
+        "label": "M-Pesa & Card Payments",
+        "icon": "card",
+        "detail": "Local and card payment rails so customers can pay the way they prefer."
+      },
+      {
+        "label": "Product Management",
+        "icon": "box",
+        "detail": "Catalogues, variants and categories that stay easy to browse and update."
+      },
+      {
+        "label": "Order Management",
+        "icon": "clipboard",
+        "detail": "Clear order status and fulfilment tracking from purchase to delivery."
+      },
+      {
+        "label": "WhatsApp Integration",
+        "icon": "chat",
+        "detail": "Sales and support conversations that meet customers where they already chat."
+      },
+      {
+        "label": "Delivery Management",
+        "icon": "truck",
+        "detail": "Shipping options and delivery coordination that fit your logistics model."
+      },
+      {
+        "label": "Inventory Management",
+        "icon": "cubes",
+        "detail": "Stock visibility that reduces oversells and keeps listings accurate."
+      },
+      {
+        "label": "Sales Reports",
+        "icon": "chart",
+        "detail": "Practical reporting so you can see what is selling and what to push next."
+      }
+    ],
+    "cta_heading": "Ready to take your business online?",
+    "projects": [
+      {
+        "slug": "crab-kids-kenya",
+        "name": "Crab Kids Kenya",
+        "category": "Footwear",
+        "summary": "An online shoe store built to showcase children's footwear and make product browsing and online shopping easier.",
+        "url": "https://crabkidskenya.ke/",
+        "preview_dir": "crab-kids-kenya",
+        "industry": "fashion"
+      },
+      {
+        "slug": "worldtek-networking",
+        "name": "Worldtek Networking",
+        "category": "IT & Networking",
+        "summary": "An e-commerce platform featuring networking equipment, computers, laptops, CCTV products and accessories, with product categories and shopping cart functionality.",
+        "url": "https://worldteknetworking.com/",
+        "preview_dir": "worldtek-networking",
+        "industry": "electronics"
+      },
+      {
+        "slug": "malike-digital",
+        "name": "Malike Digital",
+        "category": "IT Products & Services",
+        "summary": "A combined e-commerce and services website featuring technology products, business IT solutions, institutional procurement and IT services.",
+        "url": "https://malikedigital.com/",
+        "preview_dir": "malike-digital",
+        "industry": "electronics"
+      },
+      {
+        "slug": "afriavo-orchards",
+        "name": "Afriavo Orchards",
+        "category": "Food & Beverages",
+        "summary": "An online store for frozen avocado products, freeze-dried fruits and fruit powders, with product categories, shopping and wholesale enquiries.",
+        "url": "https://afriavo.com/",
+        "preview_dir": "afriavo-orchards",
+        "industry": "food"
+      },
+      {
+        "slug": "michaels-fragrance",
+        "name": "Michaels Fragrance",
+        "category": "Beauty & Fragrance",
+        "summary": "An online fragrance store featuring product collections for him and her, product categories, pricing and shopping cart functionality.",
+        "url": "https://michaelsfragrance.co.ke/",
+        "preview_dir": "michaels-fragrance",
+        "industry": "beauty"
+      },
+      {
+        "slug": "all-in-one-auto-spares",
+        "name": "All in One Auto Spares",
+        "category": "Automotive",
+        "summary": "An online automotive store featuring interior accessories, exterior accessories, safety products and other vehicle supplies, organised into product categories.",
+        "url": "https://allinoneautospare.com/",
+        "preview_dir": "all-in-one-auto-spares",
+        "industry": "automotive"
+      }
+    ],
+    "spotlight": {
+      "slug": "ducormall",
+      "name": "DucorMall",
+      "label": "Multi-Vendor Marketplace",
+      "summary": "A marketplace platform featuring independent vendor stores, centralised product management, promotions and live selling.",
+      "url": "https://ducormall.com/",
+      "cta": "View Live Platform",
+      "preview_dir": "ducormall",
+      "preview_only": true,
+      "industry": "wholesale",
+      "category": "Multi-Vendor Marketplace"
+    },
+    "cta_lead": "Tell us what you sell."
+  },
+  "corporate": {
+    "slug": "corporate-websites",
+    "title": "Corporate & Informational Websites Built for Business",
+    "eyebrow": "Corporate & Informational",
+    "summary": "Professional websites designed to showcase your business, communicate your services and establish your online presence.",
+    "stat_value": "250+",
+    "stat_label": "websites delivered",
+    "projects_heading": "Corporate and Informational Websites We've Built",
+    "projects_lead": "Switch between live builds to see how we present brands, services and credibility across industries.",
+    "capabilities_heading": "What every build includes",
+    "capabilities_lead": "Institutional clarity, lead-ready structure and performance — engineered for B2B trust.",
+    "capabilities": [
+      {
+        "label": "Lead capture",
+        "detail": "Enquiry forms, CTAs and contact paths that turn visitors into qualified conversations."
+      },
+      {
+        "label": "Easy CMS",
+        "detail": "Update pages, news and services without waiting on a developer for every change."
+      },
+      {
+        "label": "SEO-ready",
+        "detail": "Clean structure, metadata and page hierarchy built for discoverability from day one."
+      },
+      {
+        "label": "Performance",
+        "detail": "Fast loads on desktop and mobile so your brand feels sharp on every device."
+      },
+      {
+        "label": "Brand presence",
+        "detail": "Authoritative layouts that communicate who you are, what you do and why it matters."
+      },
+      {
+        "label": "Multi-device",
+        "detail": "Responsive experiences that stay clear and credible from boardroom screens to phones."
+      }
+    ],
+    "types_heading": "Industries we build for",
+    "types": [
+      {
+        "label": "All",
+        "key": "all"
+      },
+      {
+        "label": "Corporate",
+        "key": "Corporate Website"
+      },
+      {
+        "label": "Tours & Travel",
+        "key": "Tours & Travel"
+      },
+      {
+        "label": "Real Estate",
+        "key": "Real Estate Website"
+      },
+      {
+        "label": "Network",
+        "key": "Network"
+      }
+    ],
+    "cta_heading": "Ready to Build Your Business Website?",
+    "cta_lead": "Tell us about your company — we will map a clear website that earns trust and drives enquiries.",
+    "projects": [
+      {
+        "slug": "the-averis-group",
+        "name": "The Averis Group",
+        "category": "Corporate Website",
+        "summary": "A professional website presenting verification services, expertise and solutions for businesses and investors.",
+        "url": "https://theaverisgroup.com/",
+        "preview_dir": "the-averis-group"
+      },
+      {
+        "slug": "wilde-coast-ventures",
+        "name": "Wilde Coast Ventures",
+        "category": "Tours & Travel",
+        "summary": "A travel website showcasing destinations, tour packages and customised travel experiences.",
+        "url": "https://wildecoastventures.com/",
+        "preview_dir": "wilde-coast-ventures"
+      },
+      {
+        "slug": "the-borne-community",
+        "name": "The Borne Community",
+        "category": "Network",
+        "summary": "A faith-based NGO website showcasing its mission, community programmes, impact stories and donation initiatives.",
+        "url": "https://theborne.org/",
+        "preview_dir": "the-borne-community"
+      },
+      {
+        "slug": "fresha",
+        "name": "Fresha",
+        "category": "Corporate Website",
+        "summary": "A corporate website showcasing dairy brands, products, company heritage and distribution information.",
+        "url": "https://fresha.co.ke/",
+        "preview_dir": "fresha"
+      },
+      {
+        "slug": "scalworks-scaffolding",
+        "name": "Scalworks Scaffolding Ltd",
+        "category": "Corporate Website",
+        "summary": "A corporate website showcasing scaffolding products, hire services, projects and technical solutions.",
+        "url": "https://scalworks.co.ke/",
+        "preview_dir": "scalworks-scaffolding"
+      },
+      {
+        "slug": "goldenray-real-estate",
+        "name": "GoldenRay Real Estate",
+        "category": "Real Estate Website",
+        "summary": "A property website featuring searchable listings, property categories, location filters and enquiry options.",
+        "url": "https://goldenrayrealestate.co.ke/",
+        "preview_dir": "goldenray-real-estate"
+      }
+    ]
+  }
+}

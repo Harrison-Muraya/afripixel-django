@@ -1,0 +1,375 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ system.title }} | Custom Systems | AfriPixel{% endblock %}
+{% block description %}{{ (system.summary or system.intro or system.title)|truncate(160, True, '') }}{% endblock %}
+
+{% block extra_head %}
+{% set theme = system.theme or 'commerce' %}
+{% if theme != 'commerce' %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/custom-systems/theme-' ~ theme ~ '.css') }}?v=csvideo3">
+{% endif %}
+{% endblock %}
+
+{% block content %}
+{% set theme = system.theme or 'commerce' %}
+{% set layout = system.layout or 'stack' %}
+<div class="cs-page cs-detail cs-theme--{{ theme }} cs-layout--{{ layout }}" data-cs-theme="{{ theme }}">
+  <!-- Hero -->
+  <section id="cs-hero" class="cs-detail-hero cs-detail-hero--{{ layout }}" data-cs-hero data-inview-section>
+    {% if layout == 'editorial' %}
+    <div class="cs-container cs-detail-hero__editorial">
+      <p class="cs-kicker" data-reveal>{{ system.eyebrow or system.nav_label }}</p>
+      <h1 class="cs-detail-hero__title" data-reveal data-delay="0.06">{{ system.title }}</h1>
+      {% if system.title_alt %}<p class="cs-detail-hero__alt" data-reveal data-delay="0.08">{{ system.title_alt }}</p>{% endif %}
+      {% if system.summary %}<p class="cs-detail-hero__summary" data-reveal data-delay="0.1">{{ system.summary }}</p>{% endif %}
+      {% if system.intro %}<p class="cs-detail-hero__intro" data-reveal data-delay="0.14">{{ system.intro }}</p>{% endif %}
+      <div class="cs-detail-hero__visual cs-detail-hero__visual--wide" data-reveal data-delay="0.16">
+        {% if system.hero_image_src %}
+        <img src="{{ system.hero_image_src }}" alt="{{ system.title }}" class="cs-detail-hero__img">
+        {% else %}
+        <div class="cs-media-slot cs-media-slot--detail-hero"><span>{{ system.number }}</span><small>assets/img/custom-systems/{{ system.slug }}/hero.jpg</small></div>
+        {% endif %}
+      </div>
+      {% if system.metrics %}
+      <div class="cs-detail-hero__metrics cs-detail-hero__metrics--row" data-reveal data-delay="0.2">
+        {% for metric in system.metrics %}
+        <div class="cs-metric"><strong>{{ metric.value }}</strong><span>{{ metric.label }}</span></div>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+
+    {% elif layout == 'asymmetric' %}
+    <div class="cs-container cs-detail-hero__asymmetric">
+      <div class="cs-detail-hero__copy">
+        {% if theme == 'ai' %}
+        <p class="cs-detail-hero__meta" data-reveal>Compea · Kenya · AI commerce intelligence</p>
+        {% else %}
+        <p class="cs-kicker" data-reveal>{{ system.eyebrow or system.nav_label }}</p>
+        {% endif %}
+        <h1 class="cs-detail-hero__title" data-reveal data-delay="0.06">{{ system.title }}</h1>
+        {% if system.title_alt %}<p class="cs-detail-hero__alt" data-reveal>{{ system.title_alt }}</p>{% endif %}
+        {% if system.summary %}<p class="cs-detail-hero__summary" data-reveal data-delay="0.1">{{ system.summary }}</p>{% endif %}
+        {% if system.metrics %}
+        <div class="cs-detail-hero__metrics cs-detail-hero__metrics--stack" data-reveal data-delay="0.14">
+          {% for metric in system.metrics %}
+          <div class="cs-metric"><strong>{{ metric.value }}</strong><span>{{ metric.label }}</span></div>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+      <div class="cs-detail-hero__visual" data-reveal data-delay="0.1">
+        {% if system.hero_image_src %}
+        <img src="{{ system.hero_image_src }}" alt="{{ system.title }}" class="cs-detail-hero__img">
+        {% else %}
+        <div class="cs-media-slot cs-media-slot--detail-hero"><span>{{ system.number }}</span><small>assets/img/custom-systems/{{ system.slug }}/hero.jpg</small></div>
+        {% endif %}
+      </div>
+      {% if system.intro %}
+      <p class="cs-detail-hero__intro cs-detail-hero__intro--span" data-reveal data-delay="0.16">{{ system.intro }}</p>
+      {% endif %}
+    </div>
+
+    {% elif layout == 'brutal' %}
+    <div class="cs-detail-hero__brutal">
+      <div class="cs-container">
+        <div class="cs-detail-hero__brutal-top">
+          <p class="cs-kicker" data-reveal>{{ system.number }} · {{ system.eyebrow or system.nav_label }}</p>
+          <h1 class="cs-detail-hero__title" data-reveal data-delay="0.06">{{ system.title }}</h1>
+          {% if system.title_alt %}<p class="cs-detail-hero__alt" data-reveal>{{ system.title_alt }}</p>{% endif %}
+        </div>
+        <div class="cs-detail-hero__brutal-grid">
+          <div class="cs-detail-hero__copy" data-reveal data-delay="0.1">
+            {% if system.summary %}<p class="cs-detail-hero__summary">{{ system.summary }}</p>{% endif %}
+            {% if system.intro %}<p class="cs-detail-hero__intro">{{ system.intro }}</p>{% endif %}
+          </div>
+          <div class="cs-detail-hero__visual" data-reveal data-delay="0.12">
+            {% if system.hero_image_src %}
+            <img src="{{ system.hero_image_src }}" alt="{{ system.title }}" class="cs-detail-hero__img">
+            {% else %}
+            <div class="cs-media-slot cs-media-slot--detail-hero"><span>{{ system.number }}</span><small>assets/img/custom-systems/{{ system.slug }}/hero.jpg</small></div>
+            {% endif %}
+          </div>
+        </div>
+        {% if system.metrics %}
+        <div class="cs-detail-hero__metrics cs-detail-hero__metrics--bar" data-reveal data-delay="0.16">
+          {% for metric in system.metrics %}
+          <div class="cs-metric"><strong>{{ metric.value }}</strong><span>{{ metric.label }}</span></div>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+    </div>
+
+    {% else %}
+    {# stack | reverse | calm #}
+    <div class="cs-container cs-detail-hero__grid {% if layout == 'reverse' %}cs-detail-hero__grid--reverse{% endif %} {% if layout == 'calm' %}cs-detail-hero__grid--calm{% endif %}">
+      <div class="cs-detail-hero__copy">
+        {% if theme == 'ai' %}
+        <p class="cs-detail-hero__meta" data-reveal>Compea · Kenya · AI commerce intelligence</p>
+        {% else %}
+        <p class="cs-kicker" data-reveal>{{ system.eyebrow or system.nav_label }}</p>
+        {% endif %}
+        <h1 class="cs-detail-hero__title" data-reveal data-delay="0.08">{{ system.title }}</h1>
+        {% if system.title_alt %}
+        <p class="cs-detail-hero__alt" data-reveal data-delay="0.1">{{ system.title_alt }}</p>
+        {% endif %}
+        {% if system.summary %}
+        <p class="cs-detail-hero__summary" data-reveal data-delay="0.14">{{ system.summary }}</p>
+        {% endif %}
+        {% if system.intro and not (theme == 'industrial' and system.summary) %}
+        <p class="cs-detail-hero__intro" data-reveal data-delay="0.18">{{ system.intro }}</p>
+        {% endif %}
+        {% if system.metrics and layout != 'stack' %}
+        <div class="cs-detail-hero__metrics" data-reveal data-delay="0.22">
+          {% for metric in system.metrics %}
+          <div class="cs-metric"><strong>{{ metric.value }}</strong><span>{{ metric.label }}</span></div>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+      <div class="cs-detail-hero__visual" data-reveal data-delay="0.12">
+        {% if system.hero_image_src %}
+        <img src="{{ system.hero_image_src }}" alt="{{ system.title }}" class="cs-detail-hero__img">
+        {% else %}
+        <div class="cs-media-slot cs-media-slot--detail-hero">
+          <span>{{ system.number }}</span>
+          <small>assets/img/custom-systems/{{ system.slug }}/hero.jpg</small>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+    {% if system.metrics and layout == 'stack' %}
+    <div class="cs-container cs-detail-hero__metrics-wrap">
+      <div class="cs-detail-hero__metrics cs-detail-hero__metrics--bar" data-reveal data-delay="0.2">
+        {% for metric in system.metrics %}
+        <div class="cs-metric"><strong>{{ metric.value }}</strong><span>{{ metric.label }}</span></div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+    {% endif %}
+  </section>
+
+  {% if system.challenge and (system.challenge.body or system.challenge.goal) %}
+  <section id="cs-challenge" class="cs-section cs-challenge cs-challenge--{{ theme }}" data-inview-section>
+    {% if theme in ['ai', 'events'] %}
+    <div class="cs-container">
+      <div class="cs-challenge__dark cs-challenge__dark--{{ theme }}" data-reveal>
+        <p class="cs-kicker">The Challenge</p>
+        {% if system.challenge.body %}<p class="cs-lead">{{ system.challenge.body }}</p>{% endif %}
+        {% if system.challenge.goal %}
+        <blockquote class="cs-goal">
+          <span class="cs-goal__label">The goal:</span>
+          <p>{{ system.challenge.goal }}</p>
+        </blockquote>
+        {% endif %}
+      </div>
+    </div>
+    {% elif theme == 'membership' %}
+    <div class="cs-container cs-challenge__centered" data-reveal>
+      <p class="cs-kicker">The Challenge</p>
+      {% if system.challenge.body %}<p class="cs-lead">{{ system.challenge.body }}</p>{% endif %}
+      {% if system.challenge.goal %}
+      <blockquote class="cs-goal">
+        <span class="cs-goal__label">The goal:</span>
+        <p>{{ system.challenge.goal }}</p>
+      </blockquote>
+      {% endif %}
+    </div>
+    {% else %}
+    <div class="cs-container cs-split">
+      <div class="cs-split__label" data-reveal>
+        <p class="cs-kicker">The Challenge</p>
+      </div>
+      <div class="cs-split__content" data-reveal data-delay="0.08">
+        {% if system.challenge.body %}<p class="cs-lead">{{ system.challenge.body }}</p>{% endif %}
+        {% if system.challenge.goal %}
+        <blockquote class="cs-goal">
+          <span class="cs-goal__label">The goal:</span>
+          <p>{{ system.challenge.goal }}</p>
+        </blockquote>
+        {% endif %}
+      </div>
+    </div>
+    {% endif %}
+  </section>
+  {% endif %}
+
+  {% if system.platform and (system.platform.heading or system.platform.body) %}
+  <section id="cs-platform" class="cs-section cs-platform cs-platform--{{ theme }}" data-inview-section>
+    <div class="cs-container">
+      <div class="cs-platform__panel" data-reveal>
+        {% if system.platform.heading %}<p class="cs-kicker">{{ system.platform.heading }}</p>{% endif %}
+        {% if system.platform.body %}<p class="cs-lead cs-lead--wide">{{ system.platform.body }}</p>{% endif %}
+        {% if system.flow %}<p class="cs-flow{% if theme in ['events', 'industrial', 'ai'] %} cs-flow--chips{% endif %}">{% if theme in ['events', 'industrial', 'ai'] %}{% for step in system.flow.split(' · ') %}<span>{{ step }}</span>{% endfor %}{% else %}{{ system.flow }}{% endif %}</p>{% endif %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  {% if system.features %}
+  <section id="cs-features" class="cs-section cs-features cs-features--{{ theme }}" data-inview-section>
+    <div class="cs-container {% if theme == 'membership' %}cs-features__timeline{% else %}cs-features__grid{% endif %}">
+      {% for feature in system.features %}
+      {% if feature.heading or feature.body %}
+      <article class="cs-feature" data-reveal data-delay="{{ '%.2f'|format(loop.index0 * 0.06) }}">
+        {% if feature.heading %}<h2>{{ feature.heading }}</h2>{% endif %}
+        {% if feature.body %}<p>{{ feature.body }}</p>{% endif %}
+        {% if feature.tags %}
+        <p class="cs-flow{% if theme == 'industrial' %} cs-flow--chips{% endif %}">{% if theme == 'industrial' %}{% for tag in feature.tags.split(' · ') %}<span>{{ tag }}</span>{% endfor %}{% else %}{{ feature.tags }}{% endif %}</p>
+        {% endif %}
+      </article>
+      {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% if system.screenshots_main %}
+  <section id="cs-shots" class="cs-section cs-shots cs-shots--{{ theme }}{% if system.screenshots_main|length == 2 %} cs-shots--pair{% endif %}" data-inview-section>
+    <div class="cs-container">
+      <header class="cs-section__head" data-reveal>
+        <p class="cs-kicker">Product Screenshots</p>
+        <h2>{{ system.nav_label }}</h2>
+      </header>
+      <div class="cs-shots__gallery cs-shots__gallery--{{ theme }}{% if system.screenshots_main|length == 2 %} cs-shots__gallery--pair{% endif %}">
+        {% for shot in system.screenshots_main %}
+        <figure class="cs-shot cs-shot--{{ shot.type or 'desktop' }}{% if shot.featured or (loop.first and system.screenshots_main|length > 2 and theme not in ['events', 'membership', 'ai', 'industrial']) %} cs-shot--featured{% endif %}" data-reveal data-delay="{{ '%.2f'|format((loop.index0 % 4) * 0.05) }}">
+          {% if shot.src %}
+          <a href="{{ shot.src }}" class="cs-shot__frame" data-cs-lightbox-trigger data-caption="{{ shot.label }}">
+            <img src="{{ shot.src }}" alt="{{ shot.label }}" loading="lazy">
+          </a>
+          {% else %}
+          <div class="cs-shot__frame cs-media-slot">
+            <span>{{ shot.label }}</span>
+            <small>assets/img/custom-systems/{{ system.slug }}/{{ shot.slot }}.jpg</small>
+          </div>
+          {% endif %}
+          {% if theme != 'commerce' and shot.label %}
+          <figcaption>{% if theme == 'ai' %}<span>FIG. 0{{ loop.index }}</span> {% elif theme == 'industrial' %}<span>PLATE 0{{ loop.index }}</span> {% elif theme == 'membership' %}<span>Sheet 0{{ loop.index }}</span> {% endif %}{{ shot.label }}</figcaption>
+          {% endif %}
+        </figure>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  {% if system.result and (system.result.body or system.result.statement) %}
+  <section id="cs-result" class="cs-section cs-result cs-result--{{ theme }}" data-inview-section>
+    <div class="cs-container">
+      <div class="cs-result__panel" data-reveal>
+        <p class="cs-kicker">The Result</p>
+        {% if system.result.body %}<p class="cs-lead">{{ system.result.body }}</p>{% endif %}
+        {% if system.result.statement %}<p class="cs-result__statement">{{ system.result.statement }}</p>{% endif %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  {% if system.video and system.video.src %}
+  <section id="cs-video" class="cs-section cs-video cs-video--{{ theme }}" data-inview-section aria-labelledby="cs-video-title">
+    <div class="cs-container">
+      <header class="cs-section__head" data-reveal>
+        <p class="cs-kicker">Walkthrough</p>
+        <h2 id="cs-video-title">{{ system.video.label or system.nav_label }}</h2>
+        <p class="cs-lead cs-video__dek">See how the product works in practice.</p>
+      </header>
+      <div class="cs-video__stage" data-reveal>
+        <div class="cs-video__frame">
+          {% if system.video.src or system.video.poster_src %}
+          <div class="cs-video__player" data-cs-video-player>
+            {% if system.video.src %}
+            <video
+              playsinline
+              preload="metadata"
+              aria-label="{{ system.video.label or system.nav_label }}"
+              {% if system.video.poster_src %}poster="{{ system.video.poster_src }}"{% endif %}
+            >
+              {% if system.video.src.endswith('.webm') %}
+              <source src="{{ system.video.src }}" type="video/webm">
+              {% else %}
+              <source src="{{ system.video.src }}" type="video/mp4">
+              {% endif %}
+            </video>
+            {% else %}
+            <img class="cs-video__poster" src="{{ system.video.poster_src }}" alt="{{ system.video.label or system.nav_label }}">
+            {% endif %}
+            <button type="button" class="cs-video__toggle" data-cs-video-toggle aria-label="Play video">
+              <span class="cs-video__icon cs-video__icon--play" aria-hidden="true"></span>
+              <span class="cs-video__icon cs-video__icon--pause" aria-hidden="true"></span>
+            </button>
+            <div class="cs-video__progress" data-cs-video-progress-track>
+              <span class="cs-video__progress-fill" data-cs-video-progress></span>
+            </div>
+          </div>
+          {% else %}
+          <div class="cs-media-slot cs-media-slot--video">
+            <span>{{ system.video.label or 'System walkthrough' }}</span>
+            <small>assets/videos/custom-systems/{{ system.slug }}/{{ system.slug }}.mp4</small>
+            <em>Native HTML5 video slot, no YouTube/Vimeo</em>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  {% if system.built_by and system.built_by.body %}
+  <section id="cs-built" class="cs-section cs-built cs-built--{{ theme }}" data-inview-section>
+    <div class="cs-container">
+      <div class="cs-built__panel" data-reveal>
+        <p class="cs-kicker">{{ system.built_by.heading or 'Built by AfriPixel' }}</p>
+        <p class="cs-lead">{{ system.built_by.body }}</p>
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  {% if system.cta and (system.cta.headline or system.cta.action) %}
+  <section id="cs-cta" class="cs-section cs-cta cs-cta--{{ theme }}" data-inview-section>
+    <div class="cs-container">
+      <div class="cs-cta__panel" data-reveal>
+        {% if system.cta.headline %}<h2>{{ system.cta.headline }}</h2>{% endif %}
+        {% if system.cta.action %}
+        <a class="cs-btn cs-btn--accent cs-btn--lg" href="{{ url_for('contact') }}">{{ system.cta.action }}</a>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  <nav class="cs-pager cs-pager--{{ theme }}" aria-label="Custom systems navigation" data-inview-section>
+    <div class="cs-container cs-pager__grid">
+      {% if prev_system %}
+      <a class="cs-pager__link cs-pager__link--prev" href="{{ url_for('custom_system_detail', slug=prev_system.slug) }}" data-reveal>
+        <span>Previous System</span>
+        <strong>{{ prev_system.nav_label }}</strong>
+      </a>
+      {% endif %}
+      <div class="cs-pager__current" data-reveal>
+        <span>Current System</span>
+        <strong>{{ system.nav_label }}</strong>
+        <a href="{{ url_for('custom_systems') }}">All Custom Systems</a>
+      </div>
+      {% if next_system %}
+      <a class="cs-pager__link cs-pager__link--next" href="{{ url_for('custom_system_detail', slug=next_system.slug) }}" data-reveal>
+        <span>Next System</span>
+        <strong>{{ next_system.nav_label }}</strong>
+      </a>
+      {% endif %}
+    </div>
+  </nav>
+</div>
+
+<div class="cs-lightbox" data-cs-lightbox aria-hidden="true" role="dialog" aria-modal="true" aria-label="Screenshot viewer">
+  <button type="button" class="cs-lightbox__close" data-cs-lightbox-close aria-label="Close">✕</button>
+  <button type="button" class="cs-lightbox__nav cs-lightbox__nav--prev" data-cs-lightbox-prev hidden aria-label="Previous screenshot">‹</button>
+  <button type="button" class="cs-lightbox__nav cs-lightbox__nav--next" data-cs-lightbox-next hidden aria-label="Next screenshot">›</button>
+  <img data-cs-lightbox-img alt="">
+  <p class="cs-lightbox__caption" data-cs-lightbox-caption></p>
+  <p class="cs-lightbox__count" data-cs-lightbox-count hidden aria-live="polite"></p>
+</div>
+{% endblock %}

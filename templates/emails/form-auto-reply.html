@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="supported-color-schemes" content="light" />
+    <title>We’ve got your message · AfriPixel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+    <style>
+      /* AfriPixel brand tokens (aligned with site revamp.css) */
+      :root {
+        --afri-red: #cb0001;
+        --afri-blue: #0906b7;
+        --afri-blue-deep: #0505a0;
+        --foreground: #1a1a2e;
+        --muted: #64748b;
+        --line: rgba(0, 0, 0, 0.08);
+        --bg-soft: #f5f5f7;
+        --card: #ffffff;
+        --radius-lg: 20px;
+        --radius-md: 14px;
+        --radius-sm: 10px;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--bg-soft);
+        color: var(--foreground);
+        font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .preheader {
+        display: none !important;
+        visibility: hidden;
+        opacity: 0;
+        color: transparent;
+        height: 0;
+        width: 0;
+        max-height: 0;
+        max-width: 0;
+        overflow: hidden;
+        mso-hide: all;
+      }
+
+      .shell {
+        width: 100%;
+        padding: 32px 16px 48px;
+        box-sizing: border-box;
+      }
+
+      .card {
+        max-width: 560px;
+        margin: 0 auto;
+        background: var(--card);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        border: 1px solid var(--line);
+        box-shadow:
+          0 1px 2px rgba(15, 23, 42, 0.04),
+          0 24px 48px -12px rgba(9, 6, 183, 0.12);
+      }
+
+      .hero {
+        position: relative;
+        padding: 26px 28px 30px;
+        background: linear-gradient(135deg, var(--afri-blue) 0%, var(--afri-blue-deep) 45%, var(--afri-blue) 100%);
+        color: #fff;
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 50% 50%, rgba(203, 0, 1, 0.28), transparent 68%);
+        pointer-events: none;
+      }
+
+      .hero-inner {
+        position: relative;
+        z-index: 1;
+      }
+
+      .brand-lockup {
+        margin: 0 0 16px;
+        font-size: 20px;
+        line-height: 1;
+        letter-spacing: -0.02em;
+      }
+
+      .brand-lockup .afri {
+        color: #fff;
+        font-weight: 800;
+      }
+
+      .brand-lockup .pixel {
+        color: #fecaca;
+        font-weight: 800;
+      }
+
+      .brand-lockup .sub {
+        display: block;
+        margin-top: 6px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.78);
+      }
+
+      .badge {
+        display: inline-block;
+        margin: 0 0 12px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        background: var(--afri-red);
+        color: #fff;
+        box-shadow: 0 8px 18px rgba(203, 0, 1, 0.35);
+      }
+
+      .hero h1 {
+        margin: 0;
+        font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        color: #fff;
+      }
+
+      .hero h1 span {
+        color: #fecaca;
+      }
+
+      .hero p {
+        margin: 14px 0 0;
+        font-size: 15px;
+        line-height: 1.55;
+        color: #e2e8f0;
+        font-weight: 400;
+      }
+
+      .body {
+        padding: 28px 28px 32px;
+      }
+
+      .greeting {
+        margin: 0 0 8px;
+        font-size: 17px;
+        font-weight: 600;
+        color: var(--foreground);
+      }
+
+      .topic {
+        margin: 0 0 20px;
+        font-size: 14px;
+        line-height: 1.6;
+        color: var(--muted);
+      }
+
+      .topic strong {
+        color: var(--afri-blue);
+        font-weight: 700;
+      }
+
+      .callout {
+        margin: 0 0 22px;
+        padding: 16px 18px;
+        border-radius: var(--radius-md);
+        background: #fff;
+        border: 1px solid var(--line);
+        border-left: 4px solid var(--afri-red);
+        box-shadow: 0 4px 14px rgba(9, 6, 183, 0.06);
+      }
+
+      .callout-label {
+        margin: 0 0 6px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--afri-blue);
+      }
+
+      .callout p {
+        margin: 0;
+        font-size: 15px;
+        line-height: 1.65;
+        color: #475569;
+      }
+
+      .closing {
+        margin: 0 0 24px;
+        font-size: 14px;
+        line-height: 1.65;
+        color: var(--muted);
+      }
+
+      .cta-row {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 10px 0;
+      }
+
+      .cta-row td {
+        width: 50%;
+        vertical-align: middle;
+      }
+
+      .btn {
+        display: block;
+        text-align: center;
+        padding: 14px 16px;
+        border-radius: var(--radius-sm);
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none !important;
+        box-sizing: border-box;
+      }
+
+      .btn-primary {
+        background: var(--afri-red);
+        color: #ffffff !important;
+        box-shadow: 0 10px 22px rgba(203, 0, 1, 0.28);
+      }
+
+      .btn-ghost {
+        background: #ffffff;
+        color: var(--afri-blue) !important;
+        border: 1px solid rgba(9, 6, 183, 0.22);
+      }
+
+      .foot {
+        margin-top: 26px;
+        padding-top: 22px;
+        border-top: 1px solid var(--line);
+      }
+
+      .foot-brand {
+        margin: 0 0 4px;
+        font-size: 13px;
+        font-weight: 800;
+        color: var(--foreground);
+      }
+
+      .foot-brand .afri {
+        color: var(--afri-red);
+      }
+
+      .foot-brand .pixel {
+        color: var(--afri-blue);
+      }
+
+      .foot-meta {
+        margin: 0;
+        font-size: 12px;
+        line-height: 1.6;
+        color: var(--muted);
+      }
+
+      .foot-meta a {
+        color: var(--afri-blue);
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .fine {
+        margin: 18px 0 0;
+        font-size: 11px;
+        line-height: 1.5;
+        color: #94a3b8;
+      }
+
+      @media only screen and (max-width: 520px) {
+        .cta-row td {
+          display: block;
+          width: 100% !important;
+          padding: 0 0 10px !important;
+        }
+        .cta-row {
+          border-spacing: 0;
+        }
+        .hero h1 {
+          font-size: 24px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <span class="preheader">{{ next_step }}</span>
+    <div class="shell">
+      <div class="card">
+        <div class="hero">
+          <div class="hero-inner">
+            <p class="brand-lockup">
+              <span class="afri">Afri</span><span class="pixel">Pixel</span>
+              <span class="sub">Pinnacle Solutions</span>
+            </p>
+            <span class="badge">Message received</span>
+            <h1>We’ve got your <span>message</span></h1>
+            <p>Thank you for reaching out — our team will review it and respond with clear next steps.</p>
+          </div>
+        </div>
+        <div class="body">
+          <p class="greeting">Hi {{ recipient_name }},</p>
+          <p class="topic">
+            We’ve logged your submission for <strong>{{ title }}</strong> and routed it to the right specialist.
+          </p>
+
+          <div class="callout">
+            <p class="callout-label">What happens next</p>
+            <p>{{ next_step }}</p>
+          </div>
+
+          <p class="closing">
+            You can reply directly to this email if you need to add context — it keeps everything on one thread.
+          </p>
+
+          <table class="cta-row" role="presentation" cellpadding="0" cellspacing="0" width="100%">
+            <tr>
+              <td>
+                <a class="btn btn-primary" href="mailto:support@afripixelsolutions.com">Email support</a>
+              </td>
+              <td>
+                <a class="btn btn-ghost" href="tel:+254714893057">Call +254 714 893 057</a>
+              </td>
+            </tr>
+          </table>
+
+          <div class="foot">
+            <p class="foot-brand"><span class="afri">Afri</span><span class="pixel">Pixel</span> Pinnacle Solutions</p>
+            <p class="foot-meta">
+              Nairobi · Kenya<br />
+              <a href="mailto:support@afripixelsolutions.com">support@afripixelsolutions.com</a>
+            </p>
+            <p class="fine">
+              You received this because a form was submitted on afripixelsolutions.com using this email address.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,636 @@
+/* His & Her Scents — editorial beauty lookbook (compact luxury)
+   Warm cream paper · blush & gold accents · Playfair Display (loaded in revamp.css, 700+) */
+
+.cs-story--his-and-her-scents {
+  --hh-paper: #faf5ee;
+  --hh-ivory: #fffcf7;
+  --hh-blush: #f3dcd4;
+  --hh-blush-soft: #f8ebe5;
+  --hh-gold: #b8964f;
+  --hh-gold-deep: #8a6a2f;
+  --hh-ink: #2f2321;
+  --hh-muted: #6e5e57;
+  --hh-line: rgba(184, 150, 79, 0.38);
+  --hh-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --hh-sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  background: var(--hh-paper);
+  color: var(--hh-ink);
+  font-family: var(--hh-sans);
+}
+
+/* ---------- Hero: shallow cream veil over the product imagery ---------- */
+.cs-story--his-and-her-scents .cs-hero {
+  min-height: 0;
+  padding: 30px 0 34px;
+  align-items: center;
+  border-bottom: 1px solid var(--hh-line);
+}
+
+.cs-story--his-and-her-scents .cs-hero__media img {
+  filter: saturate(0.85) contrast(0.96);
+}
+
+.cs-story--his-and-her-scents .cs-hero__overlay {
+  background: linear-gradient(
+    90deg,
+    rgba(250, 245, 238, 0.97) 0%,
+    rgba(250, 245, 238, 0.93) 48%,
+    rgba(243, 220, 212, 0.62) 100%
+  );
+}
+
+.cs-story--his-and-her-scents .cs-hero__inner {
+  color: var(--hh-ink);
+  max-width: 1180px;
+}
+
+.cs-story--his-and-her-scents .cs-hero__inner > * {
+  max-width: 640px;
+}
+
+.cs-story--his-and-her-scents .cs-breadcrumb {
+  margin: 0 0 14px;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hh-muted);
+}
+
+.cs-story--his-and-her-scents .cs-breadcrumb a {
+  color: var(--hh-muted);
+}
+
+.cs-story--his-and-her-scents .cs-breadcrumb a:hover {
+  color: var(--hh-gold-deep);
+}
+
+.cs-story--his-and-her-scents .cs-breadcrumb [aria-current="page"] {
+  color: var(--hh-gold-deep);
+  font-weight: 600;
+}
+
+.cs-story--his-and-her-scents .cs-pill {
+  margin-bottom: 8px;
+  padding: 0 0 4px;
+  border: 0;
+  border-bottom: 1px solid var(--hh-gold);
+  border-radius: 0;
+  background: transparent;
+  color: var(--hh-gold-deep);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.cs-story--his-and-her-scents .cs-hero h1 {
+  margin: 0 0 6px;
+  font-family: var(--hh-serif);
+  font-weight: 700;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  color: var(--hh-ink);
+}
+
+.cs-story--his-and-her-scents .cs-hero__subtitle {
+  max-width: 520px;
+  font-size: 0.98rem;
+  line-height: 1.5;
+  color: var(--hh-muted);
+}
+
+.cs-story--his-and-her-scents .cs-hero__metrics {
+  margin: 18px 0 0;
+  gap: 0;
+  flex-wrap: wrap;
+}
+
+.cs-story--his-and-her-scents .cs-hero__metrics li {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  padding: 0 18px 0 0;
+  margin-right: 18px;
+  border: 0;
+  border-right: 1px solid var(--hh-line);
+  border-radius: 0;
+  background: transparent;
+}
+
+.cs-story--his-and-her-scents .cs-hero__metrics li:last-child {
+  border-right: 0;
+  margin-right: 0;
+  padding-right: 0;
+}
+
+.cs-story--his-and-her-scents .cs-hero__metrics strong {
+  font-family: var(--hh-serif);
+  font-size: 1.35rem;
+  line-height: 1;
+  color: var(--hh-gold-deep);
+}
+
+.cs-story--his-and-her-scents .cs-hero__metrics span {
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--hh-muted);
+}
+
+/* ---------- Body: open editorial sections, numbered like a lookbook ---------- */
+.cs-story--his-and-her-scents .cs-section {
+  padding: 44px 0 52px;
+}
+
+.cs-story--his-and-her-scents .cs-layout {
+  grid-template-columns: minmax(0, 1fr) minmax(250px, 290px);
+  gap: 48px;
+}
+
+.cs-story--his-and-her-scents .cs-main {
+  gap: 0;
+  counter-reset: hh-chapter;
+}
+
+.cs-story--his-and-her-scents .cs-block {
+  counter-increment: hh-chapter;
+  padding: 24px 0 26px;
+  border: 0;
+  border-top: 1px solid var(--hh-line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.cs-story--his-and-her-scents .cs-block:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.cs-story--his-and-her-scents .cs-block h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0 0 12px;
+  font-family: var(--hh-serif);
+  font-weight: 700;
+  font-size: clamp(1.3rem, 2.4vw, 1.65rem);
+  line-height: 1.2;
+  color: var(--hh-ink);
+}
+
+.cs-story--his-and-her-scents .cs-block h2::before {
+  content: counter(hh-chapter, decimal-leading-zero);
+  font-family: var(--hh-sans);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--hh-gold-deep);
+}
+
+.cs-story--his-and-her-scents .cs-block h3 {
+  margin: 0 0 8px;
+  font-family: var(--hh-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--hh-gold-deep);
+}
+
+.cs-story--his-and-her-scents .cs-block p {
+  max-width: 68ch;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--hh-muted);
+}
+
+/* Strategy = blush pull-quote panel */
+.cs-story--his-and-her-scents .cs-block--accent {
+  margin: 8px 0;
+  padding: 24px 28px 26px;
+  border: 0;
+  border-left: 3px solid var(--hh-gold);
+  border-radius: 0;
+  background: var(--hh-blush-soft);
+}
+
+.cs-story--his-and-her-scents .cs-block--accent + .cs-block {
+  border-top: 0;
+}
+
+.cs-story--his-and-her-scents .cs-block--accent p {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--hh-ink);
+}
+
+/* Lists: gold diamond markers */
+.cs-story--his-and-her-scents .cs-list {
+  padding: 0;
+  list-style: none;
+  font-size: 0.97rem;
+  line-height: 1.6;
+  color: var(--hh-muted);
+}
+
+.cs-story--his-and-her-scents .cs-list li {
+  position: relative;
+  padding-left: 1.3rem;
+}
+
+.cs-story--his-and-her-scents .cs-list li + li {
+  margin-top: 6px;
+}
+
+.cs-story--his-and-her-scents .cs-list li::before {
+  content: "";
+  position: absolute;
+  left: 0.15rem;
+  top: 0.62em;
+  width: 5px;
+  height: 5px;
+  background: var(--hh-gold);
+  transform: rotate(45deg);
+}
+
+.cs-story--his-and-her-scents .cs-list--check li::before {
+  content: "";
+  color: inherit;
+}
+
+/* Services = hairline gold chips */
+.cs-story--his-and-her-scents .cs-tags {
+  gap: 8px;
+}
+
+.cs-story--his-and-her-scents .cs-tags li {
+  padding: 6px 14px;
+  border: 1px solid var(--hh-line);
+  border-radius: 999px;
+  background: var(--hh-ivory);
+  color: var(--hh-gold-deep);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Execution & results grids with hairline column rules */
+.cs-story--his-and-her-scents .cs-execGrid {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0;
+}
+
+.cs-story--his-and-her-scents .cs-execGrid > div,
+.cs-story--his-and-her-scents .cs-resultsGrid > div {
+  padding: 0 20px;
+  border-left: 1px solid var(--hh-line);
+}
+
+.cs-story--his-and-her-scents .cs-execGrid > div:first-child,
+.cs-story--his-and-her-scents .cs-resultsGrid > div:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.cs-story--his-and-her-scents .cs-execGrid > div:last-child,
+.cs-story--his-and-her-scents .cs-resultsGrid > div:last-child {
+  padding-right: 0;
+}
+
+.cs-story--his-and-her-scents .cs-resultsGrid {
+  gap: 0;
+}
+
+/* ---------- Aside: ivory invitation card ---------- */
+.cs-story--his-and-her-scents .cs-aside {
+  top: 96px;
+}
+
+.cs-story--his-and-her-scents .cs-asideCard {
+  position: relative;
+  padding: 24px 22px 22px;
+  border: 1px solid var(--hh-gold);
+  border-radius: 2px;
+  background: var(--hh-ivory);
+  color: var(--hh-ink);
+  box-shadow: 0 14px 34px rgba(138, 106, 47, 0.12);
+}
+
+.cs-story--his-and-her-scents .cs-asideCard::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid var(--hh-line);
+  pointer-events: none;
+}
+
+.cs-story--his-and-her-scents .cs-asideCard h3 {
+  margin: 0 0 12px;
+  font-family: var(--hh-serif);
+  font-size: 1.15rem;
+  color: var(--hh-ink);
+}
+
+.cs-story--his-and-her-scents .cs-asideList {
+  gap: 0;
+  margin-bottom: 18px;
+}
+
+.cs-story--his-and-her-scents .cs-asideList li {
+  padding: 8px 0;
+  border-radius: 0;
+  border-bottom: 1px solid rgba(184, 150, 79, 0.25);
+  background: transparent;
+  font-size: 0.88rem;
+  color: var(--hh-muted);
+}
+
+.cs-story--his-and-her-scents .cs-asideList li:last-child {
+  border-bottom: 0;
+}
+
+/* Buttons: boutique, squared, small-caps tracking */
+.cs-story--his-and-her-scents .cs-btn {
+  min-height: 0;
+  padding: 12px 18px;
+  border-radius: 2px;
+  font-family: var(--hh-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.cs-story--his-and-her-scents .cs-btn:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.cs-story--his-and-her-scents .cs-btn--primary,
+.cs-story--his-and-her-scents .cs-btn--white {
+  background: var(--hh-ink);
+  border-color: var(--hh-ink);
+  color: var(--hh-paper);
+}
+
+.cs-story--his-and-her-scents .cs-btn--primary:hover,
+.cs-story--his-and-her-scents .cs-btn--white:hover {
+  background: var(--hh-gold-deep);
+  border-color: var(--hh-gold-deep);
+  color: #fff;
+}
+
+.cs-story--his-and-her-scents .cs-btn--ghost {
+  border-color: transparent;
+  background: transparent;
+  color: var(--hh-gold-deep);
+  padding-top: 10px;
+  padding-bottom: 0;
+}
+
+.cs-story--his-and-her-scents .cs-btn--ghost:hover {
+  color: var(--hh-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ---------- Related stories ---------- */
+.cs-story--his-and-her-scents .cs-section--soft {
+  padding: 40px 0 46px;
+  border-top: 1px solid var(--hh-line);
+  background: var(--hh-blush-soft);
+}
+
+.cs-story--his-and-her-scents .cs-relatedHead {
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--hh-line);
+}
+
+.cs-story--his-and-her-scents .cs-relatedHead h2 {
+  font-family: var(--hh-serif);
+  font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+  color: var(--hh-ink);
+}
+
+.cs-story--his-and-her-scents .cs-relatedHead a {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--hh-gold-deep);
+}
+
+.cs-story--his-and-her-scents .ss-storyGrid {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.cs-story--his-and-her-scents .ss-story {
+  border: 1px solid var(--hh-line);
+  border-radius: 2px;
+  background: var(--hh-ivory);
+  box-shadow: none;
+}
+
+.cs-story--his-and-her-scents .ss-story:hover {
+  transform: none;
+  border-color: var(--hh-gold);
+  box-shadow: 0 12px 28px rgba(138, 106, 47, 0.14);
+}
+
+.cs-story--his-and-her-scents .ss-story__media img {
+  height: 150px;
+}
+
+.cs-story--his-and-her-scents .ss-story__body {
+  padding: 14px 16px 16px;
+}
+
+.cs-story--his-and-her-scents .ss-story__body span {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--hh-gold-deep);
+  font-size: 0.66rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.cs-story--his-and-her-scents .ss-story__body h3 {
+  margin: 6px 0 6px;
+  font-family: var(--hh-serif);
+  font-size: 1.05rem;
+  color: var(--hh-ink);
+}
+
+.cs-story--his-and-her-scents .ss-story__body h3 a:hover {
+  color: var(--hh-gold-deep);
+}
+
+.cs-story--his-and-her-scents .ss-story__body > p:last-of-type {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--hh-muted);
+}
+
+.cs-story--his-and-her-scents .ss-story__link {
+  color: var(--hh-gold-deep);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.cs-story--his-and-her-scents .ss-story__link:hover {
+  color: var(--hh-ink);
+}
+
+/* ---------- CTA: boutique invitation card ---------- */
+.cs-story--his-and-her-scents .cs-cta {
+  padding: 44px 0 52px;
+  background: linear-gradient(180deg, var(--hh-blush-soft) 0%, var(--hh-blush) 100%);
+  color: var(--hh-ink);
+}
+
+.cs-story--his-and-her-scents .cs-cta__inner {
+  position: relative;
+  max-width: 600px;
+  padding: 34px 36px 36px;
+  border: 1px solid var(--hh-gold);
+  background: var(--hh-ivory);
+  box-shadow: 0 18px 40px rgba(138, 106, 47, 0.14);
+}
+
+.cs-story--his-and-her-scents .cs-cta__inner::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid var(--hh-line);
+  pointer-events: none;
+}
+
+.cs-story--his-and-her-scents .cs-cta__inner::after {
+  content: "By invitation";
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0 14px;
+  background: var(--hh-ivory);
+  color: var(--hh-gold-deep);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.cs-story--his-and-her-scents .cs-cta__inner h2 {
+  margin: 0 0 8px;
+  font-family: var(--hh-serif);
+  font-weight: 700;
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  line-height: 1.2;
+  color: var(--hh-ink);
+}
+
+.cs-story--his-and-her-scents .cs-cta__inner p {
+  margin: 0 auto 18px;
+  max-width: 44ch;
+  font-size: 0.95rem;
+  color: var(--hh-muted);
+}
+
+.cs-story--his-and-her-scents .cs-cta__inner .cs-btn {
+  width: auto;
+  display: inline-flex;
+  padding: 13px 26px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .cs-story--his-and-her-scents .cs-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .cs-story--his-and-her-scents .cs-execGrid,
+  .cs-story--his-and-her-scents .cs-resultsGrid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .cs-story--his-and-her-scents .cs-execGrid > div,
+  .cs-story--his-and-her-scents .cs-resultsGrid > div {
+    padding: 0;
+    border-left: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .cs-story--his-and-her-scents .cs-hero {
+    padding: 22px 0 26px;
+  }
+
+  .cs-story--his-and-her-scents .cs-hero__overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(250, 245, 238, 0.96) 0%,
+      rgba(250, 245, 238, 0.92) 100%
+    );
+  }
+
+  .cs-story--his-and-her-scents .cs-hero h1 {
+    font-size: 1.85rem;
+  }
+
+  .cs-story--his-and-her-scents .cs-hero__metrics {
+    margin-top: 14px;
+    row-gap: 8px;
+  }
+
+  .cs-story--his-and-her-scents .cs-hero__metrics li,
+  .cs-story--his-and-her-scents .cs-hero__metrics li:last-child {
+    flex: 0 0 auto;
+    min-width: 0;
+    margin-right: 18px;
+    padding-right: 0;
+    border-right: 0;
+  }
+
+  .cs-story--his-and-her-scents .cs-hero__metrics li:last-child {
+    margin-right: 0;
+    padding-right: 0;
+  }
+
+  .cs-story--his-and-her-scents .cs-section {
+    padding: 32px 0 38px;
+  }
+
+  .cs-story--his-and-her-scents .cs-block {
+    padding: 20px 0 22px;
+  }
+
+  .cs-story--his-and-her-scents .cs-block--accent {
+    padding: 20px 18px 22px;
+  }
+
+  .cs-story--his-and-her-scents .cs-cta {
+    padding: 36px 0 40px;
+  }
+
+  .cs-story--his-and-her-scents .cs-cta__inner {
+    padding: 30px 20px 28px;
+    margin: 0 4%;
+  }
+
+  .cs-story--his-and-her-scents .ss-story__media img {
+    height: 170px;
+  }
+}

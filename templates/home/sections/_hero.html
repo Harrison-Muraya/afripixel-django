@@ -1,0 +1,81 @@
+<section class="hero-afripixel" id="home-hero" aria-label="Hero" data-home-hero data-home-chapter="home-hero">
+  <div class="hero-afripixel__bg" aria-hidden="true">
+    <video
+      class="hero-afripixel__video-bg"
+      data-hero-bg-video
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+      disablepictureinpicture
+      disableremoteplayback
+    >
+      <source src="{{ url_for('static', filename='videos/hero-home-bg.mp4') }}" type="video/mp4">
+    </video>
+    <div class="hero-afripixel__veil"></div>
+  </div>
+
+  <div class="hero-afripixel__flora" aria-hidden="true">
+    <span class="hero-afripixel__orb hero-afripixel__orb--left"></span>
+    <span class="hero-afripixel__orb hero-afripixel__orb--left-inner"></span>
+    <span class="hero-afripixel__orb hero-afripixel__orb--right"></span>
+  </div>
+
+  <svg class="hero-afripixel__network atlas-network" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+    <g class="hero-afripixel__net-live">
+      <!-- Base routes — kept clear of left headline ("Software") -->
+      <path class="lsa-path lsa-path--a atlas-path" pathLength="1" d="M520 205 H680 L820 275 H1060" fill="none" />
+      <path class="lsa-path lsa-path--b atlas-path" pathLength="1" d="M540 365 H700 L840 435 H1100" fill="none" />
+      <path class="lsa-path lsa-path--c atlas-path" pathLength="1" d="M720 125 V235 L820 275 L1020 185 V115" fill="none" />
+      <path class="lsa-path lsa-path--d atlas-path" pathLength="1" d="M1060 275 L1135 225 L1190 320" fill="none" />
+
+      <!-- Traveling packets (live after entrance) -->
+      <path class="lsa-packet lsa-packet--a" pathLength="1" d="M520 205 H680 L820 275 H1060" fill="none" />
+      <path class="lsa-packet lsa-packet--b" pathLength="1" d="M540 365 H700 L840 435 H1100" fill="none" />
+      <path class="lsa-packet lsa-packet--c" pathLength="1" d="M720 125 V235 L820 275 L1020 185 V115" fill="none" />
+      <path class="lsa-packet lsa-packet--d" pathLength="1" d="M1060 275 L1135 225 L1190 320" fill="none" />
+
+      <circle class="lsa-node atlas-node" cx="520" cy="205" r="3" />
+      <circle class="lsa-node atlas-node" cx="680" cy="205" r="2.75" />
+      <circle class="lsa-node atlas-node" cx="820" cy="275" r="3.5" />
+      <circle class="lsa-node lsa-node--signal atlas-node" cx="1060" cy="275" r="4" />
+      <circle class="lsa-node atlas-node" cx="1135" cy="225" r="2.75" />
+      <circle class="lsa-node lsa-node--accent atlas-node" cx="1190" cy="320" r="3.25" />
+      <circle class="lsa-node atlas-node" cx="540" cy="365" r="2.75" />
+      <circle class="lsa-node atlas-node" cx="700" cy="365" r="2.5" />
+      <circle class="lsa-node atlas-node" cx="840" cy="435" r="2.75" />
+      <circle class="lsa-node atlas-node" cx="1100" cy="435" r="3.25" />
+    </g>
+  </svg>
+
+  <div class="hero-afripixel__wrap">
+    <div class="hero-afripixel__content">
+      <h2 class="hero-afripixel__title">
+        <span class="hero-afripixel__line hero-afripixel__line--lead">We Build</span>
+        <span class="hero-afripixel__line hero-afripixel__line--lead">Websites</span>
+        <span class="hero-afripixel__line hero-afripixel__accent">And Systems.</span>
+      </h2>
+
+      <p class="hero-afripixel__lead">
+        We design, build, and support custom systems, websites, and digital platforms that help businesses streamline operations, improve efficiency, and grow.
+      </p>
+
+      <div class="hero-afripixel__actions">
+        <a class="hero-afripixel__btn hero-afripixel__btn--accent" href="{{ url_for('contact') }}">
+          Start Your Project
+          <svg class="hero-afripixel__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <a class="hero-afripixel__btn hero-afripixel__btn--primary" href="{{ url_for('custom_systems') }}">View Our Work</a>
+      </div>
+
+      <p class="hero-afripixel__caption">Custom-built for your business · Scalable solutions · From idea to deployment</p>
+    </div>
+  </div>
+
+  <div class="hero-afripixel__cue atlas-cue" aria-hidden="true">
+    <svg class="hero-afripixel__cue-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  </div>
+</section>

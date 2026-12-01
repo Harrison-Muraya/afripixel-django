@@ -1,0 +1,495 @@
+/* Lekha Trading: compact wholesale ledger */
+.cs-story--lekha-trading {
+  --lekha-ink: #132238;
+  --lekha-navy: #172b46;
+  --lekha-slate: #526174;
+  --lekha-line: #d8dde2;
+  --lekha-paper: #f7f5ef;
+  --lekha-gold: #b78331;
+  --lekha-rust: #a94f32;
+  background: var(--lekha-paper);
+  color: var(--lekha-ink);
+}
+
+.cs-story--lekha-trading .container {
+  width: min(1120px, 92%);
+}
+
+.cs-story--lekha-trading .cs-hero {
+  min-height: 390px;
+  padding: 38px 0 0;
+  align-items: stretch;
+  background: var(--lekha-navy);
+  border-bottom: 5px solid var(--lekha-gold);
+}
+
+.cs-story--lekha-trading .cs-hero__media {
+  left: 56%;
+}
+
+.cs-story--lekha-trading .cs-hero__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, var(--lekha-navy) 0, rgba(23, 43, 70, .55) 20%, rgba(23, 43, 70, .08) 60%),
+    linear-gradient(0deg, rgba(19, 34, 56, .3), rgba(19, 34, 56, .08));
+}
+
+.cs-story--lekha-trading .cs-hero__media img {
+  object-position: center 28%;
+  filter: saturate(.7) contrast(1.05);
+}
+
+.cs-story--lekha-trading .cs-hero__overlay {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 39px, rgba(255, 255, 255, .045) 39px 40px),
+    linear-gradient(90deg, var(--lekha-navy) 0 58%, transparent 58%);
+}
+
+.cs-story--lekha-trading .cs-hero__inner {
+  display: flex;
+  flex-direction: column;
+  width: min(1120px, 92%);
+  max-width: none;
+  color: #fff;
+}
+
+.cs-story--lekha-trading .cs-breadcrumb {
+  margin-bottom: 30px;
+  color: rgba(255, 255, 255, .62);
+  font-size: .76rem;
+  letter-spacing: .02em;
+}
+
+.cs-story--lekha-trading .cs-breadcrumb a {
+  color: rgba(255, 255, 255, .88);
+}
+
+.cs-story--lekha-trading .cs-pill {
+  align-self: flex-start;
+  margin-bottom: 10px;
+  padding: 5px 9px;
+  border: 0;
+  border-left: 3px solid var(--lekha-gold);
+  border-radius: 0;
+  background: rgba(255, 255, 255, .08);
+  color: #ead8b4;
+  font-size: .7rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.cs-story--lekha-trading .cs-hero h1 {
+  max-width: 52%;
+  margin-bottom: 6px;
+  font-size: clamp(2.25rem, 5vw, 4.25rem);
+  letter-spacing: -.045em;
+}
+
+.cs-story--lekha-trading .cs-hero__subtitle {
+  max-width: 50%;
+  color: #cbd3dc;
+  font-size: .95rem;
+  line-height: 1.45;
+}
+
+.cs-story--lekha-trading .cs-hero__metrics {
+  width: 58%;
+  margin: auto 0 0;
+  gap: 0;
+  border-top: 1px solid rgba(255, 255, 255, .18);
+}
+
+.cs-story--lekha-trading .cs-hero__metrics li {
+  flex: 1;
+  min-width: 0;
+  padding: 15px 18px 17px 0;
+  border: 0;
+  border-right: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 0;
+  background: transparent;
+}
+
+.cs-story--lekha-trading .cs-hero__metrics li + li {
+  padding-left: 18px;
+}
+
+.cs-story--lekha-trading .cs-hero__metrics strong {
+  color: var(--lekha-gold);
+  font-size: 1rem;
+}
+
+.cs-story--lekha-trading .cs-hero__metrics span {
+  color: rgba(255, 255, 255, .8);
+  font-size: .7rem;
+  letter-spacing: .025em;
+}
+
+.cs-story--lekha-trading .cs-section {
+  padding: 46px 0;
+}
+
+.cs-story--lekha-trading .cs-section--soft {
+  background: #ebe8e0;
+  border-top: 1px solid #d5d0c5;
+}
+
+.cs-story--lekha-trading .cs-layout {
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 42px;
+}
+
+.cs-story--lekha-trading .cs-main {
+  gap: 0;
+  border-top: 2px solid var(--lekha-navy);
+}
+
+.cs-story--lekha-trading .cs-block {
+  padding: 25px 4px;
+  border: 0;
+  border-bottom: 1px solid var(--lekha-line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.cs-story--lekha-trading .cs-block--accent {
+  margin: 0;
+  padding: 24px 28px;
+  border-bottom-color: #c9b997;
+  border-left: 4px solid var(--lekha-gold);
+  background: #eee8d9;
+}
+
+.cs-story--lekha-trading .cs-block h2 {
+  margin-bottom: 11px;
+  color: var(--lekha-navy);
+  font-size: clamp(1.25rem, 2.5vw, 1.55rem);
+  letter-spacing: -.02em;
+}
+
+.cs-story--lekha-trading .cs-block h3 {
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--lekha-line);
+  color: var(--lekha-rust);
+  font-size: .78rem;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+.cs-story--lekha-trading .cs-block p,
+.cs-story--lekha-trading .cs-list {
+  color: var(--lekha-slate);
+  font-size: .92rem;
+  line-height: 1.65;
+}
+
+.cs-story--lekha-trading .cs-list li + li {
+  margin-top: 5px;
+}
+
+.cs-story--lekha-trading .cs-list li::marker {
+  color: var(--lekha-gold);
+}
+
+.cs-story--lekha-trading .cs-list--check {
+  display: grid;
+  gap: 0;
+}
+
+.cs-story--lekha-trading .cs-list--check li {
+  padding: 7px 0 7px 19px;
+  border-bottom: 1px dotted #cbd0d5;
+}
+
+.cs-story--lekha-trading .cs-list--check li::before {
+  content: "—";
+  top: 7px;
+  color: var(--lekha-rust);
+}
+
+.cs-story--lekha-trading .cs-tags {
+  gap: 6px;
+}
+
+.cs-story--lekha-trading .cs-tags li {
+  padding: 7px 10px;
+  border: 1px solid #cbbd9f;
+  border-radius: 2px;
+  background: #f1ede3;
+  color: var(--lekha-navy);
+  font-size: .76rem;
+}
+
+.cs-story--lekha-trading .cs-execGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.cs-story--lekha-trading .cs-resultsGrid {
+  gap: 26px;
+}
+
+.cs-story--lekha-trading .cs-aside {
+  top: 76px;
+}
+
+.cs-story--lekha-trading .cs-asideCard {
+  padding: 0;
+  border: 1px solid #c9cfd5;
+  border-top: 4px solid var(--lekha-gold);
+  border-radius: 0;
+  background: #fff;
+  color: var(--lekha-ink);
+  box-shadow: 7px 7px 0 #ded9ce;
+}
+
+.cs-story--lekha-trading .cs-asideCard h3 {
+  margin: 0;
+  padding: 16px 17px 11px;
+  border-bottom: 1px solid var(--lekha-line);
+  color: var(--lekha-navy);
+  font-size: .78rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.cs-story--lekha-trading .cs-asideList {
+  margin: 0;
+  gap: 0;
+}
+
+.cs-story--lekha-trading .cs-asideList li {
+  padding: 9px 17px;
+  border-bottom: 1px dotted #ccd1d6;
+  border-radius: 0;
+  background: transparent;
+  color: var(--lekha-slate);
+  font-size: .8rem;
+}
+
+.cs-story--lekha-trading .cs-btn {
+  width: calc(100% - 32px);
+  margin-right: 16px;
+  margin-left: 16px;
+  padding: 10px 12px;
+  border-radius: 2px;
+  font-size: .77rem;
+  letter-spacing: .02em;
+}
+
+.cs-story--lekha-trading .cs-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 7px 14px rgba(19, 34, 56, .13);
+}
+
+.cs-story--lekha-trading .cs-btn--primary {
+  margin-top: 15px;
+  background: var(--lekha-rust);
+}
+
+.cs-story--lekha-trading .cs-btn--ghost {
+  margin-bottom: 16px;
+  border-color: #bfc6cd;
+  color: var(--lekha-navy);
+}
+
+.cs-story--lekha-trading .cs-relatedHead {
+  margin-bottom: 17px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--lekha-navy);
+}
+
+.cs-story--lekha-trading .cs-relatedHead h2 {
+  color: var(--lekha-navy);
+  font-size: 1.45rem;
+}
+
+.cs-story--lekha-trading .cs-relatedHead a,
+.cs-story--lekha-trading .ss-story__link {
+  color: var(--lekha-rust);
+}
+
+.cs-story--lekha-trading .ss-storyGrid {
+  gap: 18px;
+}
+
+.cs-story--lekha-trading .ss-story {
+  border: 1px solid #d5d0c5;
+  border-radius: 0;
+  background: var(--lekha-paper);
+  box-shadow: none;
+}
+
+.cs-story--lekha-trading .ss-story__media {
+  aspect-ratio: 2.2 / 1;
+}
+
+.cs-story--lekha-trading .ss-story__body {
+  padding: 17px;
+}
+
+.cs-story--lekha-trading .cs-cta {
+  padding: 40px 0;
+  border-top: 5px solid var(--lekha-gold);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 79px, rgba(255, 255, 255, .035) 79px 80px),
+    var(--lekha-navy);
+}
+
+.cs-story--lekha-trading .cs-cta__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 34px;
+  max-width: 1120px;
+  text-align: left;
+}
+
+.cs-story--lekha-trading .cs-cta__inner h2 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(1.5rem, 3vw, 2.15rem);
+}
+
+.cs-story--lekha-trading .cs-cta__inner p {
+  margin: 0;
+  color: #bdc6d1;
+  font-size: .88rem;
+}
+
+.cs-story--lekha-trading .cs-cta__inner .cs-btn--white {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  width: auto;
+  margin: 0;
+  border: 1px solid var(--lekha-gold);
+  background: var(--lekha-gold);
+  color: #fff;
+}
+
+@media (max-width: 960px) {
+  .cs-story--lekha-trading .cs-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .cs-story--lekha-trading .cs-execGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cs-story--lekha-trading .cs-aside {
+    max-width: 420px;
+  }
+}
+
+@media (max-width: 640px) {
+  .cs-story--lekha-trading .container {
+    width: min(100% - 32px, 1120px);
+  }
+
+  .cs-story--lekha-trading .cs-hero {
+    min-height: 470px;
+    padding: 24px 0 0;
+  }
+
+  .cs-story--lekha-trading .cs-hero__media {
+    top: 0;
+    bottom: auto;
+    left: 0;
+    height: 145px;
+    opacity: .42;
+  }
+
+  .cs-story--lekha-trading .cs-hero__media::after {
+    background: linear-gradient(0deg, var(--lekha-navy), rgba(23, 43, 70, .18));
+  }
+
+  .cs-story--lekha-trading .cs-hero__overlay {
+    background:
+      repeating-linear-gradient(0deg, transparent 0 39px, rgba(255, 255, 255, .04) 39px 40px),
+      linear-gradient(180deg, rgba(23, 43, 70, .28), var(--lekha-navy) 145px);
+  }
+
+  .cs-story--lekha-trading .cs-breadcrumb {
+    margin-bottom: 60px;
+    font-size: .68rem;
+  }
+
+  .cs-story--lekha-trading .cs-hero h1,
+  .cs-story--lekha-trading .cs-hero__subtitle {
+    max-width: 100%;
+  }
+
+  .cs-story--lekha-trading .cs-hero h1 {
+    font-size: 2.45rem;
+  }
+
+  .cs-story--lekha-trading .cs-hero__metrics {
+    width: 100%;
+  }
+
+  .cs-story--lekha-trading .cs-hero__metrics li {
+    flex: 1 1 33.333%;
+    min-width: 0;
+    padding: 12px 8px 14px 0;
+  }
+
+  .cs-story--lekha-trading .cs-hero__metrics li + li {
+    padding-left: 8px;
+  }
+
+  .cs-story--lekha-trading .cs-hero__metrics span {
+    font-size: .61rem;
+    line-height: 1.3;
+  }
+
+  .cs-story--lekha-trading .cs-section {
+    padding: 34px 0;
+  }
+
+  .cs-story--lekha-trading .cs-block {
+    padding: 21px 2px;
+  }
+
+  .cs-story--lekha-trading .cs-block--accent {
+    padding: 20px 18px;
+  }
+
+  .cs-story--lekha-trading .cs-execGrid,
+  .cs-story--lekha-trading .cs-resultsGrid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .cs-story--lekha-trading .cs-aside {
+    max-width: none;
+  }
+
+  .cs-story--lekha-trading .cs-relatedHead {
+    align-items: flex-end;
+  }
+
+  .cs-story--lekha-trading .cs-cta {
+    padding: 32px 0;
+  }
+
+  .cs-story--lekha-trading .cs-cta__inner {
+    display: block;
+  }
+
+  .cs-story--lekha-trading .cs-cta__inner p {
+    margin: 8px 0 18px;
+  }
+
+  .cs-story--lekha-trading .cs-cta__inner .cs-btn--white {
+    display: inline-flex;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-story--lekha-trading .cs-btn {
+    transition: none;
+  }
+}

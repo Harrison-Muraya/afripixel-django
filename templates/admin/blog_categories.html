@@ -1,0 +1,20 @@
+{% extends 'admin/base.html' %}
+{% block title %}Blog Categories | Admin{% endblock %}
+{% block admin_content %}
+<div class="grid2">
+  <div class="card">
+    <h3>Add category</h3>
+    <form method="post" class="adm-form-stack">
+      <label>Name<input name="name" required></label>
+      <button class="btn red" type="submit">Add Category</button>
+    </form>
+  </div>
+  <div class="card">
+    <h3>Existing categories</h3>
+    <table class="table">
+      <thead><tr><th>Name</th><th>Slug</th></tr></thead>
+      <tbody>{% for c in categories %}<tr><td>{{ c.name }}</td><td>{{ c.slug }}</td></tr>{% else %}<tr><td colspan="2">No categories yet.</td></tr>{% endfor %}</tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

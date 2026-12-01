@@ -1,0 +1,11 @@
+# robots.txt file for http://example.com
+
+User-agent: *
+Disallow: /admin/
+Disallow: /login/
+
+# Allow access to public directories
+Allow: /
+
+# Reference to the sitemap
+Sitemap: https://afripixelsolutions.com/sitemap.xml

@@ -1,0 +1,721 @@
+/* ==========================================================================
+   Events / TIK8 ticketing - "ticket stub" theme
+   Loads AFTER revamp.css; every selector is scoped to .cs-theme--events.
+   Language: perforated dashed dividers, notched stub chips, poster gallery,
+   full-bleed ink band CTA with a torn-ticket edge. Compact, thin, flat.
+   ========================================================================== */
+
+.cs-theme--events {
+  --ev-orange: #ee6f2b;
+  --ev-orange-deep: #b94310;
+  --ev-teal: #57b6b6;
+  --ev-teal-deep: #2a7f7f;
+  --ev-ink: #101116;
+  --ev-surface: #fcfcfc;
+  --ev-line: #e3e4e8;
+  --ev-dark: #111111;
+  --ev-pad: clamp(1.1rem, 2.4vw, 1.75rem);
+  --ev-perf: rgba(16, 17, 22, 0.32);
+  background: var(--ev-surface);
+  overflow-x: clip;
+}
+
+.cs-theme--events .cs-section:empty,
+.cs-theme--events .cs-detail-hero__metrics:empty,
+.cs-theme--events .cs-feature:empty,
+.cs-theme--events .cs-feature p:empty,
+.cs-theme--events .cs-video:not(:has(video, img, .cs-media-slot)) {
+  display: none;
+}
+
+/* ---------- Shared section rhythm ---------- */
+.cs-theme--events .cs-section {
+  padding: var(--ev-pad) 0;
+}
+.cs-theme--events .cs-section__head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  margin-bottom: 0.7rem;
+}
+.cs-theme--events .cs-section__head .cs-kicker {
+  margin: 0;
+}
+.cs-theme--events .cs-section__head h2 {
+  margin: 0;
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.cs-theme--events .cs-kicker {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  font-weight: 800;
+  color: var(--ev-orange-deep);
+  margin-bottom: 0.4rem;
+}
+.cs-theme--events .cs-lead {
+  font-size: clamp(0.98rem, 1.5vw, 1.08rem);
+  line-height: 1.62;
+  margin: 0;
+  max-width: 68ch;
+}
+
+/* ---------- Hero ---------- */
+.cs-theme--events .cs-detail-hero {
+  position: relative;
+  padding: clamp(1.25rem, 3vw, 2.1rem) 0 var(--ev-pad);
+  background: var(--ev-surface);
+  border-bottom: 2px dashed var(--ev-perf);
+}
+.cs-theme--events .cs-detail-hero__grid {
+  gap: clamp(1.1rem, 3vw, 2.25rem);
+  align-items: center;
+}
+.cs-theme--events .cs-detail-hero__copy {
+  min-width: 0;
+}
+.cs-theme--events .cs-detail-hero .cs-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.7rem;
+  padding: 0.28rem 0.7rem;
+  border-radius: 6px;
+  background: var(--ev-dark);
+  color: var(--ev-orange);
+  font-size: 0.7rem;
+}
+.cs-theme--events .cs-detail-hero .cs-kicker::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ev-orange);
+}
+.cs-theme--events .cs-detail-hero__title {
+  font-size: clamp(1.8rem, 3.6vw, 2.85rem);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.cs-theme--events .cs-detail-hero__alt {
+  margin: 0.5rem 0 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ev-teal-deep);
+}
+.cs-theme--events .cs-detail-hero__summary {
+  margin: 0.7rem 0 0;
+  font-size: clamp(1rem, 1.6vw, 1.12rem);
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ev-ink);
+}
+.cs-theme--events .cs-detail-hero__intro {
+  margin: 0.55rem 0 0;
+  font-size: 0.93rem;
+  line-height: 1.58;
+}
+.cs-theme--events .cs-detail-hero__visual {
+  min-width: 0;
+}
+.cs-theme--events .cs-detail-hero__img {
+  width: 100%;
+  height: auto;
+  max-height: min(42vh, 400px);
+  aspect-ratio: auto;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 12px;
+  border: 1px solid var(--ev-line);
+  background: #fff;
+  box-shadow: none;
+  outline: 1px dashed var(--ev-perf);
+  outline-offset: 5px;
+}
+.cs-theme--events .cs-media-slot--detail-hero {
+  min-height: 0;
+  max-height: min(42vh, 400px);
+  border-radius: 12px;
+}
+
+/* ---------- Metrics: hairline strip -> notched stub chips ---------- */
+.cs-theme--events .cs-detail-hero__metrics,
+.cs-theme--events .cs-detail-hero__metrics--bar,
+.cs-theme--events .cs-detail-hero__metrics--row,
+.cs-theme--events .cs-detail-hero__metrics--stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 0.95rem 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.cs-theme--events .cs-metric {
+  position: relative;
+  flex: 0 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.5rem 0.95rem 0.55rem;
+  border: 1px solid var(--ev-ink);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: none;
+}
+.cs-theme--events .cs-metric:last-child {
+  border-right: 1px solid var(--ev-ink);
+}
+/* side notches (half-circles cut into the chip) */
+.cs-theme--events .cs-metric::before,
+.cs-theme--events .cs-metric::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: var(--ev-surface);
+  border: 1px solid var(--ev-ink);
+  box-sizing: border-box;
+}
+.cs-theme--events .cs-metric::before {
+  left: -6px;
+  clip-path: inset(0 0 0 50%);
+}
+.cs-theme--events .cs-metric::after {
+  right: -6px;
+  clip-path: inset(0 50% 0 0);
+}
+.cs-theme--events .cs-metric strong {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  color: var(--ev-ink);
+  padding-bottom: 0.3rem;
+  border-bottom: 1px dashed var(--ev-perf);
+}
+.cs-theme--events .cs-metric strong::first-letter {
+  color: var(--ev-orange-deep);
+}
+.cs-theme--events .cs-metric span {
+  display: block;
+  margin: 0;
+  padding-top: 0.05rem;
+  font-size: 0.76rem;
+  line-height: 1.35;
+  color: #434753;
+}
+.cs-theme--events .cs-metric:nth-child(2n) {
+  background: #eaf6f6;
+}
+.cs-theme--events .cs-metric:nth-child(3n) {
+  background: #fff2ea;
+}
+
+/* ---------- Challenge: left stub + perforation + body ---------- */
+.cs-theme--events .cs-challenge {
+  padding-bottom: calc(var(--ev-pad) * 0.5);
+}
+.cs-theme--events .cs-challenge__dark {
+  position: relative;
+  display: grid;
+  grid-template-columns: clamp(7.5rem, 14vw, 9.5rem) minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 0;
+  padding: 0;
+  background: #fff;
+  color: var(--ev-ink);
+  border: 2px solid var(--ev-ink);
+  border-top: 2px solid var(--ev-ink);
+  border-radius: 12px;
+  box-shadow: none;
+}
+.cs-theme--events .cs-challenge__dark .cs-kicker {
+  grid-row: 1 / -1;
+  grid-column: 1;
+  margin: 0;
+  padding: 1rem 0.9rem;
+  display: flex;
+  align-items: flex-start;
+  background: var(--ev-teal);
+  color: var(--ev-ink);
+  border-right: 2px dashed var(--ev-ink);
+  border-radius: 10px 0 0 10px;
+  font-size: 0.74rem;
+  line-height: 1.3;
+}
+.cs-theme--events .cs-challenge__dark .cs-lead {
+  grid-column: 2;
+  padding: 1rem 1.15rem 0.35rem;
+  color: var(--ev-ink);
+  font-size: clamp(0.98rem, 1.5vw, 1.08rem);
+  line-height: 1.62;
+  max-width: none;
+}
+.cs-theme--events .cs-challenge__dark .cs-goal {
+  grid-column: 2;
+  margin: 0.45rem 1.15rem 1rem;
+  padding: 0.6rem 0 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px dashed var(--ev-perf);
+  border-radius: 0;
+  box-shadow: none;
+}
+.cs-theme--events .cs-challenge__dark .cs-goal__label {
+  display: inline-block;
+  margin-bottom: 0.15rem;
+  color: var(--ev-orange-deep);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.cs-theme--events .cs-challenge__dark .cs-goal p {
+  margin: 0;
+  color: var(--ev-ink);
+  font-size: clamp(1rem, 1.7vw, 1.18rem);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+}
+/* top/bottom notches on the perforation line */
+.cs-theme--events .cs-challenge__dark::before,
+.cs-theme--events .cs-challenge__dark::after {
+  content: "";
+  position: absolute;
+  left: calc(clamp(7.5rem, 14vw, 9.5rem) - 9px);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--ev-surface);
+  border: 2px solid var(--ev-ink);
+  box-sizing: border-box;
+  z-index: 1;
+}
+.cs-theme--events .cs-challenge__dark::before {
+  top: -9px;
+  clip-path: inset(50% 0 0 0);
+}
+.cs-theme--events .cs-challenge__dark::after {
+  bottom: -9px;
+  clip-path: inset(0 0 50% 0);
+}
+
+/* ---------- Platform: open perforated ledger, numbered route chips ---------- */
+.cs-theme--events .cs-platform {
+  padding-top: calc(var(--ev-pad) * 0.5);
+}
+.cs-theme--events .cs-platform__panel,
+.cs-theme--events .cs-built__panel {
+  padding: 0.9rem 0;
+  background: transparent;
+  border: 0;
+  border-top: 2px dashed var(--ev-perf);
+  border-bottom: 2px dashed var(--ev-perf);
+  border-radius: 0;
+  box-shadow: none;
+}
+.cs-theme--events .cs-platform__panel .cs-lead,
+.cs-theme--events .cs-result__panel .cs-lead,
+.cs-theme--events .cs-built__panel .cs-lead {
+  font-size: clamp(0.96rem, 1.4vw, 1.04rem);
+  line-height: 1.62;
+  color: #1f2430;
+  max-width: 78ch;
+}
+.cs-theme--events .cs-platform__panel .cs-kicker,
+.cs-theme--events .cs-result__panel .cs-kicker,
+.cs-theme--events .cs-built__panel .cs-kicker {
+  color: var(--ev-orange-deep);
+}
+.cs-theme--events .cs-platform__panel .cs-flow--chips {
+  counter-reset: ev-step;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.5rem;
+  margin: 0.85rem 0 0;
+}
+.cs-theme--events .cs-platform__panel .cs-flow--chips span {
+  counter-increment: ev-step;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.7rem 0.3rem 0.4rem;
+  border-radius: 6px;
+  background: #fff;
+  border: 1px solid var(--ev-ink);
+  color: var(--ev-ink);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.cs-theme--events .cs-platform__panel .cs-flow--chips span::before {
+  content: counter(ev-step, decimal-leading-zero);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+  background: var(--ev-ink);
+  color: var(--ev-orange);
+  font-size: 0.66rem;
+  letter-spacing: 0.05em;
+}
+
+/* ---------- Features: numbered ticket rows with dashed tear line ---------- */
+.cs-theme--events .cs-features {
+  padding-top: calc(var(--ev-pad) * 0.6);
+  padding-bottom: calc(var(--ev-pad) * 0.6);
+}
+.cs-theme--events .cs-features__grid {
+  counter-reset: ev-feat;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  align-items: stretch;
+}
+.cs-theme--events .cs-feature {
+  counter-increment: ev-feat;
+  position: relative;
+  min-width: 0;
+  padding: 0.85rem 1rem 0.9rem 3.6rem;
+  border: 1px solid var(--ev-ink);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: none;
+}
+.cs-theme--events .cs-feature::before {
+  content: counter(ev-feat, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2.7rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 2px dashed var(--ev-perf);
+  color: var(--ev-orange-deep);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+.cs-theme--events .cs-feature:nth-child(2n)::before {
+  color: var(--ev-teal-deep);
+}
+.cs-theme--events .cs-feature h2 {
+  margin: 0;
+  font-size: clamp(0.95rem, 1.4vw, 1.08rem);
+  font-weight: 750;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+.cs-theme--events .cs-feature p {
+  margin: 0.3rem 0 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+.cs-theme--events .cs-feature .cs-flow {
+  margin-top: 0.5rem;
+  display: inline-block;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background: #eaf6f6;
+  border: 1px solid var(--ev-teal);
+  color: var(--ev-teal-deep);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+/* ---------- Gallery: wide poster + stub caption ---------- */
+.cs-theme--events .cs-shots {
+  padding-top: calc(var(--ev-pad) * 0.6);
+}
+.cs-theme--events .cs-shots__gallery--events {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+.cs-theme--events .cs-shots__gallery--events .cs-shot {
+  grid-column: span 1;
+}
+.cs-theme--events .cs-shots__gallery--events .cs-shot:first-child,
+.cs-theme--events .cs-shots__gallery--events .cs-shot:only-child {
+  grid-column: 1 / -1;
+}
+.cs-theme--events .cs-shot__frame,
+.cs-theme--events .cs-shot--featured .cs-shot__frame,
+.cs-theme--events .cs-shot--mobile .cs-shot__frame,
+.cs-theme--events .cs-shots__gallery--pair .cs-shot__frame {
+  border: 2px solid var(--ev-ink);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: none;
+  max-height: min(50vh, 480px);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+.cs-theme--events .cs-shot__frame:hover {
+  border-color: var(--ev-orange);
+  transform: none;
+  box-shadow: none;
+}
+.cs-theme--events .cs-shot__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+.cs-theme--events .cs-shot figcaption {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.6rem;
+  margin: 0.5rem 0 0;
+  padding-top: 0.5rem;
+  border-top: 2px dashed var(--ev-perf);
+  color: var(--ev-ink);
+  font-size: 0.82rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.cs-theme--events .cs-shot figcaption::before {
+  content: "ADMIT ONE";
+  flex: 0 0 auto;
+  padding: 0.12rem 0.5rem;
+  border-radius: 4px;
+  background: var(--ev-dark);
+  color: var(--ev-orange);
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+.cs-theme--events .cs-media-slot {
+  border: 2px solid var(--ev-ink);
+  border-radius: 12px;
+  background: #f2f3f6;
+}
+
+/* ---------- Result / Built ---------- */
+.cs-theme--events .cs-result__panel {
+  padding: clamp(0.95rem, 2.2vw, 1.3rem) clamp(1rem, 2.4vw, 1.5rem);
+  background: #eaf6f6;
+  border: 1.5px dashed var(--ev-teal-deep);
+  border-radius: 12px;
+  box-shadow: none;
+}
+.cs-theme--events .cs-result__panel .cs-kicker {
+  color: var(--ev-teal-deep);
+}
+.cs-theme--events .cs-result__statement {
+  display: inline-block;
+  margin: 0.8rem 0 0;
+  padding: 0.35rem 0.8rem;
+  max-width: none;
+  border: 0;
+  border-radius: 6px;
+  background: var(--ev-dark);
+  color: var(--ev-orange);
+  font-size: clamp(1.1rem, 2.4vw, 1.5rem);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.cs-theme--events .cs-built {
+  padding-top: calc(var(--ev-pad) * 0.4);
+}
+
+/* ---------- Video (only renders when real media exists) ---------- */
+.cs-theme--events .cs-video__frame {
+  overflow: hidden;
+  border: 1px solid var(--ev-ink);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 14px 36px rgba(16, 17, 22, 0.06);
+}
+.cs-theme--events .cs-video__frame video,
+.cs-theme--events .cs-video__poster {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  background: transparent;
+}
+
+/* ---------- CTA: full-bleed ink band with torn-ticket edge ---------- */
+.cs-theme--events .cs-cta {
+  position: relative;
+  margin-top: var(--ev-pad);
+  padding: calc(var(--ev-pad) + 0.55rem) 0 var(--ev-pad);
+  background: var(--ev-dark);
+  color: #fff;
+}
+.cs-theme--events .cs-cta::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 7px;
+  background: radial-gradient(circle at 50% 0, var(--ev-surface) 5px, transparent 5.5px) 0 0 / 16px 7px repeat-x;
+  pointer-events: none;
+}
+.cs-theme--events .cs-cta__panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem 1.25rem;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.cs-theme--events .cs-cta__panel h2 {
+  flex: 1 1 14rem;
+  min-width: 0;
+  margin: 0;
+  white-space: normal;
+  font-size: clamp(1.25rem, 2.6vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+.cs-theme--events .cs-cta__panel .cs-btn,
+.cs-theme--events .cs-cta__panel .cs-btn--accent,
+.cs-theme--events .cs-cta__panel .cs-btn--lg {
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.6rem 1.6rem;
+  border-radius: 999px;
+  background: var(--ev-orange);
+  color: var(--ev-ink);
+  border: 0;
+  box-shadow: none;
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+.cs-theme--events .cs-cta__panel .cs-btn:hover,
+.cs-theme--events .cs-cta__panel .cs-btn--accent:hover,
+.cs-theme--events .cs-cta__panel .cs-btn--lg:hover {
+  background: #fff;
+  color: var(--ev-ink);
+  transform: none;
+  box-shadow: none;
+}
+.cs-theme--events .cs-cta__panel .cs-btn:focus-visible {
+  outline: 2px solid var(--ev-orange);
+  outline-offset: 3px;
+}
+
+/* ---------- Pager ---------- */
+.cs-theme--events .cs-pager {
+  padding: var(--ev-pad) 0 clamp(1.5rem, 3vw, 2.25rem);
+  background: var(--ev-surface);
+}
+.cs-theme--events .cs-pager__link,
+.cs-theme--events .cs-pager__current {
+  padding: 0.7rem 0.95rem;
+  border: 1px dashed var(--ev-perf);
+  border-radius: 10px;
+  background: #fff;
+}
+.cs-theme--events .cs-pager__link:hover {
+  border-style: solid;
+  border-color: var(--ev-orange);
+}
+
+/* ---------- Tablet / mobile ---------- */
+@media (max-width: 900px) {
+  .cs-theme--events .cs-detail-hero__grid,
+  .cs-theme--events .cs-detail-hero__grid--reverse {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cs-theme--events .cs-features__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .cs-theme--events .cs-detail-hero__title {
+    font-size: clamp(1.65rem, 7.2vw, 2.1rem);
+  }
+  .cs-theme--events .cs-detail-hero__img {
+    max-height: min(34vh, 300px);
+    outline-offset: 3px;
+  }
+  .cs-theme--events .cs-detail-hero__metrics {
+    gap: 0.5rem;
+  }
+  .cs-theme--events .cs-metric {
+    flex: 1 1 calc(50% - 0.5rem);
+    padding: 0.45rem 0.8rem 0.5rem;
+  }
+  .cs-theme--events .cs-metric:last-child:nth-child(odd) {
+    flex-basis: 100%;
+  }
+
+  .cs-theme--events .cs-challenge__dark {
+    display: block;
+  }
+  .cs-theme--events .cs-challenge__dark::before,
+  .cs-theme--events .cs-challenge__dark::after {
+    display: none;
+  }
+  .cs-theme--events .cs-challenge__dark .cs-kicker {
+    display: block;
+    padding: 0.55rem 1rem;
+    border-right: 0;
+    border-bottom: 2px dashed var(--ev-ink);
+    border-radius: 10px 10px 0 0;
+  }
+  .cs-theme--events .cs-challenge__dark .cs-lead {
+    padding: 0.85rem 1rem 0.3rem;
+  }
+  .cs-theme--events .cs-challenge__dark .cs-goal {
+    margin: 0.4rem 1rem 0.9rem;
+  }
+
+  .cs-theme--events .cs-shots__gallery--events {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cs-theme--events .cs-shot__frame,
+  .cs-theme--events .cs-shot--featured .cs-shot__frame,
+  .cs-theme--events .cs-shots__gallery--pair .cs-shot__frame {
+    max-height: min(36vh, 320px);
+  }
+
+  .cs-theme--events .cs-cta__panel {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .cs-theme--events .cs-cta__panel h2 {
+    flex: 0 0 auto;
+    width: 100%;
+    font-size: clamp(1.3rem, 6vw, 1.6rem);
+  }
+  .cs-theme--events .cs-cta__panel .cs-btn,
+  .cs-theme--events .cs-cta__panel .cs-btn--accent,
+  .cs-theme--events .cs-cta__panel .cs-btn--lg {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-theme--events .cs-cta__panel .cs-btn {
+    transition: none;
+  }
+}

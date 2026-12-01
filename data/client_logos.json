@@ -1,0 +1,168 @@
+{
+  "label": "Some Brands we've partnered with",
+  "static_dir": "img/clients",
+  "columns": 5,
+  "marquee_seconds": 45,
+  "logos": [
+    {
+      "file": "fresha.png",
+      "alt": "Fresha"
+    },
+    {
+      "file": "rhema-solar-energy.png",
+      "alt": "Rhema Solar Energy"
+    },
+    {
+      "file": "construction-hub.png",
+      "alt": "Construction Hub"
+    },
+    {
+      "file": "malike-digital.png",
+      "alt": "Malike Digital"
+    },
+    {
+      "file": "abony.png",
+      "alt": "Abony"
+    },
+    {
+      "file": "darubini.png",
+      "alt": "Darubini"
+    },
+    {
+      "file": "ducor-mall.png",
+      "alt": "Ducor Mall"
+    },
+    {
+      "file": "tulip-agri-consult.png",
+      "alt": "Tulip Agri Consult"
+    },
+    {
+      "file": "afriavo-orchards.png",
+      "alt": "Afriavo Orchards"
+    },
+    {
+      "file": "fortress.png",
+      "alt": "Fortress Electronics"
+    },
+    {
+      "file": "genspace.png",
+      "alt": "Genspace"
+    },
+    {
+      "file": "hugsfit.png",
+      "alt": "Hugsfit"
+    },
+    {
+      "file": "kencomputers.png",
+      "alt": "Ken Computers"
+    },
+    {
+      "file": "levelup.png",
+      "alt": "Level Up"
+    },
+    {
+      "file": "resellersprint.png",
+      "alt": "Resellers Print"
+    },
+    {
+      "file": "all-in-one-auto-spares.png",
+      "alt": "All in One Auto Spares"
+    },
+    {
+      "file": "computer-store-kenya.png",
+      "alt": "Computer Store Kenya"
+    },
+    {
+      "file": "evergreen-electronics.png",
+      "alt": "Evergreen Electronics"
+    },
+    {
+      "file": "grain-care-africa.png",
+      "alt": "Grain Care Africa"
+    },
+    {
+      "file": "his-and-her-scents.png",
+      "alt": "His and Her Scents"
+    },
+    {
+      "file": "wax-and-scents.jpg",
+      "alt": "Wax and Scents"
+    },
+    {
+      "file": "michaels-fragrance.jpg",
+      "alt": "Michaels Fragrance"
+    },
+    {
+      "file": "worldtek-networking.png",
+      "alt": "Worldtek Networking"
+    },
+    {
+      "file": "crab-kids-kenya.jpg",
+      "alt": "Crab Kids Kenya"
+    },
+    {
+      "file": "pet-food-warehouse.png",
+      "alt": "Pet Food Warehouse"
+    },
+    {
+      "file": "kimotho-associates.jpg",
+      "alt": "Kimotho Associates"
+    },
+    {
+      "file": "the-averis-group.png",
+      "alt": "The Averis Group"
+    },
+    {
+      "file": "spek-world.png",
+      "alt": "Spek World"
+    },
+    {
+      "file": "cent-sense.png",
+      "alt": "Cent Sense"
+    },
+    {
+      "file": "wilde-coast-ventures.png",
+      "alt": "Wilde Coast Ventures"
+    },
+    {
+      "file": "winpa-travel.jpg",
+      "alt": "Winpa Travel"
+    },
+    {
+      "file": "kitajy-tours.png",
+      "alt": "Kitajy Tours"
+    },
+    {
+      "file": "the-borne.png",
+      "alt": "The Borne Community"
+    },
+    {
+      "alt": "Bunarged",
+      "placeholder": true
+    },
+    {
+      "file": "dr-wash-laundromats.jpg",
+      "alt": "Dr Wash Laundromats"
+    },
+    {
+      "file": "tidy-up.png",
+      "alt": "Tidy Up"
+    },
+    {
+      "file": "goldenray-real-estate.jpg",
+      "alt": "GoldenRay Real Estate"
+    },
+    {
+      "file": "malel-heights.png",
+      "alt": "Malel Heights"
+    },
+    {
+      "file": "scalworks.jpg",
+      "alt": "Scalworks Scaffolding"
+    },
+    {
+      "file": "knorth-electrical.jpg",
+      "alt": "K North Electrical"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}We Build Websites And Systems. | AfriPixel{% endblock %}
+{% block description %}We design, build, and support custom systems, websites, and digital platforms that help businesses streamline operations, improve efficiency, and grow.{% endblock %}
+
+{% block content %}
+<div class="ap-intro" aria-hidden="true">
+  <span class="ap-intro__panel ap-intro__panel--left"></span>
+  <span class="ap-intro__panel ap-intro__panel--right"></span>
+  <span class="ap-intro__seam"></span>
+</div>
+<div class="home-v2">
+  {% include 'home/sections/_hero.html' %}
+  {% include 'home/sections/_services.html' %}
+  {% include 'home/sections/_impact.html' %}
+  {% include 'home/sections/_featured-work.html' %}
+  {% include 'home/sections/_process.html' %}
+  {% include 'home/sections/_why-us.html' %}
+  {% include 'shared/sections/_trusted-brands-and-logos.html' %}
+  {% include 'home/sections/_faq.html' %}
+  {% include 'home/sections/_final-cta.html' %}
+</div>
+{% endblock %}

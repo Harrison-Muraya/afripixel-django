@@ -1,0 +1,32 @@
+{% extends 'admin/base.html' %}
+{% set is_edit = user is not none %}
+{% block title %}{{ 'Edit user' if is_edit else 'New user' }} | Admin{% endblock %}
+{% block admin_content %}
+<div class="card" style="max-width:560px">
+  <h2>{{ 'Edit user' if is_edit else 'Create user' }}</h2>
+  <form method="post" class="grid2">
+    <label>Username<input name="username" required {% if is_edit %}readonly value="{{ user.username }}"{% endif %}></label>
+    <label>Email<input type="email" name="email" value="{{ user.email if user else '' }}" placeholder="For password reset emails"></label>
+    <label>Role
+      <select name="role">
+        {% for r in roles %}
+        <option value="{{ r }}" {% if user and user.role == r %}selected{% elif not user and r == 'blog' %}selected{% endif %}>{{ role_labels[r] }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label class="adm-checkbox-row"><input type="checkbox" name="is_active" value="1" {% if not user or user.is_active %}checked{% endif %}> Active</label>
+    <label class="adm-label-full">{% if is_edit %}New password (leave blank to keep current){% else %}Password{% endif %}<input type="password" name="password" {% if not is_edit %}required minlength="8"{% endif %} autocomplete="new-password"></label>
+    <div class="adm-form-actions adm-label-full">
+      <button class="btn red" type="submit">Save user</button>
+      <a class="btn" href="{{ url_for('admin_users') }}">Back</a>
+    </div>
+  </form>
+  {% if is_edit and user.email %}
+  <form method="post" action="{{ url_for('admin_user_reset_password', user_id=user.id) }}" class="adm-inline-form">
+    <button class="btn" type="submit">Email password reset link</button>
+  </form>
+  {% elif is_edit %}
+  <p class="adm-hint">Add an email address to enable “forgot password” for this user.</p>
+  {% endif %}
+</div>
+{% endblock %}

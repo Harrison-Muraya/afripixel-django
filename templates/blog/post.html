@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block og_type %}article{% endblock %}
+{% block title %}{{ post.seo_title or post.title }} | AfriPixel{% endblock %}
+{% block description %}{{ post.seo_description or post.excerpt or (post.content|striptags)[:160] }}{% endblock %}
+{% block content %}
+<section class="wd-section blog-post-page">
+  <div class="wd-container blog-post-page__inner">
+    <p class="blog-post-page__back"><a href="{{ url_for('blog_index') }}">&larr; Back to blog</a></p>
+    <article class="blog-post-article" itemscope itemtype="https://schema.org/BlogPosting">
+      <header class="blog-post-article__head">
+        <h1 itemprop="headline">{{ post.title }}</h1>
+        <p class="blog-post-article__meta">
+          {% if post.category %}<span itemprop="articleSection">{{ post.category.name }}</span><span class="blog-post-article__dot" aria-hidden="true">&middot;</span>{% endif %}
+          <time datetime="{{ (post.published_at or post.created_at).strftime('%Y-%m-%d') }}" itemprop="datePublished">{{ (post.published_at or post.created_at).strftime('%B %d, %Y') }}</time>
+        </p>
+      </header>
+      {% if post.featured_image %}
+      <figure class="blog-post-article__figure">
+        <img src="{{ post.featured_image | media_url }}" alt="{{ post.title }}" itemprop="image" width="900" height="506">
+      </figure>
+      {% endif %}
+      <div class="blog-post-article__body" itemprop="articleBody">{{ post_content_html|safe }}</div>
+    </article>
+  </div>
+</section>
+{% endblock %}

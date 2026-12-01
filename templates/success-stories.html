@@ -1,0 +1,182 @@
+{% extends 'base.html' %}
+{% block title %}Success Stories | AfriPixel{% endblock %}
+{% block description %}Real growth stories from fragrance, technology, and trading brands — backed by measurable digital marketing results with AfriPixel.{% endblock %}
+
+{% block content %}
+<div class="ss-page">
+  <section class="ss-hero">
+    <div class="ss-hero__mesh" aria-hidden="true"></div>
+    <div class="container ss-hero__grid" data-inview-section>
+      <div class="ss-hero__copy">
+        <p class="ss-hero__kicker" data-reveal>Success stories</p>
+        <h1 data-reveal>{{ ss_hero_title }}</h1>
+        <p class="ss-hero__lead" data-reveal>{{ ss_hero_subtitle }}</p>
+        <div class="ss-actions" data-reveal>
+          <a class="ss-btn ss-btn--blue" href="{{ url_for('contact') }}">Book a Free Strategy Call</a>
+          <a class="ss-btn ss-btn--outline" href="#stories">View case studies</a>
+        </div>
+        {% if case_studies %}
+        <ul class="ss-hero__meta" data-reveal aria-label="At a glance">
+          <li><strong>{{ case_studies|length }}</strong><span>Published studies</span></li>
+          {% for study in case_studies[:2] %}
+            {% for metric in (study.metrics or [])[:1] %}
+          <li><strong>{{ metric.value }}</strong><span>{{ study.title }} — {{ metric.label }}</span></li>
+            {% endfor %}
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+      <div class="ss-hero__visual" data-reveal>
+        <div class="ss-hero__frame">
+          <img
+            class="ss-hero__img"
+            src="{{ ss_hero_image_src }}"
+            alt="{{ ss_hero_image_alt }}"
+            width="800"
+            height="800"
+            loading="eager"
+            fetchpriority="high"
+            data-img-fallback
+          >
+        </div>
+        {% if case_studies %}
+        <div class="ss-hero__thumbs" aria-label="Featured case studies">
+          {% for study in case_studies %}
+          <a class="ss-hero__thumb ss-hero__thumb--{{ study.slug }}" href="{{ url_for('case_study_detail', slug=study.slug) }}">
+            {% if study.card_image_src %}
+            <img data-img-fallback src="{{ study.card_image_src }}" alt="{{ study.title }}" width="120" height="80" loading="lazy">
+            {% endif %}
+            <span>{{ study.title }}</span>
+          </a>
+          {% endfor %}
+        </div>
+        {% endif %}
+        <div class="ss-hero__blob ss-hero__blob--blue" aria-hidden="true"></div>
+        <div class="ss-hero__blob ss-hero__blob--red" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  {% if case_studies %}
+  <section class="ss-proof">
+    <div class="container ss-proof__grid">
+      {% for study in case_studies %}
+        {% for metric in (study.metrics or [])[:1] %}
+      <article>
+        <strong>{{ metric.value }}</strong>
+        <span>{{ study.title }} — {{ metric.label }}</span>
+      </article>
+        {% else %}
+      <article>
+        <strong>✓</strong>
+        <span>{{ study.title }}</span>
+      </article>
+        {% endfor %}
+      {% endfor %}
+      <article>
+        <strong>{{ case_studies|length }}</strong>
+        <span>Published case studies</span>
+      </article>
+    </div>
+  </section>
+
+  {% if case_study_categories %}
+  <section class="ss-filterBar">
+    <div class="container">
+      <div class="wd-filters" data-filter-group>
+        <button class="wd-filter is-active" type="button" data-filter="All">All</button>
+        {% for cat in case_study_categories %}
+        <button class="wd-filter" type="button" data-filter="{{ cat }}">{{ cat }}</button>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="ss-section" id="stories">
+    <div class="container">
+      <header class="ss-head">
+        <h2>Featured Case Studies</h2>
+        <p>Evidence-backed wins from campaigns we built, optimized, and scaled for real clients.</p>
+      </header>
+      <div class="ss-storyGrid" data-project-grid>
+        {% for study in case_studies %}
+        <article class="ss-story ss-story--{{ study.slug }}" data-tag="{{ study.category }}">
+          <a class="ss-story__media" href="{{ url_for('case_study_detail', slug=study.slug) }}" aria-label="View case study: {{ study.title }}">
+            {% if study.card_image_src %}
+            <img data-img-fallback src="{{ study.card_image_src }}" alt="{{ study.title }}" loading="lazy" width="640" height="400">
+            {% endif %}
+          </a>
+          <div class="ss-story__body">
+            <span>{{ study.category }}</span>
+            <h3><a href="{{ url_for('case_study_detail', slug=study.slug) }}">{{ study.title }}</a></h3>
+            {% if study.subtitle %}<p class="ss-story__subtitle">{{ study.subtitle }}</p>{% endif %}
+            <p>{{ study.excerpt }}</p>
+            {% if study.metrics %}
+            <ul class="ss-story__metrics" aria-label="Key outcomes">
+              {% for metric in study.metrics %}
+              <li><strong>{{ metric.value }}</strong> {{ metric.label }}</li>
+              {% endfor %}
+            </ul>
+            {% endif %}
+            <a class="ss-story__link" href="{{ url_for('case_study_detail', slug=study.slug) }}">Learn more <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  {% else %}
+  <section class="ss-section" id="stories">
+    <div class="container">
+      <header class="ss-head">
+        <h2>Case studies coming soon</h2>
+        <p>We are preparing our latest client success stories. <a href="{{ url_for('contact') }}">Get in touch</a> to hear how we can help your brand grow.</p>
+      </header>
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="ss-section ss-section--soft">
+    <div class="container">
+      <header class="ss-head"><h2>Data-Driven Results You Can See</h2></header>
+      <div class="ss-visuals">
+        <article><img data-img-fallback src="https://images.unsplash.com/photo-1686061593213-98dad7c599b9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080" alt="Analytics dashboard" loading="lazy" width="640" height="480"><span>Real-Time Analytics Dashboard</span></article>
+        <article><img data-img-fallback src="https://images.unsplash.com/photo-1686061592689-312bbfb5c055?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080" alt="Campaign performance" loading="lazy" width="640" height="480"><span>Campaign Performance Tracking</span></article>
+        <article><img data-img-fallback src="https://images.unsplash.com/photo-1758876202980-0a28b744fb24?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080" alt="Lead generation data" loading="lazy" width="640" height="480"><span>Lead Generation &amp; CRM Data</span></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="ss-section ss-section--ctaA">
+    <div class="container ss-cta">
+      <h2>Want Results Like These?</h2>
+      <p>Let's discuss how we can transform your digital marketing and drive measurable growth.</p>
+      <a class="ss-btn ss-btn--white" href="{{ url_for('contact') }}">Book a Free Strategy Call</a>
+    </div>
+  </section>
+
+  <section class="ss-section">
+    <div class="container">
+      <header class="ss-head"><h2>Our Proven Process</h2></header>
+      <div class="ss-steps">
+        <article><strong>01</strong><h3>Strategy</h3><p>Deep dive into your audience, offer, and business goals.</p></article>
+        <article><strong>02</strong><h3>Execution</h3><p>Launch campaigns with compelling creative and clear tracking.</p></article>
+        <article><strong>03</strong><h3>Optimization</h3><p>Continuous testing to improve ROAS, CPL, and conversion quality.</p></article>
+        <article><strong>04</strong><h3>Scaling</h3><p>Double down on winners and expand with confidence.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="ss-section ss-section--ctaB">
+    <div class="container ss-cta">
+      <h2>Your Success Story Could Be Next</h2>
+      <p>Join businesses already seeing strong growth with data-driven digital marketing.</p>
+      <div class="ss-actions">
+        <a class="ss-btn ss-btn--red" href="{{ url_for('contact') }}">Start Your Project</a>
+        <a class="ss-btn ss-btn--outlineLight" href="{{ url_for('contact') }}">Book a Free Call</a>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}

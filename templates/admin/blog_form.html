@@ -1,0 +1,87 @@
+{% extends 'admin/base.html' %}
+{% set is_edit = post is not none %}
+{% block title %}{{ 'Edit Post' if is_edit else 'New Post' }} | Admin{% endblock %}
+{% block admin_content %}
+<form method="post" class="adm-post-editor" enctype="multipart/form-data" data-blog-form>
+  <div class="adm-post-editor__main">
+    <label class="adm-post-title">
+      <span class="sr-only">Title</span>
+      <input type="text" name="title" required placeholder="Add title" value="{{ post.title if post else '' }}" data-post-title>
+    </label>
+
+    <div class="adm-featured">
+      <p class="adm-featured__label">Featured image</p>
+      <input type="hidden" name="featured_remove" value="0" data-featured-remove-flag>
+      <div class="adm-featured__preview" data-featured-preview {% if not post or not post.featured_image %}hidden{% endif %}>
+        <img src="{% if post and post.featured_image %}{{ post.featured_image | media_url }}{% endif %}" alt="" data-featured-img>
+        <button type="button" class="adm-featured__remove" data-featured-remove aria-label="Remove featured image">×</button>
+      </div>
+      <div class="adm-featured__actions">
+        <label class="btn">{% if post and post.featured_image %}Replace image{% else %}Upload image{% endif %}<input type="file" name="featured_file" accept="image/jpeg,image/png,image/webp,image/gif" hidden data-featured-file></label>
+        <p class="adm-featured__hint">JPEG, PNG, WebP, or GIF. Saved when you publish or update the post.</p>
+      </div>
+    </div>
+
+    <label class="adm-editor-wrap">
+      <span class="adm-editor-wrap__label">Content</span>
+      <textarea id="content-editor" name="content" data-content-editor>{{ post.content if post else '' }}</textarea>
+    </label>
+  </div>
+
+  <aside class="adm-post-editor__sidebar">
+    <div class="adm-panel">
+      <h3>Publish</h3>
+      <label>Status
+        <select name="status">
+          {% for st in ['draft', 'published'] %}
+          <option value="{{ st }}" {% if (post and post.status == st) or (not post and st == 'draft') %}selected{% endif %}>{{ st|capitalize }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Category
+        <select name="category_id">
+          <option value="">Uncategorized</option>
+          {% for c in categories %}
+          <option value="{{ c.id }}" {% if post and post.category_id == c.id %}selected{% endif %}>{{ c.name }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <div class="adm-form-actions adm-form-actions--stack">
+        <button class="btn red" type="submit">{% if is_edit %}Update{% else %}Publish{% endif %}</button>
+        <a class="btn" href="{{ url_for('admin_blog') }}">Cancel</a>
+        {% if is_edit and post.status == 'published' %}
+        <a class="btn" href="{{ url_for('blog_post', slug=post.slug) }}" target="_blank" rel="noopener">View post</a>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="adm-panel">
+      <h3>Excerpt</h3>
+      <textarea name="excerpt" rows="4" placeholder="Short summary for blog listing…">{{ post.excerpt if post else '' }}</textarea>
+    </div>
+
+    <details class="adm-panel adm-panel--fold">
+      <summary>SEO (optional)</summary>
+      <label>SEO title<input name="seo_title" value="{{ post.seo_title if post else '' }}" data-seo-title></label>
+      <label>Meta description<textarea name="seo_description" rows="3">{{ post.seo_description if post else '' }}</textarea></label>
+      <label>Keywords<input name="seo_keywords" value="{{ post.seo_keywords if post else '' }}"></label>
+      <label>Canonical URL<input name="canonical_url" value="{{ post.canonical_url if post else '' }}"></label>
+    </details>
+  </aside>
+</form>
+{% endblock %}
+
+{% block admin_scripts %}
+{% if tinymce_api_key %}
+<script src="https://cdn.tiny.cloud/1/{{ tinymce_api_key }}/tinymce/7/tinymce.min.js" referrerpolicy="origin"></script>
+{% else %}
+<script src="https://cdn.jsdelivr.net/npm/tinymce@7/tinymce.min.js"></script>
+{% endif %}
+<script>
+  window.AFRIPixelBlogEditor = {
+    uploadUrl: {{ url_for('admin_blog_upload_image')|tojson }},
+    useCloud: {{ (tinymce_api_key != '')|tojson }}
+  };
+</script>
+<script src="{{ url_for('static', filename='js/admin-blog.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+
+{% block title %}Custom Systems | AfriPixel{% endblock %}
+{% block description %}{{ cs_hero_supporting[:160] }}{% endblock %}
+
+{% block content %}
+<div class="cs-page">
+  <section class="cs-landing-hero" data-cs-hero data-inview-section>
+    <div class="cs-landing-hero__media" aria-hidden="false">
+      {% if cs_hero_image_src %}
+      <img src="{{ cs_hero_image_src }}" alt="{{ cs_hero_image_alt }}" class="cs-landing-hero__img" data-reveal>
+      {% else %}
+      <div class="cs-media-slot cs-media-slot--hero" data-reveal>
+        <span>Hero image slot</span>
+        <small>assets/img/custom-systems/landing/hero.jpg</small>
+      </div>
+      {% endif %}
+      <div class="cs-landing-hero__shade" aria-hidden="true"></div>
+    </div>
+    <div class="cs-container cs-landing-hero__content">
+      <h1 class="cs-landing-hero__title" data-reveal>{{ cs_hero_title }}</h1>
+      {% if cs_hero_supporting %}
+      <p class="cs-landing-hero__copy" data-reveal data-delay="0.08">{{ cs_hero_supporting }}</p>
+      {% endif %}
+      <div class="cs-landing-hero__actions" data-reveal data-delay="0.18">
+        <a class="cs-hero-btn cs-hero-btn--primary" href="#systems">View Systems</a>
+        <a class="cs-hero-btn cs-hero-btn--secondary" href="{{ url_for('contact') }}">Talk to AfriPixel</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-listing" id="systems" data-inview-section aria-labelledby="cs-listing-title">
+    <div class="cs-container">
+      <header class="cs-listing__head" data-reveal>
+        <h2 id="cs-listing-title" class="cs-kicker">Some of <strong>Our systems</strong></h2>
+        <p class="cs-listing__count">
+          <strong>{{ '%02d'|format(custom_systems|length) }}</strong>
+          <span>systems<br>in the portfolio</span>
+        </p>
+      </header>
+
+      <div class="cs-listing__toolbar">
+        <p class="cs-listing__filter-label">Browse by focus</p>
+        <div class="cs-listing__filters" data-cs-filters hidden role="group" aria-label="Filter systems by focus">
+          <button class="cs-filter-chip is-active" type="button" data-cs-filter="all" aria-controls="cs-system-grid" aria-pressed="true">
+            All systems <span>{{ '%02d'|format(custom_systems|length) }}</span>
+          </button>
+          <button class="cs-filter-chip" type="button" data-cs-filter="commerce" aria-controls="cs-system-grid" aria-pressed="false">E-commerce</button>
+          <button class="cs-filter-chip" type="button" data-cs-filter="events" aria-controls="cs-system-grid" aria-pressed="false">Events</button>
+          <button class="cs-filter-chip" type="button" data-cs-filter="membership" aria-controls="cs-system-grid" aria-pressed="false">Membership</button>
+          <button class="cs-filter-chip" type="button" data-cs-filter="ai" aria-controls="cs-system-grid" aria-pressed="false">AI</button>
+          <button class="cs-filter-chip" type="button" data-cs-filter="clinical" aria-controls="cs-system-grid" aria-pressed="false">Healthcare</button>
+          <button class="cs-filter-chip" type="button" data-cs-filter="industrial" aria-controls="cs-system-grid" aria-pressed="false">Construction</button>
+        </div>
+      </div>
+      <p class="cs-listing__filter-status" data-cs-filter-status aria-live="polite" hidden></p>
+
+      <div class="cs-listing__grid" id="cs-system-grid">
+        {% for system in custom_systems %}
+        <article class="cs-card cs-card--{{ system.theme or 'commerce' }}" data-cs-filter-card data-cs-category="{{ system.theme or 'commerce' }}" data-reveal data-delay="{{ '%.2f'|format((loop.index0 % 3) * 0.06) }}">
+          <a class="cs-card__media" href="{{ url_for('custom_system_detail', slug=system.slug) }}" aria-label="View system: {{ system.nav_label }}">
+            {% if system.card_image_src or system.hero_image_src %}
+            <img src="{{ system.card_image_src or system.hero_image_src }}" alt="{{ system.title }}" loading="lazy">
+            {% else %}
+            <div class="cs-media-slot cs-media-slot--card">
+              <span>{{ system.number }}</span>
+              <small>Screenshot slot</small>
+            </div>
+            {% endif %}
+            <span class="cs-card__index">{{ system.number }}</span>
+            <span class="cs-card__media-action" aria-hidden="true">Explore system <span>↗</span></span>
+          </a>
+          <div class="cs-card__body">
+            <p class="cs-card__eyebrow">{{ system.eyebrow or system.nav_label }}</p>
+            <h3><a href="{{ url_for('custom_system_detail', slug=system.slug) }}">{{ system.title }}</a></h3>
+            {% if system.title_alt and not system.content_complete %}
+            <p class="cs-card__alt">{{ system.title_alt }}</p>
+            {% endif %}
+            {% if system.summary %}
+            <p class="cs-card__summary">{{ system.summary }}</p>
+            {% elif system.intro %}
+            <p class="cs-card__summary">{{ system.intro }}</p>
+            {% endif %}
+            {% if system.metrics %}
+            <div class="cs-card__metrics">
+              {% for metric in system.metrics[:2] %}
+              <div>
+                <strong>{{ metric.value }}</strong>
+                <span>{{ metric.label }}</span>
+              </div>
+              {% endfor %}
+            </div>
+            {% endif %}
+            <a class="cs-card__link" href="{{ url_for('custom_system_detail', slug=system.slug) }}">View System <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  {% with client_logos_home_style=true %}
+  {% include 'shared/sections/_client-logos-marquee.html' %}
+  {% endwith %}
+</div>
+{% endblock %}

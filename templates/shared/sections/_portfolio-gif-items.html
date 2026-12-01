@@ -1,0 +1,17 @@
+{% for fname in portfolio_gifs %}
+  {% set slug = fname.split('.')[:-1]|join('.') if '.' in fname else fname %}
+  {% set readable = slug.replace('_', ' ').replace('-', ' ') %}
+
+  <figure class="pf-gif-card" data-reveal>
+    <div class="pf-gif-card__frame">
+      <img
+        class="pf-gif-card__img"
+        src="{{ url_for('static', filename=portfolio_gif_static_rel ~ '/' ~ fname) }}"
+        alt="{{ readable }} — website preview"
+        loading="lazy"
+        decoding="async"
+      >
+    </div>
+    <figcaption class="pf-gif-card__caption">{{ readable }}</figcaption>
+  </figure>
+{% endfor %}

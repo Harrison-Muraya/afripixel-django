@@ -1,0 +1,54 @@
+{% extends 'admin/base.html' %}
+{% block title %}Lead #{{ lead.id }} | Admin{% endblock %}
+{% block admin_content %}
+<div class="grid2">
+  <div class="card">
+    <h3>Lead details</h3>
+    <p><strong>Name:</strong> {{ lead.name or '—' }}</p>
+    <p><strong>Email:</strong> {{ lead.email or '—' }}</p>
+    <p><strong>Phone:</strong> {{ lead.phone or '—' }}</p>
+    <p><strong>Company:</strong> {{ lead.company or '—' }}</p>
+    <p><strong>Service:</strong> {{ lead.service or '—' }}</p>
+    <p><strong>Form type:</strong> {{ lead.form_type }}</p>
+    <p><strong>Path:</strong> {{ lead.source_path or '—' }}</p>
+    <p><strong>Created:</strong> {{ lead.created_at.strftime('%Y-%m-%d %H:%M') }}</p>
+    <p><strong>Message:</strong><br>{{ lead.message or '—' }}</p>
+  </div>
+  {% if lead_payload %}
+  <div class="card" style="grid-column: 1 / -1;">
+    <h3>Full form submission</h3>
+    <p class="muted">All fields as submitted (same data as notification email).</p>
+    <table class="table" style="width:100%; border-collapse: collapse;">
+      <tbody>
+        {% for key, val in lead_payload.items() %}
+        <tr style="border-bottom: 1px solid #e5e7eb;">
+          <td style="padding: 8px 12px 8px 0; vertical-align: top; font-weight: 600; white-space: nowrap;">{{ key }}</td>
+          <td style="padding: 8px 0; word-break: break-word;">
+            {% if val is string %}
+              {{ val or '—' }}
+            {% elif val is sequence %}
+              {{ val | join('; ') if val else '—' }}
+            {% else %}
+              {{ val or '—' }}
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+  <div class="card">
+    <h3>Pipeline update</h3>
+    <form method="post">
+      <label>Status
+        <select name="status">{% for st in ['new','contacted','won','lost'] %}<option value="{{ st }}" {% if lead.status==st %}selected{% endif %}>{{ st }}</option>{% endfor %}</select>
+      </label>
+      <label>Notes
+        <textarea name="notes" rows="10">{{ lead.notes }}</textarea>
+      </label>
+      <button class="btn red" type="submit">Save</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

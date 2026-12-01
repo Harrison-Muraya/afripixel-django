@@ -1,0 +1,200 @@
+{
+  "_readme": "GIFs live under static/img/project/featured/<folder>/ (override root with env FEATURED_PROJECTS_STATIC_BASE or JSON base_dir). Add a category block + matching folder + drop .gif files. Each item lists gif basename only; title/description/href optional (href must be https:// or http://). Cards appear only when the file exists. Env FEATURED_PROJECTS_JSON points to another file path if needed.",
+  "section_title": "Featured Projects",
+  "section_subtitle": "Browse our portfolio of successful website projects",
+  "categories": [
+        {
+      "label": "E-commerce",
+      "folder": "ecommerce",
+      "items": [
+        {
+          "gif": "advanced.gif",
+          "title": "Advanced Trumark",
+          "description": "",
+          "href": "https://advancedtrumarksolutions.co.ke/"
+        },
+        {
+          "gif": "his and her.gif",
+          "title": "His and Her Scents",
+          "description": "",
+          "href": "https://hisandherscents.co.ke/"
+        },
+        {
+          "gif": "genuineexuk.gif",
+          "title": "Genuine Ex UK ",
+          "description": "",
+          "href": "https://gem-importers.com/"
+        },
+         {
+          "gif": "fortress.gif",
+          "title": "Fortress Electronics",
+          "description": "",
+          "href": "https://fortresselectronics.co.ke/"
+        },
+          {
+          "gif": "eurofix.gif",
+          "title": "Eurofix Industries ",
+          "description": "",
+          "href": "http://eurofixindustries.com/"
+        },
+        {
+          "gif": "all in one.gif",
+          "title": "All in One Auto Spares ",
+          "description": "",
+          "href": "https://allinoneautospare.com/"
+        },
+         {
+          "gif": "blessed.gif",
+          "title": "Blessed Power Tools ",
+          "description": "",
+          "href": "http://blessedtoolsltd.com/"
+        }
+      ]
+    },
+    {
+      "label": "Corporate",
+      "folder": "corporate",
+      "items": [
+        {
+          "gif": "nerdherd.gif",
+          "title": "Nerdherd East Africa",
+          "description": "",
+          "href": "https://nerdherdeastafrica.com/"
+        },
+        {
+          "gif": "centesense.gif",
+          "title": "Centesense Consulting",
+          "description": "",
+          "href": "https://centsense.co.ke/"
+        },
+        {
+          "gif": "iworkmate.gif",
+          "title": "IWorkmate Va",
+          "description": "",
+          "href": "https://iworkmateva.com/"
+        }
+      ]
+    },
+
+    {
+      "label": "Real Estate",
+      "folder": "real-estate",
+      "items": [
+        {
+          "gif": "mval.gif",
+          "title": "Mval Properties",
+          "description": "",
+          "href": "https://m-val.co.ke/"
+        },
+        {
+          "gif": "zainp.gif",
+          "title": "Zain  Properties",
+          "description": "",
+          "href": "#"
+        },
+        {
+          "gif": "parkin.gif",
+          "title": "Parkin Properties",
+          "description": "",
+          "href": "https://parkinproperties.com/"
+        }
+      ]
+    },
+       {
+      "label": "Parastatals",
+      "folder": "parastatals",
+      "items": [
+        {
+          "gif": "smsk.gif",
+          "title": "SMSK Kenya",
+          "description": "",
+          "href": "https://sportsmedicinesocietyofkenya.org/"
+        },
+         {
+          "gif": "bunarged.gif",
+          "title": "Afya Direct Health",
+          "description": "",
+          "href": "https://bunarged.org/en/home/"
+        }
+      ]
+    },
+    {
+      "label": "Healthcare",
+      "folder": "healthcare",
+      "items": [
+        {
+          "gif": "afyadirect.gif",
+          "title": "Afya Direct",
+          "description": "",
+          "href": "https://myafyadirect.com/"
+        },
+         {
+          "gif": "sileto.gif",
+          "title": "Sileto Health",
+          "description": "",
+          "href": "http://siletonutrition.com/"
+        }
+      ]
+    },
+    {
+      "label": "Tourism",
+      "folder": "tourism",
+      "items": [
+        {
+          "gif": "kitajy.gif",
+          "title": "Kitajy Tours and Travel",
+          "description": "",
+          "href": "https://kitajytours.com/"
+        }
+      ]
+    },
+     {
+      "label": "Solar Energy",
+      "folder": "solar",
+      "items": [
+        {
+          "gif": "freevolt.gif",
+          "title": "Frevolt Solar Systems",
+          "description": "",
+          "href": "https://freevoltsolarsystems.co.ke/"
+        },
+         {
+          "gif": "yachu.gif",
+          "title": "Yachu Solar",
+          "description": "",
+          "href": "http://yachusolar.co.ke/"
+        },
+         {
+          "gif": "knorth.gif",
+          "title": "Knorth Electrical Power System",
+          "description": "",
+          "href": "https://knorthelectrical.co.ke/"
+        }
+      ]
+    },
+    {
+      "label": "Custom Software",
+      "folder": "saas",
+      "items": [
+        {
+          "gif": "smsk.gif",
+          "title": "SMSK Kenya",
+          "description": "",
+          "href": "https://sportsmedicinesocietyofkenya.org/"
+        },
+         {
+          "gif": "jijipay.gif",
+          "title": "JijPay All In One POS System",
+          "description": "",
+          "href": "https://jijipay.afripixelsolutions.com/"
+        },
+         {
+          "gif": "chatbot.gif",
+          "title": "AI WhatsApp Chatbot",
+          "description": "",
+          "href": "https://afripixelsolutions.com/"
+        }
+      ]
+    }
+  ]
+}

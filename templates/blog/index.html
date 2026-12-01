@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Blog | AfriPixel{% endblock %}
+{% block description %}Insights, growth playbooks, and practical digital strategies from AfriPixel.{% endblock %}
+{% block content %}
+<section class="wd-section wd-section--soft blog-index">
+  <div class="wd-container">
+    <header class="wd-head blog-index__head">
+      <h1>AfriPixel Blog</h1>
+      <p>Insights on websites, growth, SEO, and performance marketing.</p>
+    </header>
+    {% if posts %}
+    <div class="blog-grid">
+      {% for post in posts %}
+      <article class="blog-card">
+        <a class="blog-card__media" href="{{ url_for('blog_post', slug=post.slug) }}">
+          {% if post.featured_image %}
+          <img class="blog-card__img" src="{{ post.featured_image | media_url }}" alt="{{ post.title }}" loading="lazy" width="400" height="250">
+          {% else %}
+          <div class="blog-card__placeholder" aria-hidden="true">
+            <span>AfriPixel</span>
+          </div>
+          {% endif %}
+        </a>
+        <div class="blog-card__body">
+          {% if post.category %}<span class="blog-card__cat">{{ post.category.name }}</span>{% endif %}
+          <h2 class="blog-card__title"><a href="{{ url_for('blog_post', slug=post.slug) }}">{{ post.title }}</a></h2>
+          <p class="blog-card__excerpt">{{ post.excerpt or (post.content|striptags)[:120] }}{% if not post.excerpt and post.content|striptags|length > 120 %}&hellip;{% endif %}</p>
+          <a class="blog-card__link" href="{{ url_for('blog_post', slug=post.slug) }}">Read article</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="blog-index__empty">No posts published yet.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
