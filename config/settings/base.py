@@ -6,7 +6,9 @@ from urllib.parse import unquote, urlparse
 from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parents[2]
-load_dotenv(BASE_DIR / ".env", override=False)
+_settings_module = os.getenv("DJANGO_SETTINGS_MODULE", "")
+_env_filename = ".env.production" if _settings_module.endswith(".production") else ".env"
+load_dotenv(BASE_DIR / _env_filename, override=False)
 SECRET_KEY = os.getenv("SECRET_KEY", "")
 DEBUG = False
 ALLOWED_HOSTS = [host.strip() for host in os.getenv("ALLOWED_HOSTS", "localhost,127.0.0.1").split(",") if host.strip()]
