@@ -1,0 +1,306 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% if request.endpoint == 'index' %}
+    <script>
+      try {
+        if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches
+            && !sessionStorage.getItem('ap-intro')) {
+          document.documentElement.classList.add('has-intro');
+        }
+      } catch (e) {}
+    </script>
+    {% endif %}
+    {% set page_title %}{% block title %}Afripixel{% endblock %}{% endset %}
+    {% set page_description %}{% block description %}Afripixel site revamp in progress.{% endblock %}{% endset %}
+    <title>{{ seo_meta.title or page_title|trim }}</title>
+    <meta name="description" content="{{ seo_meta.description or page_description|trim }}">
+    {% if seo_meta.canonical_url %}
+    <link rel="canonical" href="{{ seo_meta.canonical_url }}">
+    {% endif %}
+    {% if seo_meta.noindex %}
+    <meta name="robots" content="noindex,nofollow">
+    {% endif %}
+    <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+    <meta property="og:title" content="{{ seo_meta.og_title or seo_meta.title or page_title|trim }}">
+    <meta property="og:description" content="{{ seo_meta.og_description or seo_meta.description or page_description|trim }}">
+    {% if seo_meta.canonical_url %}
+    <meta property="og:url" content="{{ seo_meta.canonical_url }}">
+    {% endif %}
+    {% if seo_meta.og_image %}
+    <meta property="og:image" content="{{ seo_meta.og_image }}">
+    <meta name="twitter:card" content="summary_large_image">
+    {% else %}
+    <meta name="twitter:card" content="summary">
+    {% endif %}
+    <meta name="twitter:title" content="{{ seo_meta.og_title or seo_meta.title or page_title|trim }}">
+    <meta name="twitter:description" content="{{ seo_meta.og_description or seo_meta.description or page_description|trim }}">
+    {% if seo_meta.og_image %}
+    <meta name="twitter:image" content="{{ seo_meta.og_image }}">
+    {% endif %}
+    {% if tracking.search_console_verification %}
+    <meta name="google-site-verification" content="{{ tracking.search_console_verification }}">
+    {% endif %}
+    {% if schema_ld %}
+    <script type="application/ld+json">{{ schema_ld|tojson }}</script>
+    {% endif %}
+    {% block schema_extra %}{% endblock %}
+    <link rel="icon" type="image/x-icon" href="{{ url_for('favicon') }}">
+    <link rel="shortcut icon" type="image/x-icon" href="{{ url_for('favicon') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/revamp.css') }}?v=webport45">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/atlas.css') }}?v=webport16">
+    {% block extra_head %}{% endblock %}
+    {% if tracking.ga4_id or tracking.google_ads_id %}
+    <script async src="https://www.googletagmanager.com/gtag/js?id={{ tracking.ga4_id or tracking.google_ads_id }}"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag("js", new Date());
+      {% if tracking.ga4_id %}
+      gtag("config", "{{ tracking.ga4_id }}");
+      {% endif %}
+      {% if tracking.google_ads_id %}
+      gtag("config", "{{ tracking.google_ads_id }}");
+      {% endif %}
+    </script>
+    {% endif %}
+    {% if tracking.meta_pixel_id %}
+    <script>
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      fbq("init", "{{ tracking.meta_pixel_id }}");
+      fbq("track", "PageView");
+    </script>
+    {% endif %}
+</head>
+<body>
+    {% if tracking.meta_pixel_id %}
+    <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id={{ tracking.meta_pixel_id }}&ev=PageView&noscript=1"></noscript>
+    {% endif %}
+    <header class="site-header">
+        <div class="container">
+            <a class="logo" href="{{ url_for('index') }}">
+                <img src="{{ url_for('static', filename='img/afripixel-logo.png') }}" alt="AfriPixel logo">
+            </a>
+            <nav class="main-nav">
+                <a class="{% if request.endpoint == 'index' %}is-active{% endif %}"{% if request.endpoint == 'index' %} aria-current="page"{% endif %} href="{{ url_for('index') }}">Home</a>
+                <a class="{% if request.endpoint == 'about' %}is-active{% endif %}"{% if request.endpoint == 'about' %} aria-current="page"{% endif %} href="{{ url_for('about') }}">About Us</a>
+                <a class="{% if request.endpoint == 'contact' %}is-active{% endif %}"{% if request.endpoint == 'contact' %} aria-current="page"{% endif %} href="{{ url_for('contact') }}">Contact Us</a>
+                <div class="works-dropdown cs-nav-dropdown" data-nav-dropdown>
+                    <a class="works-trigger {% if request.endpoint in ['our_works', 'ecommerce_websites', 'corporate_websites', 'custom_systems', 'custom_system_detail'] %}is-active{% endif %}"{% if request.endpoint == 'our_works' %} aria-current="page"{% endif %} href="{{ url_for('our_works') }}" data-nav-trigger aria-expanded="false" aria-haspopup="true">
+                        Our Works <span class="chev" data-nav-chev aria-hidden="true">▾</span>
+                    </a>
+                    <div class="works-menu cs-nav-menu" data-nav-menu>
+                        <div class="cs-nav-flyout {% if request.endpoint in ['custom_systems', 'custom_system_detail'] %}is-active{% endif %}" data-nav-flyout>
+                            <a class="cs-nav-flyout__trigger {% if request.endpoint in ['custom_systems', 'custom_system_detail'] %}is-active{% endif %}"{% if request.endpoint == 'custom_systems' %} aria-current="page"{% endif %} href="{{ url_for('custom_systems') }}" data-nav-flyout-trigger aria-expanded="false">
+                                <span class="cs-nav-flyout__copy">
+                                    <span class="cs-nav-item__title">Custom Systems</span>
+                                </span>
+                                <span class="cs-nav-flyout__chev" data-nav-flyout-chev aria-hidden="true">▸</span>
+                            </a>
+                            <div class="cs-nav-flyout__menu" data-nav-flyout-menu>
+                                {% for item in nav_custom_systems %}
+                                <a class="{% if request.endpoint == 'custom_system_detail' and request.view_args and request.view_args.get('slug') == item.slug %}is-active{% endif %}"{% if request.endpoint == 'custom_system_detail' and request.view_args and request.view_args.get('slug') == item.slug %} aria-current="page"{% endif %} href="{{ url_for('custom_system_detail', slug=item.slug) }}">
+                                    <span class="cs-nav-item__title">{{ item.nav_label }}</span>
+                                    {% if item.nav_descriptor %}<span class="cs-nav-item__desc">{{ item.nav_descriptor }}</span>{% endif %}
+                                </a>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <a class="{% if request.endpoint == 'ecommerce_websites' %}is-active{% endif %}"{% if request.endpoint == 'ecommerce_websites' %} aria-current="page"{% endif %} href="{{ url_for('ecommerce_websites') }}">
+                            <span class="cs-nav-item__title">E-commerce Websites Built to Sell</span>
+                        </a>
+                        <a class="{% if request.endpoint == 'corporate_websites' %}is-active{% endif %}"{% if request.endpoint == 'corporate_websites' %} aria-current="page"{% endif %} href="{{ url_for('corporate_websites') }}">
+                            <span class="cs-nav-item__title">Corporate &amp; Informational Websites</span>
+                        </a>
+                    </div>
+                </div>
+            </nav>
+            <a class="btn btn-started" href="{{ url_for('contact') }}">Get Started</a>
+            <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-mobile-nav" data-mobile-menu-toggle>
+                <span class="menu-btn__icon menu-btn__icon--open" aria-hidden="true"></span>
+                <span class="menu-btn__icon menu-btn__icon--close" aria-hidden="true"></span>
+            </button>
+        </div>
+        <nav class="mobile-nav" id="site-mobile-nav" data-mobile-menu>
+            <a class="{% if request.endpoint == 'index' %}is-active{% endif %}"{% if request.endpoint == 'index' %} aria-current="page"{% endif %} href="{{ url_for('index') }}">Home</a>
+            <a class="{% if request.endpoint == 'about' %}is-active{% endif %}"{% if request.endpoint == 'about' %} aria-current="page"{% endif %} href="{{ url_for('about') }}">About Us</a>
+            <a class="{% if request.endpoint == 'contact' %}is-active{% endif %}"{% if request.endpoint == 'contact' %} aria-current="page"{% endif %} href="{{ url_for('contact') }}">Contact Us</a>
+            <div class="mobile-nav-split">
+                <a class="mobile-nav-split__link {% if request.endpoint in ['our_works', 'ecommerce_websites', 'corporate_websites', 'custom_systems', 'custom_system_detail'] %}is-active{% endif %}"{% if request.endpoint == 'our_works' %} aria-current="page"{% endif %} href="{{ url_for('our_works') }}">Our Works</a>
+                <button type="button" class="mobile-nav-split__toggle" data-mobile-nav-toggle aria-expanded="false" aria-label="Show Our Works menu">
+                    <span class="chev">▾</span>
+                </button>
+            </div>
+            <div class="mobile-works-menu" data-mobile-nav-menu>
+                <div class="mobile-nav-split mobile-nav-split--nested">
+                    <a class="mobile-nav-split__link {% if request.endpoint in ['custom_systems', 'custom_system_detail'] %}is-active{% endif %}"{% if request.endpoint == 'custom_systems' %} aria-current="page"{% endif %} href="{{ url_for('custom_systems') }}">Custom Systems</a>
+                    <button type="button" class="mobile-nav-split__toggle" data-mobile-works-toggle aria-expanded="false" aria-label="Show Custom Systems case studies">
+                        <span class="chev">▾</span>
+                    </button>
+                </div>
+                <div class="mobile-works-menu mobile-works-menu--nested" data-mobile-works-menu>
+                    {% for item in nav_custom_systems %}
+                    <a class="{% if request.endpoint == 'custom_system_detail' and request.view_args and request.view_args.get('slug') == item.slug %}is-active{% endif %}"{% if request.endpoint == 'custom_system_detail' and request.view_args and request.view_args.get('slug') == item.slug %} aria-current="page"{% endif %} href="{{ url_for('custom_system_detail', slug=item.slug) }}">{{ item.nav_label }}</a>
+                    {% endfor %}
+                </div>
+                <a class="{% if request.endpoint == 'ecommerce_websites' %}is-active{% endif %}"{% if request.endpoint == 'ecommerce_websites' %} aria-current="page"{% endif %} href="{{ url_for('ecommerce_websites') }}">E-commerce Websites Built to Sell</a>
+                <a class="{% if request.endpoint == 'corporate_websites' %}is-active{% endif %}"{% if request.endpoint == 'corporate_websites' %} aria-current="page"{% endif %} href="{{ url_for('corporate_websites') }}">Corporate &amp; Informational Websites</a>
+            </div>
+            <a class="btn btn-started" href="{{ url_for('contact') }}">Get Started</a>
+        </nav>
+    </header>
+
+    <main class="page-content">
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand"> <span>AfriPixel</span> Software Solutions </div>
+                    <p class="footer-copy">We design, build and support digital solutions that help businesses operate smarter, serve customers and grow.</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="LinkedIn">in</a>
+                        <a href="#" aria-label="Twitter">x</a>
+                        <a href="#" aria-label="Facebook">f</a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="{{ url_for('custom_systems') }}">Custom Business Systems</a></li>
+                        <li><a href="{{ url_for('ecommerce_websites') }}">E-commerce Websites Built to Sell</a></li>
+                        <li><a href="{{ url_for('corporate_websites') }}">Corporate &amp; Informational Websites</a></li>
+                        <li><a href="https://afripixelflow.co.ke/" target="_blank" rel="noopener noreferrer">WhatsApp Chatbots</a></li>
+                        <li><a href="{{ url_for('custom_systems') }}">Web-Based Systems</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="{{ url_for('about') }}">About Us</a></li>
+                        <li><a href="{{ url_for('index') ~ '#our-process' }}">Our Process</a></li>
+                        <li><a href="{{ url_for('our_works') }}">Our Work</a></li>
+                        <li><a href="{{ url_for('index') ~ '#faq' }}">Frequently Asked Questions</a></li>
+                        <li><a href="{{ url_for('contact') }}">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Contact</h4>
+                    <ul class="footer-links footer-contact-links">
+                        <li><span class="contact-icon">✉</span><span>Email:</span> <a href="mailto:support@afripixelsolutions.com">support@afripixelsolutions.com</a></li>
+                        <li><span class="contact-icon">☎</span><span>Phone:</span> <a href="tel:+254714893057">+254 714 893 057</a></li>
+                        <li><span class="contact-icon">⌖</span><span>Location:</span> <span>Nairobi, Ambank House, 18th Floor</span></li>
+                        <li><a href="{{ url_for('contact') }}">Start a Project</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-meta">© 2026 AfriPixel Pinnacle Solutions. All rights reserved.</p>
+                <div class="footer-policies">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <div class="float-contact" data-float-contact aria-hidden="true">
+        <a class="float-contact__btn float-contact__btn--call" href="tel:+254714893057" aria-label="Call +254 714 893 057">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor" d="M6.62 10.79a15.15 15.15 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/>
+            </svg>
+            <span class="float-contact__label">Call</span>
+        </a>
+        <a class="float-contact__btn float-contact__btn--wa" href="https://wa.me/254714893057" target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+            <span class="float-contact__label">WhatsApp</span>
+        </a>
+    </div>
+    <script src="{{ url_for('static', filename='js/revamp.js') }}?v=webport18"></script>
+    <script>
+      (function () {
+        var sent = new URLSearchParams(window.location.search).get("sent");
+        if (sent !== "1") return;
+
+        var endpoint = "{{ request.endpoint or '' }}";
+        var adsId = "{{ tracking.google_ads_id }}";
+        var adsLabels = {{ tracking.form_ads_labels | tojson }};
+        var adsLabel = adsLabels[endpoint] || "";
+        var trackingDebug = {{ tracking.debug | tojson }};
+
+        function debugLog(payload) {
+          if (!trackingDebug || typeof console === "undefined") return;
+          console.info("[AfriPixel Tracking Debug]", payload);
+        }
+
+        if (typeof gtag === "function") {
+          gtag("event", "generate_lead", {
+            method: "website_form",
+            form_name: endpoint
+          });
+          debugLog({
+            provider: "gtag",
+            event: "generate_lead",
+            endpoint: endpoint
+          });
+          if (adsId && adsLabel) {
+            gtag("event", "conversion", {
+              send_to: adsId + "/" + adsLabel
+            });
+            debugLog({
+              provider: "google_ads",
+              event: "conversion",
+              send_to: adsId + "/" + adsLabel,
+              endpoint: endpoint
+            });
+          } else {
+            debugLog({
+              provider: "google_ads",
+              skipped: true,
+              reason: "missing ads id or label",
+              endpoint: endpoint,
+              ads_id_set: Boolean(adsId),
+              label_set: Boolean(adsLabel)
+            });
+          }
+        } else {
+          debugLog({
+            provider: "gtag",
+            skipped: true,
+            reason: "gtag not loaded",
+            endpoint: endpoint
+          });
+        }
+
+        if (typeof fbq === "function") {
+          fbq("track", "Lead", { content_name: endpoint });
+          debugLog({
+            provider: "meta_pixel",
+            event: "Lead",
+            endpoint: endpoint
+          });
+        } else {
+          debugLog({
+            provider: "meta_pixel",
+            skipped: true,
+            reason: "fbq not loaded",
+            endpoint: endpoint
+          });
+        }
+      })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "_readme": "videos: [] = no showcase block. Per video: url is required. For title, meta, badge — omit key or null = use defaults/fallback; \"\" = hide that part. defaults.title/meta/badge follow the same rules.",
+  "defaults": {
+    "meta": "Reference walkthrough · Nairobi & regional campaigns",
+    "badge": "Reference walkthrough"
+  },
+  "videos": [
+    {
+      "url": "https://www.youtube.com/watch?v=OokLd5IeJyY",
+      "title": "",
+       "meta": "",
+    "badge": "Real Estate"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=ojICX1ojlik",
+      "title": "",
+       "meta": "",
+    "badge": "Real Estate"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=TH0V9MGv-jo",
+      "title": "",
+       "meta": "",
+    "badge": "Real Estate"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=QUKRk8uyA3Q",
+      "title": "",
+       "meta": "",
+    "badge": "Real Estate"
+    }
+  ]
+}

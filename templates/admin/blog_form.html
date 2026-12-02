@@ -2,7 +2,7 @@
 {% set is_edit = post is not none %}
 {% block title %}{{ 'Edit Post' if is_edit else 'New Post' }} | Admin{% endblock %}
 {% block admin_content %}
-<form method="post" class="adm-post-editor" enctype="multipart/form-data" data-blog-form>
+<form method="post" class="adm-post-editor" enctype="multipart/form-data" data-blog-form>{{ csrf_input }}
   <div class="adm-post-editor__main">
     <label class="adm-post-title">
       <span class="sr-only">Title</span>
@@ -85,3 +85,5 @@
 </script>
 <script src="{{ url_for('static', filename='js/admin-blog.js') }}"></script>
 {% endblock %}
+
+

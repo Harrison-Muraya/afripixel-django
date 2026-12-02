@@ -109,7 +109,7 @@
         <h2>Let's Start a <span>Conversation</span></h2>
         <p>Tell us about your brand and goals. We'll craft a custom strategy to help you stand out and drive results.</p>
       </div>
-      <form method="post" action="{{ url_for('content_creation') }}" class="cc-form">
+      <form method="post" action="{{ url_for('content_creation') }}" class="cc-form">{{ csrf_input }}
         {% if request.args.get('sent') %}
         <div class="cc-success">Thanks! We will be in touch soon.</div>
         {% endif %}
@@ -133,3 +133,5 @@
   </section>
 </div>
 {% endblock %}
+
+

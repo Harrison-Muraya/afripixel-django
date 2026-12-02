@@ -40,7 +40,7 @@
         <h2 class="rem-heroCard__title" data-reveal>Get Your Free Strategy Call</h2>
         <p class="rem-heroCard__sub" data-reveal>Discover how to attract serious buyers in 30 days or less.</p>
 
-        <form class="rem-form" method="post" action="{{ url_for('real_estate') }}" data-reveal>
+        <form class="rem-form" method="post" action="{{ url_for('real_estate') }}" data-reveal>{{ csrf_input }}
           {% if request.args.get('sent') %}
           <div class="rem-success" role="status">Thanks—we’ll be in touch shortly.</div>
           {% endif %}
@@ -288,3 +288,5 @@
   </section>
 </div>
 {% endblock %}
+
+

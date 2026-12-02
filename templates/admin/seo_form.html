@@ -4,7 +4,7 @@
 {% block admin_content %}
 <div class="card">
   <h2>{{ 'Edit' if is_edit else 'Create' }} Page SEO</h2>
-  <form method="post" class="grid2">
+  <form method="post" class="grid2">{{ csrf_input }}
     <label>Path (e.g. /services)
       <input name="path" required list="seo-paths" value="{{ item.path if item else '' }}">
     </label>
@@ -27,3 +27,5 @@
   </form>
 </div>
 {% endblock %}
+
+

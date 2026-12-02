@@ -1,0 +1,40 @@
+{% extends 'admin/base.html' %}
+{% block title %}SEO Manager | Admin{% endblock %}
+{% block admin_content %}
+<div class="adm-toolbar">
+  <a class="btn red" href="{{ url_for('admin_seo_new') }}">New SEO entry</a>
+  <form method="post" action="{{ url_for('admin_seo_seed') }}" style="display:inline">
+    <button class="btn" type="submit">Import missing pages</button>
+  </form>
+  <form method="post" action="{{ url_for('admin_seo_seed') }}" style="display:inline" onsubmit="return confirm('Overwrite titles and descriptions from defaults for existing entries?');">
+    <input type="hidden" name="overwrite" value="1">
+    <button class="btn" type="submit">Reset all from defaults</button>
+  </form>
+</div>
+{% if site_url %}
+<p class="adm-hint">Live site: <a href="{{ site_url }}/sitemap.xml" target="_blank" rel="noopener">{{ site_url }}/sitemap.xml</a> · Set <code>SITE_URL</code> in .env for production canonicals.</p>
+{% else %}
+<p class="adm-hint">Add <code>SITE_URL=https://afripixelsolutions.com</code> to .env so sitemap and canonical URLs use your domain.</p>
+{% endif %}
+{% if missing_paths %}
+<p class="adm-hint"><strong>{{ missing_paths|length }} page(s)</strong> without SEO entries yet: {% for p in missing_paths %}<code>{{ p }}</code>{% if not loop.last %}, {% endif %}{% endfor %}</p>
+{% endif %}
+<div class="card">
+  <table class="table">
+    <thead><tr><th>Path</th><th>Title</th><th>Description</th><th>Noindex</th><th></th></tr></thead>
+    <tbody>
+      {% for item in entries %}
+      <tr>
+        <td><code>{{ item.path }}</code></td>
+        <td>{{ item.title or '—' }}</td>
+        <td>{{ (item.description or '')[:80] }}{% if item.description and item.description|length > 80 %}…{% endif %}</td>
+        <td>{{ 'Yes' if item.noindex else 'No' }}</td>
+        <td><a href="{{ url_for('admin_seo_edit', item_id=item.id) }}">Edit</a></td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5">No SEO entries yet. Click <strong>Import missing pages</strong> to load defaults.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,237 @@
+{% extends 'base.html' %}
+
+{% block title %}Services | AfriPixel{% endblock %}
+{% block description %}Full-stack digital services: websites, lead generation, virtual tours, real estate marketing, and content—built for measurable growth.{% endblock %}
+
+{% block content %}
+<div class="sv-page">
+  <section class="sv-hero">
+    <div class="container">
+      <div class="sv-hero__grid">
+        <div class="sv-hero__copy">
+          <p class="sv-kicker">What we do</p>
+          <h1 class="sv-hero__title">
+            Digital services built for
+            <span class="sv-hero__accent">growth and conversion</span>
+          </h1>
+          <p class="sv-hero__lead">
+            From conversion-focused websites to performance marketing and immersive virtual tours—we design every engagement around qualified leads,
+            clearer positioning, and revenue you can track.
+          </p>
+          <div class="sv-hero__actions">
+            <a class="sv-btn sv-btn--primary" href="{{ url_for('contact') }}">
+              Discuss your goals
+              <span class="sv-btn__arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="sv-btn sv-btn--ghost" href="#capabilities">Explore services</a>
+          </div>
+          <div class="sv-hero__stats" role="presentation">
+            <div class="sv-hero__stat">
+              <span class="sv-hero__stat-label">Funnel-led</span>
+              <span class="sv-hero__stat-value">Acquisition → nurture → booking</span>
+            </div>
+            <div class="sv-hero__stat">
+              <span class="sv-hero__stat-label">Data-backed</span>
+              <span class="sv-hero__stat-value">Measurement on every initiative</span>
+            </div>
+            <div class="sv-hero__stat">
+              <span class="sv-hero__stat-label">One team</span>
+              <span class="sv-hero__stat-value">Strategy, creative, build, ops</span>
+            </div>
+          </div>
+        </div>
+        <div class="sv-hero__media">
+          <div class="sv-hero__frame">
+            <img
+              src="https://images.unsplash.com/photo-1552664730-d307ca884978?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080"
+              alt=""
+              class="sv-hero__img"
+              loading="lazy"
+              data-img-fallback
+              width="1080"
+              height="720"
+            >
+          </div>
+          <div class="sv-hero__blob sv-hero__blob--blue" aria-hidden="true"></div>
+          <div class="sv-hero__blob sv-hero__blob--red" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sv-strip" aria-label="Outcomes we optimize for">
+    <div class="container">
+      <div class="sv-strip__grid">
+        <article class="sv-strip__item">
+          <span class="sv-strip__icon" aria-hidden="true">◎</span>
+          <div>
+            <h2>Demand &amp; lead quality</h2>
+            <p>Paid + organic motions that prioritize pipeline value, not vanity clicks.</p>
+          </div>
+        </article>
+        <article class="sv-strip__item">
+          <span class="sv-strip__icon" aria-hidden="true">⚡</span>
+          <div>
+            <h2>Website performance</h2>
+            <p>Speed, mobile UX, and structured journeys that earn the next action.</p>
+          </div>
+        </article>
+        <article class="sv-strip__item">
+          <span class="sv-strip__icon" aria-hidden="true">⌖</span>
+          <div>
+            <h2>Trust before the visit</h2>
+            <p>Story-led creative and immersive tours that shorten decision cycles.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sv-section sv-section--soft" id="capabilities">
+    <div class="container">
+      <header class="sv-head">
+        <p class="sv-kicker sv-kicker--center">Capabilities</p>
+        <h2 class="sv-head__title">Everything you need to win online</h2>
+        <p class="sv-head__text">
+          Pick one lane or bundle services—we align scope to your funnel stage, team capacity, and market.
+          Each pillar includes discovery, execution, reporting, and optimization cadences.
+        </p>
+      </header>
+
+      <div class="sv-cap-grid">
+        <article class="sv-cap" data-inview-section>
+          <header class="sv-cap__top">
+            <span class="sv-cap__badge">Web</span>
+            <h3>Website development &amp; revamps</h3>
+          </header>
+          <p class="sv-cap__intro">High-performing sites that load fast, communicate clearly, and convert—whether corporate, SaaS, e-commerce, or service businesses.</p>
+          <ul class="sv-cap__list">
+            <li><span class="sv-cap__tick">✓</span>UX, wireframes &amp; design systems aligned to your brand</li>
+            <li><span class="sv-cap__tick">✓</span>Technical SEO, schema, analytics &amp; event tracking setup</li>
+            <li><span class="sv-cap__tick">✓</span>Integrations (CRM, calendars, WhatsApp, forms, payments)</li>
+          </ul>
+          <a class="sv-cap__link" href="{{ url_for('website_development') }}">View website portfolio →</a>
+        </article>
+
+        <article class="sv-cap" data-inview-section>
+          <header class="sv-cap__top">
+            <span class="sv-cap__badge sv-cap__badge--blue">Growth</span>
+            <h3>Digital marketing &amp; lead generation</h3>
+          </header>
+          <p class="sv-cap__intro">Acquisition systems across paid media, nurture, landing pages, and CRO—with clear benchmarks and iterative testing.</p>
+          <ul class="sv-cap__list">
+            <li><span class="sv-cap__tick">✓</span>Meta, Google &amp; performance creative cycles</li>
+            <li><span class="sv-cap__tick">✓</span>Funnel mapping, lead magnets &amp; retargeting flows</li>
+            <li><span class="sv-cap__tick">✓</span>Dashboarding: CPA, CPL, pipeline contribution</li>
+          </ul>
+          <a class="sv-cap__link" href="{{ url_for('digital_marketing') }}">See marketing approach →</a>
+        </article>
+
+        <article class="sv-cap" data-inview-section>
+          <header class="sv-cap__top">
+            <span class="sv-cap__badge">Property</span>
+            <h3>Virtual tours</h3>
+          </header>
+          <p class="sv-cap__intro">Immersive 360° showcases for listings, Airbnb-style stays, offices, and commercial spaces.</p>
+          <ul class="sv-cap__list">
+            <li><span class="sv-cap__tick">✓</span>Shoot planning, hotspots &amp; walkthrough sequencing</li>
+            <li><span class="sv-cap__tick">✓</span>Embeds &amp; share links for portals, agents, and CRM</li>
+            <li><span class="sv-cap__tick">✓</span>Mobile-first playback for distant buyers</li>
+          </ul>
+          <a class="sv-cap__link" href="{{ url_for('virtual_tours') }}">Explore virtual tours →</a>
+        </article>
+
+        <article class="sv-cap" data-inview-section>
+          <header class="sv-cap__top">
+            <span class="sv-cap__badge">Real estate</span>
+            <h3>Real estate marketing</h3>
+          </header>
+          <p class="sv-cap__intro">Campaign-ready positioning for developments and agencies—from launch narratives to enquiry capture.</p>
+          <ul class="sv-cap__list">
+            <li><span class="sv-cap__tick">✓</span>Listing &amp; project microsites tuned for enquiries</li>
+            <li><span class="sv-cap__tick">✓</span>Buyer journeys pairing tours, video, and retargeting</li>
+            <li><span class="sv-cap__tick">✓</span>Kenya-ready examples &amp; KSh-aligned messaging angles</li>
+          </ul>
+          <a class="sv-cap__link" href="{{ url_for('real_estate') }}">Real estate playbook →</a>
+        </article>
+
+        <article class="sv-cap" data-inview-section>
+          <header class="sv-cap__top">
+            <span class="sv-cap__badge sv-cap__badge--blue">Creative</span>
+            <h3>Content &amp; videography</h3>
+          </header>
+          <p class="sv-cap__intro">Shoots, reels, ads, explainers, and social packs—built brief-to-publish for paid and organic use.</p>
+          <ul class="sv-cap__list">
+            <li><span class="sv-cap__tick">✓</span>Campaign hierarchies &amp; versioned creative</li>
+            <li><span class="sv-cap__tick">✓</span>Thumb-stopping hooks + clear CTAs per platform</li>
+            <li><span class="sv-cap__tick">✓</span>Asset kits for landing pages &amp; sales teams</li>
+          </ul>
+          <a class="sv-cap__link" href="{{ url_for('content_creation') }}">Content services →</a>
+        </article>
+
+        <article class="sv-cap" data-inview-section>
+          <header class="sv-cap__top">
+            <span class="sv-cap__badge">Proof</span>
+            <h3>Measurement &amp; optimization</h3>
+          </header>
+          <p class="sv-cap__intro">We instrument what matters so budgets move toward what works—including experiments and post-click behavior.</p>
+          <ul class="sv-cap__list">
+            <li><span class="sv-cap__tick">✓</span>GA/tag manager patterns, attribution conversations</li>
+            <li><span class="sv-cap__tick">✓</span>Landing experiments &amp; form friction audits</li>
+            <li><span class="sv-cap__tick">✓</span>Executive readouts tuned to KPIs your team trusts</li>
+          </ul>
+          <a class="sv-cap__link" href="{{ url_for('success_stories') }}">Read success stories →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sv-section">
+    <div class="container">
+      <div class="sv-split">
+        <div class="sv-split__copy" data-inview-section>
+          <p class="sv-kicker">How we engage</p>
+          <h2>A clear process from discovery to momentum</h2>
+          <p class="sv-split__lead">No black boxes—we align stakeholders early, ship in visible milestones, and review performance on a rhythm you can plan around.</p>
+          <ol class="sv-steps">
+            <li><strong>Diagnostic &amp; goals</strong> — Audiences, positioning, KPIs, and constraints.</li>
+            <li><strong>Blueprint &amp; creative</strong> — Channel plan, UX/content, measurement design.</li>
+            <li><strong>Launch &amp; learn</strong> — Ship, stress-test tracking, stabilize quality.</li>
+            <li><strong>Optimize &amp; scale</strong> — Tests, reallocations, and roadmap for the next growth chapter.</li>
+          </ol>
+          <a class="sv-btn sv-btn--outline" href="{{ url_for('contact') }}">Book a diagnostic call →</a>
+        </div>
+        <div class="sv-split__aside" data-inview-section>
+          <div class="sv-aside-card">
+            <h3>You might start here if…</h3>
+            <ul class="sv-aside-list">
+              <li>Your website gets traffic but weak enquiries</li>
+              <li>You’re scaling paid spend without reliable CPL</li>
+              <li>Buyers need to “feel” a property remotely</li>
+              <li>Creative is fragmented across teams or agencies</li>
+            </ul>
+          </div>
+          <div class="sv-aside-card sv-aside-card--accent">
+            <h3>Kenya-based, globally relevant</h3>
+            <p>Nairobi team (Ambank House, 18th Floor). We work with local and international brands—same rigor, timezone-friendly collaboration.</p>
+            <a class="sv-aside-cta" href="tel:+254714893057">+254 714 893 057</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {% include 'shared/sections/_our-clients.html' %}
+
+  <section class="sv-cta">
+    <div class="container sv-cta__inner">
+      <h2>Not sure which service mix fits?</h2>
+      <p>Tell us your growth target—we’ll recommend a practical stack and sequence. First call is a working session, not a slide deck.</p>
+      <div class="sv-cta__actions">
+        <a class="sv-btn sv-btn--light" href="{{ url_for('contact') }}">Start a project</a>
+        <a class="sv-btn sv-btn--outline-light" href="{{ url_for('custom_systems') }}">Browse our work hub</a>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}

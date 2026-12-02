@@ -1,0 +1,106 @@
+<section class="ap-industries" data-inview-section aria-labelledby="ap-industries-title">
+  <div class="ap-industries__glow ap-industries__glow--a" aria-hidden="true"></div>
+  <div class="ap-industries__glow ap-industries__glow--b" aria-hidden="true"></div>
+
+  <div class="container ap-industries__inner">
+    <div class="ap-industries__top">
+      <header class="ap-industries__head">
+        <span class="ap-industries__kicker" data-reveal>Industries we serve</span>
+        <h2 id="ap-industries-title" data-reveal>Built for markets that move</h2>
+        <p data-reveal>From operators to product teams — we design digital systems that help brands operate cleaner, sell faster, and scale with confidence.</p>
+      </header>
+
+      <aside class="ap-industries__signal" data-reveal data-delay="0.08" aria-label="Coverage snapshot">
+        <div class="ap-industries__stat">
+          <strong>06</strong>
+          <span>Core industries</span>
+        </div>
+        <div class="ap-industries__stat">
+          <strong>360°</strong>
+          <span>Strategy to launch</span>
+        </div>
+        <div class="ap-industries__stat">
+          <strong>KE+</strong>
+          <span>Regional delivery</span>
+        </div>
+      </aside>
+    </div>
+
+    <div class="ap-industries__grid" role="list" aria-label="Industries">
+      <article role="listitem" data-reveal data-delay="0.04">
+        <a class="ap-industry" href="{{ url_for('static', filename='img/industries/corporate.png') }}" data-industry-shot data-caption="Corporate" aria-label="View Corporate">
+          <img class="ap-industry__shot" src="{{ url_for('static', filename='img/industries/corporate.png') }}" alt="" width="960" height="540" loading="lazy" decoding="async">
+          <div class="ap-industry__body">
+            <span class="ap-industry__index">01</span>
+            <h3>Corporate</h3>
+          </div>
+        </a>
+      </article>
+
+      <article role="listitem" data-reveal data-delay="0.08">
+        <a class="ap-industry" href="{{ url_for('static', filename='img/industries/real-estate.png') }}" data-industry-shot data-caption="Real Estate" aria-label="View Real Estate">
+          <img class="ap-industry__shot" src="{{ url_for('static', filename='img/industries/real-estate.png') }}" alt="" width="960" height="540" loading="lazy" decoding="async">
+          <div class="ap-industry__body">
+            <span class="ap-industry__index">02</span>
+            <h3>Real Estate</h3>
+          </div>
+        </a>
+      </article>
+
+      <article role="listitem" data-reveal data-delay="0.12">
+        <a class="ap-industry" href="{{ url_for('static', filename='img/industries/healthcare.png') }}" data-industry-shot data-caption="Healthcare" aria-label="View Healthcare">
+          <img class="ap-industry__shot" src="{{ url_for('static', filename='img/industries/healthcare.png') }}" alt="" width="960" height="540" loading="lazy" decoding="async">
+          <div class="ap-industry__body">
+            <span class="ap-industry__index">03</span>
+            <h3>Healthcare</h3>
+          </div>
+        </a>
+      </article>
+
+      <article role="listitem" data-reveal data-delay="0.16">
+        <a class="ap-industry" href="{{ url_for('static', filename='img/industries/ecommerce.png') }}" data-industry-shot data-caption="E-commerce" aria-label="View E-commerce">
+          <img class="ap-industry__shot" src="{{ url_for('static', filename='img/industries/ecommerce.png') }}" alt="" width="960" height="540" loading="lazy" decoding="async">
+          <div class="ap-industry__body">
+            <span class="ap-industry__index">04</span>
+            <h3>E-commerce</h3>
+          </div>
+        </a>
+      </article>
+
+      <article role="listitem" data-reveal data-delay="0.20">
+        <a class="ap-industry" href="{{ url_for('static', filename='img/industries/hospitality.png') }}" data-industry-shot data-caption="Hospitality" aria-label="View Hospitality">
+          <img class="ap-industry__shot" src="{{ url_for('static', filename='img/industries/hospitality.png') }}" alt="" width="960" height="540" loading="lazy" decoding="async">
+          <div class="ap-industry__body">
+            <span class="ap-industry__index">05</span>
+            <h3>Hospitality</h3>
+          </div>
+        </a>
+      </article>
+
+      <article role="listitem" data-reveal data-delay="0.24">
+        <a class="ap-industry" href="{{ url_for('static', filename='img/industries/ngos.png') }}" data-industry-shot data-caption="NGOs" aria-label="View NGOs">
+          <img class="ap-industry__shot" src="{{ url_for('static', filename='img/industries/ngos.png') }}" alt="" width="960" height="540" loading="lazy" decoding="async">
+          <div class="ap-industry__body">
+            <span class="ap-industry__index">06</span>
+            <h3>NGOs</h3>
+          </div>
+        </a>
+      </article>
+    </div>
+    <div class="ap-shot-modal" data-industry-modal hidden>
+      <div class="ap-shot-modal__backdrop" data-industry-modal-close></div>
+      <div class="ap-shot-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="ap-shot-modal-title">
+        <header class="ap-shot-modal__head">
+          <p id="ap-shot-modal-title" data-industry-modal-title></p>
+          <button type="button" class="ap-shot-modal__close" data-industry-modal-close aria-label="Close">✕</button>
+        </header>
+        <div class="ap-shot-modal__stage">
+          <button type="button" class="ap-shot-modal__nav ap-shot-modal__nav--prev" data-industry-modal-prev aria-label="Previous image">‹</button>
+          <img data-industry-modal-img alt="">
+          <button type="button" class="ap-shot-modal__nav ap-shot-modal__nav--next" data-industry-modal-next aria-label="Next image">›</button>
+        </div>
+        <p class="ap-shot-modal__count" data-industry-modal-count></p>
+      </div>
+    </div>
+  </div>
+</section>

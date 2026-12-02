@@ -1,0 +1,55 @@
+{% extends 'admin/base.html' %}
+{% block title %}Dashboard | Admin{% endblock %}
+{% block admin_content %}
+<div class="adm-stat-grid">
+  {% if admin_role in ['superadmin', 'leads'] %}
+  <article class="adm-stat">
+    <p class="adm-stat__label">Total leads</p>
+    <p class="adm-stat__value">{{ total_leads }}</p>
+  </article>
+  <article class="adm-stat">
+    <p class="adm-stat__label">New leads</p>
+    <p class="adm-stat__value">{{ new_leads }}</p>
+  </article>
+  {% endif %}
+  {% if admin_role in ['superadmin', 'blog'] %}
+  <article class="adm-stat">
+    <p class="adm-stat__label">Published posts</p>
+    <p class="adm-stat__value">{{ published_posts }}</p>
+  </article>
+  {% endif %}
+  {% if admin_role == 'superadmin' %}
+  <article class="adm-stat">
+    <p class="adm-stat__label">SEO entries</p>
+    <p class="adm-stat__value">{{ seo_entries }}</p>
+  </article>
+  {% endif %}
+</div>
+
+{% if admin_role in ['superadmin', 'leads'] %}
+<div class="card">
+  <h3>Recent leads</h3>
+  <table class="table">
+    <thead><tr><th>Date</th><th>Name</th><th>Form</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+      {% for lead in recent_leads %}
+      <tr>
+        <td>{{ lead.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+        <td>{{ lead.name or '—' }}</td>
+        <td>{{ lead.form_type }}</td>
+        <td><span class="pill {% if lead.status == 'new' %}pill--new{% endif %}">{{ lead.status }}</span></td>
+        <td><a href="{{ url_for('admin_lead_detail', lead_id=lead.id) }}">Open</a></td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5">No leads yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% elif admin_role == 'blog' %}
+<div class="card">
+  <h3>Quick actions</h3>
+  <p><a class="btn red" href="{{ url_for('admin_blog_new') }}">Write a new post</a></p>
+</div>
+{% endif %}
+{% endblock %}

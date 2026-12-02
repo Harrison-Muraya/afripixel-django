@@ -1,0 +1,84 @@
+{% extends 'admin/base.html' %}
+{% block title %}Google Reviews | Admin{% endblock %}
+{% block admin_content %}
+<div class="card">
+  <h3>Google Reviews — debug</h3>
+  <p class="adm-muted">Check Places API config, cache, and what the public page will show. The API key is never shown here.</p>
+  <p style="margin-top:12px">
+    <a class="btn" href="{{ public_test_url }}" target="_blank" rel="noopener">Open public test page</a>
+    <a class="btn" href="/admin/google-reviews?refresh=1" style="margin-left:8px">Refresh from Google</a>
+  </p>
+</div>
+
+<div class="adm-stat-grid" style="margin-top:16px">
+  <article class="adm-stat">
+    <p class="adm-stat__label">API key in .env</p>
+    <p class="adm-stat__value">{% if status.api_key_set %}Yes{% else %}No{% endif %}</p>
+  </article>
+  <article class="adm-stat">
+    <p class="adm-stat__label">Config valid</p>
+    <p class="adm-stat__value">{% if status.api_key_configured %}Yes{% else %}No{% endif %}</p>
+  </article>
+  <article class="adm-stat">
+    <p class="adm-stat__label">Shown on site</p>
+    <p class="adm-stat__value">{{ status.review_count }}</p>
+  </article>
+  <article class="adm-stat">
+    <p class="adm-stat__label">From API / JSON</p>
+    <p class="adm-stat__value">{{ status.api_review_count }} / {{ status.json_review_count }}</p>
+  </article>
+  <article class="adm-stat">
+    <p class="adm-stat__label">Cache</p>
+    <p class="adm-stat__value">{% if status.cache_active %}{{ status.cache_expires_in_sec }}s{% else %}—{% endif %}</p>
+  </article>
+</div>
+
+<div class="card" style="margin-top:16px">
+  <h3>Details</h3>
+  <table class="table">
+    <tbody>
+      <tr><th>Place ID</th><td><code>{{ status.place_id_preview }}</code></td></tr>
+      <tr><th>Extra reviews file</th><td><code>{{ status.json_path }}</code></td></tr>
+      <tr><th>Max on page</th><td>{{ status.max_display }}</td></tr>
+      <tr><th>API limit</th><td>Google Places returns at most <strong>5</strong> reviews per fetch; add more in the JSON file.</td></tr>
+      <tr><th>Cache TTL</th><td>{{ status.cache_seconds }} seconds</td></tr>
+      <tr><th>Embed URL set</th><td>{% if status.embed_src_set %}Yes{% else %}No{% endif %}</td></tr>
+      <tr><th>Business reviews URL</th><td>{% if status.business_url_set %}Yes{% else %}No{% endif %}</td></tr>
+      <tr><th>Maps listing URI</th><td>{% if status.maps_listing_uri %}<a href="{{ status.maps_listing_uri }}" target="_blank" rel="noopener">Open</a>{% else %}—{% endif %}</td></tr>
+      <tr><th>Public test URL</th><td><a href="{{ public_test_url }}" target="_blank" rel="noopener">{{ public_test_url }}</a></td></tr>
+      <tr><th>Placeholder cards on site</th><td>{% if status.using_placeholder_reviews and not status.review_count %}Likely (fix .env or API){% elif status.review_count %}No — live reviews{% else %}Sample cards until API works{% endif %}</td></tr>
+      {% if status.last_fetched_at %}<tr><th>Last fetch (UTC)</th><td>{{ status.last_fetched_at }}</td></tr>{% endif %}
+      {% if status.last_error %}<tr><th>Last error</th><td><code style="white-space:pre-wrap">{{ status.last_error }}</code></td></tr>{% endif %}
+    </tbody>
+  </table>
+</div>
+
+{% if status.reviews_preview %}
+<div class="card" style="margin-top:16px">
+  <h3>Preview (up to 12)</h3>
+  <table class="table">
+    <thead><tr><th>Author</th><th>Stars</th><th>Snippet</th></tr></thead>
+    <tbody>
+      {% for r in status.reviews_preview %}
+      <tr>
+        <td>{{ r.author }}</td>
+        <td>{{ r.stars }}</td>
+        <td>{{ r.snippet }}{% if r.snippet|length >= 120 %}…{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+
+<div class="card" style="margin-top:16px">
+  <h3>Setup</h3>
+  <ol class="adm-muted" style="margin:0;padding-left:1.2rem;line-height:1.6">
+    <li>In Google Cloud Console, enable <strong>Places API (New)</strong> and create a server-restricted API key.</li>
+    <li>Set <code>GOOGLE_PLACES_API_KEY</code> and <code>GOOGLE_PLACE_ID</code> in <code>.env</code> (Place ID from your Maps listing URL).</li>
+    <li>Restart the app, open this page, click <strong>Refresh from Google</strong>, then open the public test link.</li>
+    <li>Optional: <code>GOOGLE_REVIEWS_EMBED_SRC</code> for the map iframe; <code>GOOGLE_BUSINESS_REVIEWS_URL</code> for “view all” links.</li>
+    <li>For <strong>more than 5</strong> review cards, copy text from Google into <code>data/google_reviews.json</code> (see <code>GOOGLE_REVIEWS_JSON</code>). JSON updates apply without clearing cache.</li>
+  </ol>
+</div>
+{% endblock %}

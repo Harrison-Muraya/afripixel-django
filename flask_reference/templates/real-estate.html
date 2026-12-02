@@ -1,0 +1,290 @@
+{% extends 'base.html' %}
+
+{% block title %}Real Estate Marketing | AfriPixel{% endblock %}
+{% block description %}Premium digital marketing for real estate professionals—qualified buyers, immersive visuals, and data-driven campaigns.{% endblock %}
+
+{% block content %}
+<div class="rem-page">
+  <!-- Hero -->
+  <section class="rem-hero">
+    <div class="rem-hero__bg" aria-hidden="true">
+      <img
+        class="rem-hero__bgImg"
+        data-img-fallback
+        src="https://images.unsplash.com/photo-1623051786509-57224cdc43e1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1920"
+        alt=""
+      >
+      <div class="rem-hero__overlay"></div>
+    </div>
+    <div class="container rem-hero__grid">
+      <div class="rem-hero__copy" data-inview-section>
+        <h1 class="rem-hero__title" data-reveal>
+          Sell Your Property Faster with
+          <span class="rem-hero__accent">Qualified Buyers</span>
+        </h1>
+        <p class="rem-hero__lead" data-reveal>
+          We have Premium Digital Marketing Strategies designed exclusively for real estate professionals who demand results, not excuses.
+        </p>
+        <div class="rem-social" data-reveal>
+          <div class="rem-social__avatars">
+            <img data-img-fallback class="rem-social__av" src="https://images.unsplash.com/photo-1774600122432-dfddc9987ff8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=100" alt="">
+            <img data-img-fallback class="rem-social__av" src="https://images.unsplash.com/photo-1776282908955-4e5019f931ab?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=100" alt="">
+            <span class="rem-social__badge" aria-hidden="true">+5k</span>
+          </div>
+          <div class="rem-social__text">Trusted by top-tier<br>real estate agents</div>
+        </div>
+      </div>
+
+      <div class="rem-heroCard" id="strategy-call" data-inview-section>
+        <div class="rem-heroCard__deco" aria-hidden="true"></div>
+        <h2 class="rem-heroCard__title" data-reveal>Get Your Free Strategy Call</h2>
+        <p class="rem-heroCard__sub" data-reveal>Discover how to attract serious buyers in 30 days or less.</p>
+
+        <form class="rem-form" method="post" action="{{ url_for('real_estate') }}" data-reveal>
+          {% if request.args.get('sent') %}
+          <div class="rem-success" role="status">Thanks—we’ll be in touch shortly.</div>
+          {% endif %}
+          <label class="rem-field">
+            <span>Full Name</span>
+            <input type="text" name="name" placeholder="John Smith" required>
+          </label>
+          <label class="rem-field">
+            <span>Email Address</span>
+            <input type="email" name="email" placeholder="john@example.com" required>
+          </label>
+          <label class="rem-field">
+            <span>Phone Number</span>
+            <input type="tel" name="phone" placeholder="+254 714 893 057" required>
+          </label>
+          <label class="rem-field">
+            <span>Property Type</span>
+            <select name="propertyType" required>
+              <option value="" disabled selected>Select property type</option>
+              <option value="residential">Residential</option>
+              <option value="commercial">Commercial</option>
+              <option value="luxury">Luxury Estate</option>
+              <option value="land">Land/Development</option>
+            </select>
+          </label>
+          <button class="rem-submit" type="submit">
+            <span aria-hidden="true">➤</span> Book My Free Strategy Call
+          </button>
+          <p class="rem-formNote">No spam. No obligations. Just results.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  {% include 'shared/sections/_work-client-trust.html' %}
+
+  <!-- Solutions -->
+  <section class="rem-section rem-section--white">
+    <div class="container">
+      <div class="rem-split" data-inview-section>
+        <div class="rem-split__copy" data-reveal>
+          <h2>We Turn Listings Into <span class="rem-text-blue">Must-Have</span> Properties</h2>
+          <p class="rem-lead">Stop hoping for buyers to find you. We actively push your properties to the screens of qualified buyers using enterprise-grade digital marketing.</p>
+          <ul class="rem-solList">
+            <li>
+              <span class="rem-solCheck">✓</span>
+              <div>
+                <h4>Immersive Visual Marketing</h4>
+                <p>4K drone footage, 360° virtual tours, and magazine-quality photography that makes your property irresistible.</p>
+              </div>
+            </li>
+            <li>
+              <span class="rem-solCheck">✓</span>
+              <div>
+                <h4>Hyper-Targeted Ads</h4>
+                <p>We don’t just post on property portals. We run data-driven campaigns targeting high-net-worth individuals.</p>
+              </div>
+            </li>
+            <li>
+              <span class="rem-solCheck">✓</span>
+              <div>
+                <h4>Data-Driven Optimization</h4>
+                <p>Real-time tracking of buyer engagement to continuously improve campaign performance and maximize ROI.</p>
+              </div>
+            </li>
+            <li>
+              <span class="rem-solCheck">✓</span>
+              <div>
+                <h4>Pre-Qualified Leads</h4>
+                <p>We filter out the window shoppers so you only spend time talking to serious buyers ready to make an offer.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="rem-split__visual" data-reveal>
+          <div class="rem-visual__tilt" aria-hidden="true"></div>
+          <div class="rem-visual">
+            <img
+              data-img-fallback
+              class="rem-visual__img"
+              src="https://images.unsplash.com/photo-1776282908955-4e5019f931ab?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080"
+              alt="Premium property marketing"
+            >
+            <div class="rem-visual__bar">
+              <div>
+                <div class="rem-visual__barLabel">Campaign Reach</div>
+                <div class="rem-visual__barValue">124,500+ views</div>
+              </div>
+              <div class="rem-visual__barIcon" aria-hidden="true">↗</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Problems -->
+  <section class="rem-section rem-section--muted">
+    <div class="container">
+      <header class="rem-head rem-head--center" data-inview-section>
+        <h2 data-reveal>The Real Estate Marketing <span class="rem-text-red">Crisis</span></h2>
+        <p data-reveal>Most real estate agents are drowning in outdated marketing tactics that no longer work in today’s digital-first buyer landscape.</p>
+      </header>
+      <div class="rem-probGrid" data-inview-section>
+        <article class="rem-prob" data-reveal>
+          <div class="rem-prob__icon">⏱</div>
+          <div>
+            <h3>Properties Sitting For Months</h3>
+            <p>Your listings gather dust while competitors close deals. Every day costs you money in holding fees and lost opportunities.</p>
+          </div>
+        </article>
+        <article class="rem-prob" data-reveal>
+          <div class="rem-prob__icon">↘</div>
+          <div>
+            <h3>Tire-Kickers, Not Buyers</h3>
+            <p>Endless showings with unqualified prospects who waste your time. You need serious buyers with real budgets.</p>
+          </div>
+        </article>
+        <article class="rem-prob" data-reveal>
+          <div class="rem-prob__icon">👥</div>
+          <div>
+            <h3>Generic Marketing</h3>
+            <p>Cookie-cutter listing photos and vague descriptions that look like everyone else. Premium properties need premium presentation.</p>
+          </div>
+        </article>
+        <article class="rem-prob" data-reveal>
+          <div class="rem-prob__icon">⊗</div>
+          <div>
+            <h3>Losing to Competition</h3>
+            <p>Buyers choose competitors who have stronger online presence, better visual marketing, and targeted systems.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Showcase -->
+  <section class="rem-section rem-section--dark">
+    <div class="container">
+      {% if featured_real_estate_videos %}
+      <header class="rem-head rem-head--center rem-head--light" data-inview-section>
+        <h2 data-reveal>Featured <span class="rem-text-red">Success Stories</span></h2>
+        <p data-reveal>Properties we’ve marketed and sold using our proven digital strategies.</p>
+      </header>
+
+      <div class="rem-vidGrid" data-inview-section>
+        {% for v in featured_real_estate_videos %}
+        <article class="rem-vidCard" data-reveal>
+          <div class="rem-vidCard__frame">
+            <iframe class="rem-vidCard__iframe" loading="lazy"
+              title="{{ v.iframe_title }}"
+              src="{{ v.embed_src }}"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+          <div class="rem-vidCard__body">
+            {% if v.badge %}
+            <div class="rem-vidCard__row">
+              <span class="rem-vidCard__badge rem-vidCard__badge--film">{{ v.badge }}</span>
+            </div>
+            {% endif %}
+            {% if v.title %}
+            <h3>{{ v.title }}</h3>
+            {% endif %}
+            {% if v.meta %}
+            <p class="rem-vidCard__meta"><span class="rem-vidCard__loc" aria-hidden="true">⌖</span> {{ v.meta }}</p>
+            {% endif %}
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      <div class="rem-center rem-showcaseCta" data-inview-section>
+        <p class="rem-showcaseCta__lead" data-reveal>We offer 360° Digital Marketing Services for Real Estate Agencies &amp; Realtors</p>
+        <a class="rem-btn rem-btn--outlineLight" href="{{ url_for('success_stories') }}" data-reveal>View Case Study</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="rem-section rem-section--white">
+    <div class="container">
+      <header class="rem-head rem-head--center" data-inview-section>
+        <h2 data-reveal>Our Proven <span class="rem-text-blue">Framework</span></h2>
+        <p data-reveal>You receive a steady stream of highly qualified leads directly to your inbox.</p>
+      </header>
+      <div class="rem-stepGrid" data-inview-section>
+        <div class="rem-stepWrap" data-reveal>
+          <article class="rem-step">
+            <div class="rem-step__num">01</div>
+            <h3>Strategy &amp; Discovery</h3>
+            <p>We analyze your property, identify the ideal buyer persona, and craft a bespoke marketing plan.</p>
+          </article>
+          <span class="rem-step__arrow" aria-hidden="true">→</span>
+        </div>
+        <div class="rem-stepWrap" data-reveal>
+          <article class="rem-step">
+            <div class="rem-step__num">02</div>
+            <h3>Premium Production</h3>
+            <p>Our team captures stunning visuals—from drone shots to virtual tours—highlighting your property’s best features.</p>
+          </article>
+          <span class="rem-step__arrow" aria-hidden="true">→</span>
+        </div>
+        <div class="rem-stepWrap" data-reveal>
+          <article class="rem-step">
+            <div class="rem-step__num">03</div>
+            <h3>Targeted Launch</h3>
+            <p>We deploy aggressive, targeted ad campaigns across Google, Meta, and social platforms to reach ready buyers.</p>
+          </article>
+          <span class="rem-step__arrow" aria-hidden="true">→</span>
+        </div>
+        <div class="rem-stepWrap" data-reveal>
+          <article class="rem-step">
+            <div class="rem-step__num">04</div>
+            <h3>Closing the Deal</h3>
+            <p>You receive a steady stream of highly qualified, pre-vetted leads directly to your inbox or CRM.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="rem-final">
+    <div class="rem-final__blobs" aria-hidden="true">
+      <div class="rem-final__blob rem-final__blob--red"></div>
+      <div class="rem-final__blob rem-final__blob--blue"></div>
+    </div>
+    <div class="container rem-final__inner" data-inview-section>
+      <h2 data-reveal>Ready to Sell <span class="rem-text-red">Faster &amp; Smarter?</span></h2>
+      <p data-reveal>Join the top-performing real estate professionals who trust AfriPixel to bring them qualified buyers and close deals.</p>
+      <a class="rem-btn rem-btn--cta" href="{{ url_for('contact') }}" data-reveal>
+        <span aria-hidden="true">📅</span> Book Your Free Strategy Call <span aria-hidden="true">→</span>
+      </a>
+      <ul class="rem-trustRow" data-reveal>
+        <li><span class="rem-shield" aria-hidden="true">◆</span> No long-term contracts</li>
+        <li class="rem-trustRow__dot" aria-hidden="true"></li>
+        <li><span class="rem-shield" aria-hidden="true">◆</span> Performance guarantee</li>
+        <li class="rem-trustRow__dot" aria-hidden="true"></li>
+        <li><span class="rem-shield" aria-hidden="true">◆</span> Results in 30 days</li>
+      </ul>
+    </div>
+  </section>
+</div>
+{% endblock %}

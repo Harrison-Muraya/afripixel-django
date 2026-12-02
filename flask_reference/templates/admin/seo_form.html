@@ -1,0 +1,29 @@
+{% extends 'admin/base.html' %}
+{% set is_edit = item is not none %}
+{% block title %}{{ 'Edit SEO' if is_edit else 'New SEO' }} | Admin{% endblock %}
+{% block admin_content %}
+<div class="card">
+  <h2>{{ 'Edit' if is_edit else 'Create' }} Page SEO</h2>
+  <form method="post" class="grid2">
+    <label>Path (e.g. /services)
+      <input name="path" required list="seo-paths" value="{{ item.path if item else '' }}">
+    </label>
+    <datalist id="seo-paths">
+      {% for p in known_paths or [] %}
+      <option value="{{ p }}"></option>
+      {% endfor %}
+    </datalist>
+    <label>Canonical URL<input name="canonical_url" placeholder="https://afripixelsolutions.com/services" value="{{ item.canonical_url if item else '' }}"></label>
+    <label class="adm-label-full">SEO title (browser tab &amp; Google)<input name="title" value="{{ item.title if item else '' }}"></label>
+    <label class="adm-label-full">Meta description<textarea rows="3" name="description">{{ item.description if item else '' }}</textarea></label>
+    <label>OG Title<input name="og_title" value="{{ item.og_title if item else '' }}"></label>
+    <label>OG Image URL<input name="og_image" value="{{ item.og_image if item else '' }}"></label>
+    <label class="adm-label-full">OG Description<textarea rows="3" name="og_description">{{ item.og_description if item else '' }}</textarea></label>
+    <label class="adm-checkbox-row adm-label-full"><input type="checkbox" name="noindex" value="1" {% if item and item.noindex %}checked{% endif %}> Noindex (hide from search engines &amp; sitemap)</label>
+    <div class="adm-form-actions">
+      <button class="btn red" type="submit">Save SEO</button>
+      <a class="btn" href="{{ url_for('admin_seo') }}">Back</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

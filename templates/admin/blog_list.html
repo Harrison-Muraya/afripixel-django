@@ -27,7 +27,7 @@
           <div class="adm-inline-actions">
             <a href="{{ url_for('admin_blog_edit', post_id=post.id) }}">Edit</a>
             {% if post.status == 'published' %}<a href="{{ url_for('blog_post', slug=post.slug) }}" target="_blank" rel="noopener">View</a>{% endif %}
-            <form method="post" action="{{ url_for('admin_blog_delete', post_id=post.id) }}" onsubmit="return confirm('Delete this post?')">
+            <form method="post" action="{{ url_for('admin_blog_delete', post_id=post.id) }}" onsubmit="return confirm('Delete this post?')">{{ csrf_input }}
               <button type="submit" class="btn-link-danger">Delete</button>
             </form>
           </div>
@@ -38,3 +38,5 @@
   </table>
 </div>
 {% endblock %}
+
+

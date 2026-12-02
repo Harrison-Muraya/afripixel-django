@@ -1,0 +1,231 @@
+{#
+  Website portfolio macros — shared foundation for /ecommerce-websites & /corporate-websites
+
+  PROJECT PAYLOAD (preferred): attributes on each [data-wp-project-tab]
+    data-project-id  data-name  data-category  data-summary  data-url
+    data-preview-desktop  data-preview-tablet  data-preview-mobile
+    Optional: data-industry (filters; falls back to data-category)
+
+  OPTIONAL FALLBACK: <script type="application/json" id="wp-projects-data">[{id,name,...}]</script>
+  JS prefers tab data-attrs; JSON fills gaps by matching id / data-project-id.
+
+  LANDING ROOT: [data-wp-landing] on .wp-landing (or page shell)
+  Live stage: [data-wp-live] iframe scaled Windows → Tablet → Mobile
+#}
+
+{% macro _preview_url(project, device) -%}
+{%- if project.previews and project.previews.get(device) -%}
+{{ project.previews[device] }}
+{%- endif -%}
+{%- endmacro %}
+
+{% macro _device_switch(name, id_prefix, live=false) -%}
+{% set labels = [('desktop', 'Windows'), ('tablet', 'Tablet'), ('mobile', 'Mobile')] %}
+<div class="wp-device__switch" role="tablist" aria-label="{% if live %}Device size for {{ name }}{% else %}Preview size for {{ name }}{% endif %}">
+  {% for device, label in labels %}
+  <button
+    type="button"
+    class="{% if device == 'desktop' %}is-active{% endif %}"
+    role="tab"
+    id="{{ id_prefix }}-tab-{{ device }}"
+    aria-controls="{{ id_prefix }}-{% if live %}live{% else %}pane-{{ device }}{% endif %}"
+    aria-selected="{{ 'true' if device == 'desktop' else 'false' }}"
+    tabindex="{{ 0 if device == 'desktop' else -1 }}"
+    data-device="{{ device }}"
+  >{{ label }}</button>
+  {% endfor %}
+</div>
+{%- endmacro %}
+
+{% macro _device_frame(project, id_prefix) -%}
+<div class="wp-device__frame" data-device-frame data-active="desktop">
+  {% for device in ['desktop', 'tablet', 'mobile'] %}
+  {% set src = _preview_url(project, device) %}
+  <figure
+    class="wp-device__pane {% if device == 'desktop' %}is-active{% endif %}"
+    data-pane="{{ device }}"
+    role="tabpanel"
+    id="{{ id_prefix }}-pane-{{ device }}"
+    aria-labelledby="{{ id_prefix }}-tab-{{ device }}"
+    {% if device != 'desktop' %}aria-hidden="true" hidden{% else %}aria-hidden="false"{% endif %}
+  >
+    {% if src %}
+    <img src="{{ src }}" alt="{{ project.name }} {{ device }} preview" loading="lazy" decoding="async">
+    {% else %}
+    <div class="wp-device__placeholder" role="img" aria-label="{{ device|capitalize }} preview unavailable">
+      <span>{{ device|capitalize }} preview</span>
+    </div>
+    {% endif %}
+  </figure>
+  {% endfor %}
+</div>
+{%- endmacro %}
+
+{# Live interactive browser: Windows → Tablet → Mobile, real site in iframe #}
+{% macro device_stage(project, id_prefix='wp-stage') -%}
+{% set prefix = id_prefix|replace(' ', '-') %}
+{% set live_url = project.url or '' %}
+{% set host = live_url.replace('https://', '').replace('http://', '').rstrip('/') %}
+<div
+  class="wp-device wp-device--stage{% if live_url and not project.preview_only %} wp-device--live{% endif %}{% if project.preview_only %} wp-device--image-only{% endif %}"
+  data-device-stage
+  data-device-card
+  {% if live_url and not project.preview_only %}data-wp-live{% endif %}
+  data-live-url="{{ live_url }}"
+  {% if project.preview_only %}data-preview-only="true"{% endif %}
+>
+  {% if project.preview_only %}
+  {% set src = _preview_url(project, 'desktop') %}
+  <div class="wp-device__static-preview">
+    {% if src %}<img src="{{ src }}" alt="{{ project.name }} website preview" loading="lazy" decoding="async">{% endif %}
+  </div>
+  {% else %}
+  {{ _device_switch(project.name, prefix, live=live_url != '') }}
+
+  {% if live_url %}
+  <div class="wp-live" data-wp-live-browser data-work-device="desktop">
+    <div class="wp-live__chrome">
+      <span class="wp-live__traffic" aria-hidden="true"><i></i><i></i><i></i></span>
+      <a
+        class="wp-live__address"
+        data-wp-live-address
+        href="{{ live_url }}"
+        target="_blank"
+        rel="noopener noreferrer"
+      >{{ host }}</a>
+      <a
+        class="wp-live__open"
+        data-wp-live-open
+        href="{{ live_url }}"
+        target="_blank"
+        rel="noopener noreferrer"
+      >Open full site ↗</a>
+    </div>
+    <div class="wp-live__viewport" data-wp-live-viewport>
+      <div class="wp-live__shell" data-wp-live-shell data-device-frame data-active="desktop">
+        <iframe
+          class="wp-live__frame"
+          id="{{ prefix }}-live"
+          data-wp-live-frame
+          title="Live website: {{ project.name }}"
+          src="{{ live_url }}"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allow="fullscreen"
+        ></iframe>
+        <div class="wp-live__fallback" data-wp-live-fallback hidden>
+          <p>This site blocks in-page browsing. Use the screenshots or open the full site.</p>
+          <div class="wp-live__fallback-shots" data-wp-live-posters>
+            {% for device in ['desktop', 'tablet', 'mobile'] %}
+            {% set src = _preview_url(project, device) %}
+            {% if src %}
+            <img
+              data-pane="{{ device }}"
+              class="{% if device == 'desktop' %}is-active{% endif %}"
+              src="{{ src }}"
+              alt="{{ project.name }} {{ device }} preview"
+              loading="lazy"
+              decoding="async"
+              {% if device != 'desktop' %}hidden{% endif %}
+            >
+            {% endif %}
+            {% endfor %}
+          </div>
+          {% if live_url %}
+          <a class="wp-btn wp-btn--accent" href="{{ live_url }}" target="_blank" rel="noopener noreferrer">Open full site</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+  {% else %}
+  {{ _device_frame(project, prefix) }}
+  {% endif %}
+  {% endif %}
+</div>
+{%- endmacro %}
+
+{# Compact project card for grids / rails — backward-compatible with data-device-card #}
+{% macro device_card(project, index=None) -%}
+{% set card_id = (project.slug or project.preview_dir or project.name or 'project')|replace(' ', '-')|lower %}
+<article
+  class="wp-card wp-rail__item"
+  data-device-card
+  data-project-id="{{ card_id }}"
+  {% if project.category %}data-category="{{ project.category }}"{% endif %}
+  {% if project.industry %}data-industry="{{ project.industry }}"{% elif project.category %}data-industry="{{ project.category }}"{% endif %}
+>
+  <div class="wp-card__meta">
+    {% if index is not none %}
+    <span class="wp-card__index">{{ '%02d'|format(index) }}</span>
+    {% endif %}
+    {% if project.category %}
+    <span class="wp-card__cat">{{ project.category }}</span>
+    {% endif %}
+  </div>
+  <h3 class="wp-card__title">{{ project.name }}</h3>
+  {% if project.summary %}
+  <p class="wp-card__summary wp-card__summary--clamp">{{ project.summary }}</p>
+  {% endif %}
+
+  {{ device_stage(project, 'wp-' ~ card_id) }}
+
+  {% if project.url %}
+  <a class="wp-card__link" href="{{ project.url }}" target="_blank" rel="noopener noreferrer">Visit website →</a>
+  {% endif %}
+</article>
+{%- endmacro %}
+
+{# Showcase tab — wire with [data-wp-project-tab]; first active tab seeds the stage #}
+{% macro project_tab(project, active=false) -%}
+{% set pid = (project.slug or project.preview_dir or project.name or 'project')|replace(' ', '-')|lower %}
+<button
+  type="button"
+  class="wp-showcase__tab{% if active %} is-active{% endif %}"
+  role="tab"
+  data-wp-project-tab
+  data-project-id="{{ pid }}"
+  data-name="{{ project.name }}"
+  {% if project.category %}data-category="{{ project.category }}"{% endif %}
+  {% if project.industry %}data-industry="{{ project.industry }}"{% elif project.category %}data-industry="{{ project.category }}"{% endif %}
+  {% if project.summary %}data-summary="{{ project.summary|e }}"{% endif %}
+  {% if project.url %}data-url="{{ project.url }}"{% endif %}
+  {% if project.preview_only %}data-preview-only="true"{% endif %}
+  data-preview-desktop="{{ _preview_url(project, 'desktop') }}"
+  data-preview-tablet="{{ _preview_url(project, 'tablet') }}"
+  data-preview-mobile="{{ _preview_url(project, 'mobile') }}"
+  aria-selected="{{ 'true' if active else 'false' }}"
+  tabindex="{{ 0 if active else -1 }}"
+>{{ project.name }}</button>
+{%- endmacro %}
+
+{# Compact rail list item (no embedded device) — clickable via data-wp-project-tab #}
+{% macro rail_item(project, index=None, active=false) -%}
+{% set pid = (project.slug or project.preview_dir or project.name or 'project')|replace(' ', '-')|lower %}
+<button
+  type="button"
+  class="wp-rail__item{% if active %} is-active{% endif %}"
+  data-wp-project-tab
+  data-project-id="{{ pid }}"
+  data-name="{{ project.name }}"
+  {% if project.category %}data-category="{{ project.category }}"{% endif %}
+  {% if project.industry %}data-industry="{{ project.industry }}"{% elif project.category %}data-industry="{{ project.category }}"{% endif %}
+  {% if project.summary %}data-summary="{{ project.summary|e }}"{% endif %}
+  {% if project.url %}data-url="{{ project.url }}"{% endif %}
+  {% if project.preview_only %}data-preview-only="true"{% endif %}
+  data-preview-desktop="{{ _preview_url(project, 'desktop') }}"
+  data-preview-tablet="{{ _preview_url(project, 'tablet') }}"
+  data-preview-mobile="{{ _preview_url(project, 'mobile') }}"
+  aria-selected="{{ 'true' if active else 'false' }}"
+>
+  {% if index is not none %}
+  <span class="wp-rail__index">{{ '%02d'|format(index) }}</span>
+  {% endif %}
+  <span class="wp-rail__body">
+    <span class="wp-rail__name">{{ project.name }}</span>
+    {% if project.category %}
+    <span class="wp-rail__cat">{{ project.category }}</span>
+    {% endif %}
+  </span>
+</button>
+{%- endmacro %}

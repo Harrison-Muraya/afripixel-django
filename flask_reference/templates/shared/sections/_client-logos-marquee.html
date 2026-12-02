@@ -1,0 +1,116 @@
+{# Interactive brand trust stage. Logos from data/client_logos.json + assets/img/clients.
+   Full: {% include 'shared/sections/_client-logos-marquee.html' %}
+   Compact (Our Work): {% with client_logos_hide_label=true %} ... {% endwith %}
+#}
+{% if client_logo_entries %}
+  {% set n = client_logo_entries | length %}
+  {% set cols = client_logos_columns | default(5) %}
+  <section
+    class="ap-brands{% if client_logos_hide_label %} ap-brands--compact{% endif %}{% if client_logos_home_style %} ap-brands--home-style{% endif %}"
+    aria-label="{{ client_logos_label | default('Brands we have partnered with') }}"
+    data-ap-brands
+    style="--marquee-sec: {{ client_logos_marquee_sec }}s; --brand-count: {{ n }};"
+  >
+    <div class="ap-brands__glow ap-brands__glow--a" aria-hidden="true"></div>
+    <div class="ap-brands__glow ap-brands__glow--b" aria-hidden="true"></div>
+
+    <div class="container ap-brands__inner">
+      {% if not client_logos_hide_label %}
+      <header class="ap-brands__head" data-inview-section>
+        <span class="ap-brands__kicker" data-reveal>Our clients</span>
+        <h2 class="ap-brands__title" data-reveal>Some Brands we’ve partnered with</h2>
+        <p class="ap-brands__lead" data-reveal>
+          Real companies. Real products. Interactive proof of the teams that trust AfriPixel to design, build, and ship.
+        </p>
+      </header>
+      {% endif %}
+
+      <div class="ap-brands__stage" data-brands-stage>
+        <div class="ap-brands__spotlight" data-brands-spotlight aria-hidden="true"></div>
+        <ul class="ap-brands__grid" role="list">
+          {% for logo in client_logo_entries %}
+          <li class="ap-brands__cell" role="listitem" style="--i: {{ loop.index0 }}">
+            <button
+              type="button"
+              class="ap-brands__tile{% if logo.placeholder %} ap-brands__tile--text{% endif %}"
+              data-brand-tile
+              data-brand-name="{{ logo.alt }}"
+              aria-label="{{ logo.alt }}"
+            >
+              <span class="ap-brands__tile-sheen" aria-hidden="true"></span>
+              {% if logo.placeholder %}
+              <span class="ap-brands__text-logo" aria-hidden="true">{{ logo.alt }}</span>
+              {% else %}
+              <img
+                class="ap-brands__logo"
+                src="{% if logo.external %}{{ logo.src }}{% else %}{{ url_for('static', filename=client_logo_static_rel ~ '/' ~ logo.src) }}{% endif %}"
+                alt=""
+                loading="lazy"
+                decoding="async"
+                width="220"
+                height="88"
+                {% if logo.external %}referrerpolicy="no-referrer"{% endif %}
+              >
+              <span class="ap-brands__name">{{ logo.alt }}</span>
+              {% endif %}
+            </button>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="ap-brands__ribbon" aria-hidden="true" data-brands-ribbon>
+        <div class="ap-brands__ribbon-viewport">
+          <div class="ap-brands__ribbon-track ap-brands__ribbon-track--fwd">
+            {% for dup in [false, true] %}
+            <ul class="ap-brands__ribbon-strip">
+              {% for logo in client_logo_entries %}
+              <li>
+                {% if logo.placeholder %}
+                <span class="ap-brands__ribbon-text">{{ logo.alt }}</span>
+                {% else %}
+                <img
+                  src="{% if logo.external %}{{ logo.src }}{% else %}{{ url_for('static', filename=client_logo_static_rel ~ '/' ~ logo.src) }}{% endif %}"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  width="160"
+                  height="64"
+                  {% if logo.external %}referrerpolicy="no-referrer"{% endif %}
+                >
+                {% endif %}
+              </li>
+              {% endfor %}
+            </ul>
+            {% endfor %}
+          </div>
+        </div>
+        <div class="ap-brands__ribbon-viewport ap-brands__ribbon-viewport--alt">
+          <div class="ap-brands__ribbon-track ap-brands__ribbon-track--rev">
+            {% for dup in [false, true] %}
+            <ul class="ap-brands__ribbon-strip">
+              {% for logo in client_logo_entries | reverse %}
+              <li>
+                {% if logo.placeholder %}
+                <span class="ap-brands__ribbon-text">{{ logo.alt }}</span>
+                {% else %}
+                <img
+                  src="{% if logo.external %}{{ logo.src }}{% else %}{{ url_for('static', filename=client_logo_static_rel ~ '/' ~ logo.src) }}{% endif %}"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  width="160"
+                  height="64"
+                  {% if logo.external %}referrerpolicy="no-referrer"{% endif %}
+                >
+                {% endif %}
+              </li>
+              {% endfor %}
+            </ul>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endif %}

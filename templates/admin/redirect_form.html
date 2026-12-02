@@ -4,7 +4,7 @@
 {% block admin_content %}
 <div class="card">
   <h2>{{ 'Edit' if is_edit else 'Create' }} 301 redirect</h2>
-  <form method="post" class="grid2">
+  <form method="post" class="grid2">{{ csrf_input }}
     <label>Old URL path<input name="from_path" required placeholder="/about-us" value="{{ item.from_path if item else '' }}"></label>
     <label>New URL path<input name="to_path" required placeholder="/about" value="{{ item.to_path if item else '' }}"></label>
     <label class="adm-label-full">Note (optional)<input name="note" value="{{ item.note if item else '' }}"></label>
@@ -16,3 +16,5 @@
   </form>
 </div>
 {% endblock %}
+
+

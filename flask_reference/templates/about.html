@@ -1,0 +1,153 @@
+{% extends 'base.html' %}
+
+{% block title %}About | AfriPixel{% endblock %}
+{% block description %}AfriPixel Pinnacle Solutions designs, develops and supports websites, custom business systems, e-commerce platforms, WhatsApp chatbots and web-based systems that help businesses operate more effectively. We turn business requirements into practical technology solutions tailored to your needs.{% endblock %}
+
+{% block content %}
+<div class="about-page">
+  <nav class="ap-wayfind" aria-label="About chapters" data-about-wayfind>
+    <div class="ap-wayfind__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Intro" aria-label="About page progress">
+      <span class="ap-wayfind__bar-fill" data-about-progress></span>
+    </div>
+    <ol class="ap-wayfind__list">
+      <li>
+        <a class="ap-wayfind__link" href="#about-intro" data-about-link="about-intro">
+          <span class="ap-wayfind__dot" aria-hidden="true"></span>
+          <span class="ap-wayfind__label">Intro</span>
+        </a>
+      </li>
+      <li>
+        <a class="ap-wayfind__link" href="#about-mission" data-about-link="about-mission">
+          <span class="ap-wayfind__dot" aria-hidden="true"></span>
+          <span class="ap-wayfind__label">Mission</span>
+        </a>
+      </li>
+      <li>
+        <a class="ap-wayfind__link" href="#about-values" data-about-link="about-values">
+          <span class="ap-wayfind__dot" aria-hidden="true"></span>
+          <span class="ap-wayfind__label">Values</span>
+        </a>
+      </li>
+      <li>
+        <a class="ap-wayfind__link" href="#about-cta" data-about-link="about-cta">
+          <span class="ap-wayfind__dot" aria-hidden="true"></span>
+          <span class="ap-wayfind__label">Start</span>
+        </a>
+      </li>
+    </ol>
+  </nav>
+
+  <div class="ap-journey" data-about-journey aria-hidden="true">
+    <span class="ap-journey__track"></span>
+    <span class="ap-journey__fill" data-about-journey-fill></span>
+  </div>
+
+  <!-- Hero -->
+  <section class="ap-hero" id="about-intro" data-about-chapter="about-intro">
+    <span class="ap-journey__node" data-about-node aria-hidden="true"></span>
+    <div class="container ap-hero__inner">
+      <div class="ap-hero__grid">
+        <div class="ap-hero__copy" data-inview-section>
+          <div class="ap-pill" data-reveal>ABOUT AFRIPIXEL</div>
+          <h1 class="ap-hero__title" data-reveal>
+            Software Solutions Built Around
+            <span class="ap-hero__accent"> Your Business Needs</span>
+          </h1>
+          <div class="ap-hero__actions" data-reveal>
+            <a class="ap-btn ap-btn--primary" href="{{ url_for('contact') }}">Start Your Project</a>
+            <a class="ap-btn ap-btn--outline" href="{{ url_for('services') }}">Explore Our Services</a>
+          </div>
+        </div>
+
+        <div class="ap-hero__cards" aria-hidden="true">
+          <div class="ap-mini ap-mini--blue">
+            <div class="ap-mini__kpi">Custom Systems</div>
+            <div class="ap-mini__meta">Built around your workflows</div>
+          </div>
+          <div class="ap-mini ap-mini--red">
+            <div class="ap-mini__kpi">Practical Technology</div>
+            <div class="ap-mini__meta">Designed for real business needs</div>
+          </div>
+          <div class="ap-mini ap-mini--soft">
+            <div class="ap-mini__kpi">Long-Term Support</div>
+            <div class="ap-mini__meta">Assistance beyond launch</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ap-hero__bg" aria-hidden="true"></div>
+  </section>
+
+  <!-- Story / Mission -->
+  <section class="ap-mission" id="about-mission" data-about-chapter="about-mission">
+    <span class="ap-journey__node" data-about-node aria-hidden="true"></span>
+    <div class="container ap-mission__inner" data-inview-section>
+      <header class="ap-mission__head" data-reveal>
+        <p class="ap-mission__kicker">Our mission</p>
+        <h2 class="ap-mission__title">Practical software for real business goals.</h2>
+      </header>
+
+      <figure class="ap-mission__visual" data-reveal data-delay="0.08">
+        <span class="ap-mission__glow" aria-hidden="true"></span>
+        <img
+          class="ap-mission__photo"
+          src="{{ url_for('static', filename='img/about-director.png') }}"
+          alt="AfriPixel team collaborating around a round table"
+          width="1024"
+          height="1012"
+          loading="lazy"
+          decoding="async"
+        >
+      </figure>
+
+      <p class="ap-mission__statement" data-reveal data-delay="0.12">
+        We help businesses solve operational challenges and pursue new opportunities through reliable software solutions—combining business understanding, thoughtful design, and technical development into systems that support long-term goals.
+      </p>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="ap-section ap-section--soft" id="about-values" data-about-chapter="about-values">
+    <span class="ap-journey__node" data-about-node aria-hidden="true"></span>
+    <div class="container">
+      <header class="ap-head" data-inview-section>
+        <h2 data-reveal>Values That Shape Our Work</h2>
+        <p data-reveal>The principles that guide how we build, collaborate and support every project.</p>
+      </header>
+
+      <div class="ap-grid ap-grid--3" data-inview-section>
+        <article class="ap-card" data-reveal data-about-value tabindex="0" role="button" aria-pressed="false">
+          <div class="ap-card__icon ap-card__icon--red">◎</div>
+          <h3>Ownership</h3>
+          <p>We take responsibility for our work, communicate openly and remain accountable throughout the project.</p>
+        </article>
+        <article class="ap-card" data-reveal data-about-value tabindex="0" role="button" aria-pressed="false">
+          <div class="ap-card__icon ap-card__icon--blue">⚡</div>
+          <h3>Quality &amp; Reliability</h3>
+          <p>We focus on usable interfaces, dependable functionality, careful testing and maintainable solutions.</p>
+        </article>
+        <article class="ap-card" data-reveal data-about-value tabindex="0" role="button" aria-pressed="false">
+          <div class="ap-card__icon ap-card__icon--soft">↗</div>
+          <h3>Long-Term Partnership</h3>
+          <p>We support our clients beyond launch through agreed maintenance, technical assistance and continued collaboration.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="ap-cta" id="about-cta" data-about-chapter="about-cta">
+    <span class="ap-journey__node ap-journey__node--arrival" data-about-node aria-hidden="true"></span>
+    <div class="container ap-cta__inner" data-inview-section>
+      <div data-reveal>
+        <h2>Let's Turn Your Ideas into Digital Solutions.</h2>
+        <p>Whether you're planning a business website, an e-commerce platform or a custom software system, let's discuss how we can bring your idea to life.</p>
+      </div>
+      <div class="ap-cta__actions" data-reveal>
+        <a class="ap-btn ap-btn--primary" href="{{ url_for('contact') }}">Start Your Project</a>
+        <a class="ap-btn ap-btn--ghost" href="{{ url_for('custom_systems') }}">Explore Our Work</a>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}

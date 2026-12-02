@@ -4,7 +4,7 @@
 <div class="grid2">
   <div class="card">
     <h3>Add category</h3>
-    <form method="post" class="adm-form-stack">
+    <form method="post" class="adm-form-stack">{{ csrf_input }}
       <label>Name<input name="name" required></label>
       <button class="btn red" type="submit">Add Category</button>
     </form>
@@ -18,3 +18,5 @@
   </div>
 </div>
 {% endblock %}
+
+

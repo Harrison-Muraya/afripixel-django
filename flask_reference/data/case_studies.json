@@ -1,0 +1,223 @@
+{
+  "page": {
+    "hero_title": "Real Results. Real Growth. Real Impact.",
+    "hero_subtitle": "Data-backed success stories from businesses that transformed their digital presence with AfriPixel.",
+    "hero_featured_slug": "his-and-her-scents",
+    "hero_image_url": "",
+    "hero_image_alt": "Data analytics and growth metrics dashboard"
+  },
+  "studies": [
+    {
+      "slug": "lekha-trading",
+      "title": "Lekha Trading",
+      "subtitle": "Trading & Supply Business",
+      "category": "Trading",
+      "excerpt": "Brand awareness and Meta Ads that strengthened trust, improved inquiry rates, and delivered more consistent reach and sales momentum.",
+      "card_image": "card.png",
+      "hero_image": "hero.png",
+      "card_image_url": "",
+      "hero_image_url": "",
+      "metrics": [
+        { "value": "↑", "label": "Customer engagement" },
+        { "value": "↑", "label": "Inquiry rates" },
+        { "value": "↑", "label": "Sales momentum" }
+      ],
+      "overview": "Lekha Trading is a trading and supply company focused on delivering quality products and services to businesses and customers. The objective was to strengthen brand visibility, improve customer trust, and generate more consistent inquiries through digital marketing.",
+      "challenge": [
+        "Limited online visibility",
+        "Weak brand recognition",
+        "Low customer trust online",
+        "Inconsistent inquiries and lead flow",
+        "Lack of strong digital communication"
+      ],
+      "strategy": "AfriPixel developed a growth-focused strategy centered on visibility, branding, and lead generation, using professional design, Meta Ads, retargeting, and conversion-focused messaging.",
+      "services": [
+        "Social media marketing",
+        "Brand awareness campaigns",
+        "Meta Ads campaigns",
+        "Professional graphic design",
+        "Audience targeting and retargeting",
+        "Conversion-focused messaging"
+      ],
+      "execution": {
+        "brand": [
+          "Designed professional branded content",
+          "Improved visual consistency across social platforms",
+          "Created informative and promotional posts"
+        ],
+        "advertising": [
+          "Ran targeted Meta advertising campaigns",
+          "Used retargeting to improve inquiry quality",
+          "Structured posts and campaigns around strong call-to-actions"
+        ],
+        "content": [
+          "Maintained consistent posting schedules",
+          "Focused on audience engagement and visibility",
+          "Built messaging around trust and professionalism"
+        ]
+      },
+      "results": {
+        "business_impact": [
+          "Increased customer engagement",
+          "Higher inquiry rates from social media",
+          "Improved brand awareness",
+          "Stronger digital positioning",
+          "More consistent online activity and reach, boosting sales"
+        ],
+        "performance_highlights": [
+          "Stronger Meta Ads performance on awareness and conversion goals",
+          "Improved social media reach and engagement",
+          "More reliable inquiry flow from targeted campaigns"
+        ]
+      },
+      "key_services": [
+        "Social Media Marketing",
+        "Meta Ads",
+        "Graphic Design",
+        "Brand Awareness Campaigns",
+        "Digital Strategy"
+      ]
+    },
+    {
+      "slug": "his-and-her-scents",
+      "title": "His & Her Scents",
+      "subtitle": "Luxury Fragrance & Skincare Brand",
+      "category": "Fashion",
+      "excerpt": "Full-funnel Meta and Performance Max campaigns that lifted engagement, strengthened brand awareness, and drove more consistent product inquiries in Kenya's beauty market.",
+      "card_image": "card.png",
+      "hero_image": "hero.png",
+      "card_image_url": "",
+      "hero_image_url": "",
+      "metrics": [
+        { "value": "↑", "label": "Engagement & inquiries" },
+        { "value": "↑", "label": "Ad performance" },
+        { "value": "↑", "label": "Brand awareness" }
+      ],
+      "overview": "His & Her Scents is a luxury fragrance and beauty brand specializing in perfumes, body mists, skincare products, scrubs, and premium self-care products. The objective was to increase online visibility, strengthen engagement, improve ad performance, and drive more consistent product inquiries and sales through digital marketing.",
+      "challenge": [
+        "Low engagement despite a sizable social audience",
+        "Inconsistent ad conversions",
+        "Weak positioning in a highly competitive beauty and fragrance market",
+        "Lack of a strong customer retention strategy",
+        "Need for more compelling, conversion-focused content"
+      ],
+      "strategy": "AfriPixel implemented a full-funnel digital marketing strategy focused on awareness, engagement, and conversion, combining daily content, product-focused video, influencer collaborations, and structured retargeting around seasonal promotions.",
+      "services": [
+        "Meta Ads (Facebook & Instagram)",
+        "Performance Max Campaigns",
+        "Daily content creation",
+        "Product-focused reels and short-form videos",
+        "Influencer collaborations",
+        "Retargeting campaigns",
+        "Seasonal promotional campaigns"
+      ],
+      "execution": {
+        "content": [
+          "Developed luxury-themed product creatives",
+          "Produced engaging lifestyle and UGC-style videos",
+          "Created educational beauty and skincare content",
+          "Designed promotional creatives around gifting and self-care"
+        ],
+        "advertising": [
+          "Optimized targeting for fragrance, skincare, and beauty audiences",
+          "Retargeted engaged users and abandoned visitors",
+          "Improved campaign structure for better conversion quality",
+          "Built seasonal campaigns around holidays and promotional periods"
+        ]
+      },
+      "results": {
+        "business_impact": [
+          "Increased direct product inquiries and customer messages",
+          "Improved Facebook and Instagram engagement",
+          "Higher brand awareness in the Kenyan beauty market",
+          "Better-performing ad campaigns through improved targeting",
+          "Increased repeat customer interest",
+          "Stronger overall online visibility"
+        ],
+        "performance_highlights": [
+          "Stronger Meta Ads and page performance across awareness and conversion objectives",
+          "Improved engagement on product and lifestyle content",
+          "More consistent inquiry flow from paid and organic channels"
+        ]
+      },
+      "key_services": [
+        "Social Media Management",
+        "Paid Advertising",
+        "Content Strategy",
+        "Creative Design",
+        "Performance Marketing"
+      ]
+    },
+    {
+      "slug": "josatronic-data-systems",
+      "title": "Josatronic Data Systems",
+      "subtitle": "Technology & IT Solutions Company",
+      "category": "Technology",
+      "excerpt": "Authority-building through Google Ads, SEO, and corporate content that improved credibility, search visibility, and qualified B2B lead generation.",
+      "card_image": "card.png",
+      "hero_image": "hero.png",
+      "card_image_url": "",
+      "hero_image_url": "",
+      "metrics": [
+        { "value": "↑", "label": "Qualified leads" },
+        { "value": "↑", "label": "Search visibility" },
+        { "value": "↑", "label": "Brand authority" }
+      ],
+      "overview": "Josatronic Data Systems is a technology solutions company providing IT services, networking solutions, business technology support, and enterprise systems. The goal was to improve brand credibility, strengthen digital visibility, and generate qualified business leads.",
+      "challenge": [
+        "Limited online visibility",
+        "Low lead generation from digital platforms",
+        "Weak positioning in a competitive IT market",
+        "Lack of strong authority positioning online",
+        "Need for a more professional digital presence"
+      ],
+      "strategy": "AfriPixel focused on authority-building and lead generation through a professional digital growth strategy, combining Google Ads, SEO, LinkedIn positioning, website optimization, and corporate-focused content marketing.",
+      "services": [
+        "Google Ads campaigns",
+        "SEO optimization",
+        "LinkedIn and social positioning",
+        "Website optimization",
+        "Lead generation strategy",
+        "Corporate-focused content marketing"
+      ],
+      "execution": {
+        "brand": [
+          "Developed professional, conversion-focused messaging",
+          "Positioned the company as a trusted technology solutions provider",
+          "Improved consistency across digital platforms"
+        ],
+        "advertising": [
+          "Ran Google Ads campaigns targeting businesses and decision-makers",
+          "Optimized search visibility using targeted keywords",
+          "Built campaigns focused on qualified lead generation"
+        ],
+        "content": [
+          "Created educational content around networking and IT solutions",
+          "Developed informative posts tailored for corporate audiences",
+          "Used authority-based content to improve trust and credibility"
+        ]
+      },
+      "results": {
+        "business_impact": [
+          "Increased qualified business inquiries",
+          "Improved search visibility and online presence",
+          "Stronger professional brand positioning",
+          "Better-quality leads from advertising campaigns",
+          "Increased awareness among corporate clients"
+        ],
+        "performance_highlights": [
+          "Improved Google and Meta Ads performance for lead-focused campaigns",
+          "Stronger SEO and search visibility for core service keywords",
+          "More consistent inbound interest from corporate audiences"
+        ]
+      },
+      "key_services": [
+        "Google Ads Management",
+        "SEO Strategy",
+        "Lead Generation",
+        "Content Marketing",
+        "Brand Positioning"
+      ]
+    }
+  ]
+}

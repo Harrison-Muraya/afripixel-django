@@ -349,7 +349,7 @@
           </ul>
         </div>
         <div class="vt-leadFormWrap" data-reveal>
-          <form class="vt-form" method="post" action="{{ url_for('virtual_tours') }}">
+          <form class="vt-form" method="post" action="{{ url_for('virtual_tours') }}">{{ csrf_input }}
             {% if request.args.get('sent') %}
             <div class="vt-success" role="status">Thanks—we’ll send your quote shortly.</div>
             {% endif %}
@@ -413,3 +413,5 @@
   </section>
 </div>
 {% endblock %}
+
+

@@ -1,0 +1,159 @@
+{% extends 'base.html' %}
+{% from 'websites/_macros.html' import device_stage, project_tab, rail_item %}
+
+{% block title %}{{ portfolio.title }} | AfriPixel{% endblock %}
+{% block description %}{{ portfolio.summary }}{% endblock %}
+
+{% block content %}
+{% set featured = portfolio.projects[0] if portfolio.projects else none %}
+{% set hero_src = featured.previews.desktop if featured and featured.previews and featured.previews.desktop else none %}
+<div class="wp-page wp-page--corporate wp-landing" data-wp-landing>
+  <section class="wp-hero wp-hero--corporate" id="top" data-wp-reveal>
+    {% if hero_src %}
+    <div class="wp-hero__media" aria-hidden="true">
+      <img
+        src="{{ hero_src }}"
+        alt=""
+        width="960"
+        height="600"
+        decoding="async"
+        fetchpriority="high"
+      >
+    </div>
+    {% endif %}
+    <div class="wp-wrap wp-hero__grid">
+      <div class="wp-hero__content">
+        <p class="wp-eyebrow">{{ portfolio.eyebrow }}</p>
+        <h1 class="wp-hero__title">{{ portfolio.title }}</h1>
+        <p class="wp-hero__lead">{{ portfolio.summary }}</p>
+        <div class="wp-hero__actions">
+          <a class="wp-btn wp-btn--accent" href="{{ url_for('contact') }}">Get a Quote</a>
+          <a class="wp-btn wp-btn--ghost" href="#showcase">Explore Our Work</a>
+        </div>
+        <div class="wp-hero__meta">
+          <span>B2B websites</span>
+          <span>Lead-ready</span>
+          <span>Multi-device</span>
+        </div>
+      </div>
+      <div class="wp-hero__stat" aria-label="{{ portfolio.stat_label }}">
+        <span class="wp-hero__stat-value">{{ portfolio.stat_value }}</span>
+        <span class="wp-hero__stat-label">{{ portfolio.stat_label }}</span>
+      </div>
+    </div>
+    <div class="wp-wrap">
+      <a class="wp-scroll-cue" href="#showcase">View case studies</a>
+    </div>
+  </section>
+
+  {% if portfolio.capabilities %}
+  <section class="wp-band wp-band--surface" id="capabilities" data-wp-reveal aria-labelledby="wp-corp-capabilities-title">
+    <div class="wp-wrap">
+      <header class="wp-section__head">
+        <p class="wp-eyebrow">Built for B2B</p>
+        <h2 id="wp-corp-capabilities-title">{{ portfolio.capabilities_heading or 'What every build includes' }}</h2>
+        {% if portfolio.capabilities_lead %}
+        <p>{{ portfolio.capabilities_lead }}</p>
+        {% endif %}
+      </header>
+      <ul class="wp-feature-grid">
+        {% for feature in portfolio.capabilities %}
+        <li class="wp-feature" tabindex="0">
+          <strong class="wp-feature__title wp-feature__label">{{ feature.label }}</strong>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="wp-band wp-band--ink" id="showcase" data-wp-reveal aria-labelledby="wp-corp-showcase-title">
+    <div class="wp-wrap">
+      <header class="wp-section__head wp-section__head--light" id="projects">
+        <h2 id="wp-corp-showcase-title">{{ portfolio.projects_heading }}</h2>
+        {% if portfolio.projects_lead %}
+        <p>{{ portfolio.projects_lead }}</p>
+        {% endif %}
+      </header>
+
+      {% if portfolio.types and portfolio.types|length > 1 %}
+      <div class="wp-chips" role="group" aria-label="{{ portfolio.types_heading or 'Filter by type' }}">
+        {% for item in portfolio.types %}
+        <button
+          type="button"
+          class="wp-chip{% if item.key == 'all' or loop.first %} is-active{% endif %}"
+          data-wp-filter
+          data-filter-key="{{ item.key }}"
+        >{{ item.label }}</button>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      {% if portfolio.projects %}
+      <div class="wp-showcase">
+        <div class="wp-showcase__tabs" role="tablist" aria-label="Corporate projects">
+          {% for project in portfolio.projects %}
+            {{ project_tab(project, active=loop.first) }}
+          {% endfor %}
+        </div>
+
+        <div class="wp-showcase__stage" data-wp-stage>
+          <div class="wp-showcase__copy">
+            {% if featured and featured.category %}
+            <p class="wp-eyebrow wp-showcase__cat" data-wp-stage-category>{{ featured.category }}</p>
+            {% else %}
+            <p class="wp-eyebrow wp-showcase__cat" data-wp-stage-category hidden></p>
+            {% endif %}
+            <h3 class="wp-showcase__name" data-wp-stage-name>{{ featured.name if featured else '' }}</h3>
+            <p class="wp-showcase__summary" data-wp-stage-summary>{{ featured.summary if featured and featured.summary else '' }}</p>
+            <div class="wp-showcase__actions">
+              {% if featured and featured.url %}
+              <a
+                class="wp-btn wp-btn--accent"
+                data-wp-stage-link
+                href="{{ featured.url }}"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Visit website</a>
+              {% else %}
+              <a
+                class="wp-btn wp-btn--accent"
+                data-wp-stage-link
+                href="{{ url_for('contact') }}"
+                hidden
+              >Visit website</a>
+              {% endif %}
+            </div>
+          </div>
+          <div class="wp-showcase__preview">
+            {% if featured %}
+              {{ device_stage(featured, 'wp-corp-stage') }}
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="wp-rail" aria-label="Project list">
+          {% for project in portfolio.projects %}
+            {{ rail_item(project, index=loop.index, active=loop.first) }}
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </section>
+
+  {% with client_logos_home_style=true %}
+  {% include 'shared/sections/_client-logos-marquee.html' %}
+  {% endwith %}
+
+  <section class="wp-cta wp-cta--red wp-band wp-band--red" data-wp-reveal>
+    <div class="wp-wrap wp-cta__inner">
+      <h2>{{ portfolio.cta_heading }}</h2>
+      {% if portfolio.cta_lead %}
+      <p class="wp-cta__lead">{{ portfolio.cta_lead }}</p>
+      {% endif %}
+      <a class="wp-btn wp-btn--ghost" href="{{ url_for('contact') }}">Get a Quote</a>
+    </div>
+  </section>
+</div>
+{% endblock %}

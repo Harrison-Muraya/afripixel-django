@@ -3,10 +3,10 @@
 {% block admin_content %}
 <div class="adm-toolbar">
   <a class="btn red" href="{{ url_for('admin_seo_new') }}">New SEO entry</a>
-  <form method="post" action="{{ url_for('admin_seo_seed') }}" style="display:inline">
+  <form method="post" action="{{ url_for('admin_seo_seed') }}" style="display:inline">{{ csrf_input }}
     <button class="btn" type="submit">Import missing pages</button>
   </form>
-  <form method="post" action="{{ url_for('admin_seo_seed') }}" style="display:inline" onsubmit="return confirm('Overwrite titles and descriptions from defaults for existing entries?');">
+  <form method="post" action="{{ url_for('admin_seo_seed') }}" style="display:inline" onsubmit="return confirm('Overwrite titles and descriptions from defaults for existing entries?');">{{ csrf_input }}
     <input type="hidden" name="overwrite" value="1">
     <button class="btn" type="submit">Reset all from defaults</button>
   </form>
@@ -38,3 +38,5 @@
   </table>
 </div>
 {% endblock %}
+
+

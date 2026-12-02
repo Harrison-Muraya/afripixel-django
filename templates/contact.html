@@ -60,7 +60,7 @@
         </div>
 
         <div class="cp-formWrap" data-inview-section>
-          <form class="cp-form" method="post" action="{{ url_for('contact') }}" data-reveal>
+          <form class="cp-form" method="post" action="{{ url_for('contact') }}" data-reveal>{{ csrf_input }}
             <div class="cp-form__head">
               <h2>Send us a message</h2>
               <p>We respond within 24 hours.</p>
@@ -205,3 +205,5 @@
   </section>
 </div>
 {% endblock %}
+
+

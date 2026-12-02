@@ -1,0 +1,207 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact | Afripixel{% endblock %}
+{% block description %}Contact Afripixel to start your project.{% endblock %}
+
+{% block content %}
+<div class="contact-page">
+  <!-- Hero -->
+  <section class="cp-hero">
+    <div class="container cp-hero__inner">
+      <div class="cp-hero__grid">
+        <div class="cp-hero__copy" data-inview-section>
+          <div class="ap-pill" data-reveal>Contact Us</div>
+          <h1 class="cp-hero__title" data-reveal>
+            Let’s build your next
+            <span class="cp-hero__accent"> growth stage</span>.
+          </h1>
+          <p class="cp-hero__lead" data-reveal>
+            Tell us your goals and timeline. We’ll respond with the best next step and a clear plan.
+          </p>
+
+          <div class="cp-cards" data-reveal>
+            <a class="cp-card" href="tel:+254714893057">
+              <span class="cp-card__icon cp-card__icon--red" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 10.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </span>
+              <span class="cp-card__meta">
+                <span class="cp-card__label">Phone</span>
+                <span class="cp-card__value">+254 714 893 057</span>
+              </span>
+            </a>
+            <a class="cp-card" href="mailto:support@afripixelsolutions.com">
+              <span class="cp-card__icon cp-card__icon--blue" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              </span>
+              <span class="cp-card__meta">
+                <span class="cp-card__label">Email</span>
+                <span class="cp-card__value">support@afripixelsolutions.com</span>
+              </span>
+            </a>
+            <a class="cp-card" href="https://wa.me/254714893057" target="_blank" rel="noreferrer">
+              <span class="cp-card__icon cp-card__icon--green" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              </span>
+              <span class="cp-card__meta">
+                <span class="cp-card__label">WhatsApp</span>
+                <span class="cp-card__value">Chat with us</span>
+              </span>
+            </a>
+            <a class="cp-card" href="https://www.google.com/maps/dir/?api=1&amp;destination=Ambank+House%2C+Haile+Selassie+Ave%2C+Nairobi%2C+Kenya" target="_blank" rel="noreferrer">
+              <span class="cp-card__icon cp-card__icon--blue" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              </span>
+              <span class="cp-card__meta">
+                <span class="cp-card__label">Visit</span>
+                <span class="cp-card__value">Ambank House, 18<sup>th</sup> Floor · Nairobi</span>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <div class="cp-formWrap" data-inview-section>
+          <form class="cp-form" method="post" action="{{ url_for('contact') }}" data-reveal>
+            <div class="cp-form__head">
+              <h2>Send us a message</h2>
+              <p>We respond within 24 hours.</p>
+            </div>
+
+            {% if request.args.get('sent') %}
+              <div class="cp-success" role="status">
+                <span class="cp-success__icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m22 4-10 10-3-3"/></svg>
+                </span>
+                Message received. We’ll get back to you shortly.
+              </div>
+            {% endif %}
+
+            <div class="cp-fields">
+              <label class="cp-field">
+                <span>Full name</span>
+                <input name="name" type="text" placeholder="Your name" required>
+              </label>
+              <label class="cp-field">
+                <span>Email</span>
+                <input name="email" type="email" placeholder="you@company.com" required>
+              </label>
+              <label class="cp-field">
+                <span>Phone</span>
+                <input name="phone" type="tel" placeholder="+254 7XX XXX XXX" required autocomplete="tel">
+              </label>
+              <label class="cp-field">
+                <span>Company (optional)</span>
+                <input name="company" type="text" placeholder="Company name">
+              </label>
+              <div class="cp-field cp-field--full">
+                <span id="cp-service-label">Interested in</span>
+                <div class="cp-select" data-cp-select>
+                  <select
+                    class="cp-select__native"
+                    name="service"
+                    required
+                    aria-labelledby="cp-service-label"
+                  >
+                    <option value="" selected disabled>Select a service</option>
+                    <option value="Informational/corporate Website">Informational/corporate Website</option>
+                    <option value="E-commerce Website">E-commerce Website</option>
+                    <option value="Web-based Systems">Web-based Systems</option>
+                    <option value="Custom Software">Custom Software</option>
+                  </select>
+                </div>
+              </div>
+              <label class="cp-field cp-field--full">
+                <span>Message</span>
+                <textarea name="message" rows="5" placeholder="Tell us what you want to achieve..." required></textarea>
+              </label>
+            </div>
+
+            <div class="cp-form__actions">
+              <button class="ap-btn ap-btn--primary cp-form__submit" type="submit">
+                <svg class="cp-form__submit-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                Send Message
+              </button>
+              <a class="ap-btn ap-btn--outline" href="{{ url_for('custom_systems') }}">View Our Works</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="cp-hero__bg" aria-hidden="true"></div>
+  </section>
+
+  <section class="cp-location" id="office" aria-labelledby="cp-location-title">
+    <div class="container">
+      <header class="cp-location__head">
+        <p class="cp-location__kicker">Office</p>
+        <h2 id="cp-location-title">Visit us in Nairobi</h2>
+        <p class="cp-location__lead">Ambank House · Haile Selassie Avenue · 18<sup>th</sup> floor — walk-ins by appointment.</p>
+      </header>
+      <div class="cp-location__grid">
+        <div class="cp-location__panel">
+          <div class="cp-location__block">
+            <span class="cp-location__icon cp-location__icon--blue" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>
+            </span>
+            <div class="cp-location__block-body">
+              <h3 class="cp-location__name">AfriPixel Pinnacle Solutions</h3>
+              <address class="cp-location__address">
+                Ambank House<br>
+                Haile Selassie Avenue<br>
+                18<sup>th</sup> floor, Nairobi<br>
+                Kenya
+              </address>
+            </div>
+          </div>
+
+          <div class="cp-location__block">
+            <span class="cp-location__icon cp-location__icon--soft" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </span>
+            <div class="cp-location__block-body">
+              <p class="cp-location__hours-title">Hours</p>
+              <p class="cp-location__hours">Mon–Fri · 9:00–17:30 EAT. Weekend meetings by arrangement.</p>
+            </div>
+          </div>
+
+          <div class="cp-location__block">
+            <span class="cp-location__icon cp-location__icon--red" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            </span>
+            <div class="cp-location__block-body">
+              <p class="cp-location__hours-title">Directions</p>
+              <p class="cp-location__directions">
+                <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Ambank+House%2C+Haile+Selassie+Ave%2C+Nairobi%2C+Kenya" target="_blank" rel="noreferrer">Open in Google Maps</a>
+              </p>
+            </div>
+          </div>
+
+          <div class="cp-location__links">
+            <a class="ap-btn ap-btn--primary cp-location__btn" href="tel:+254714893057">
+              <svg class="cp-location__btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 10.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              Call +254 714 893 057
+            </a>
+            <a class="ap-btn ap-btn--outline cp-location__btn" href="mailto:support@afripixelsolutions.com">
+              <svg class="cp-location__btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              support@afripixelsolutions.com
+            </a>
+          </div>
+        </div>
+        <div class="cp-map-wrap">
+          <div class="cp-map-frame">
+            <iframe
+              title="AfriPixel office location on Google Maps"
+              src="https://www.google.com/maps?q=Ambank+House%2C+Haile+Selassie+Avenue%2C+18th+Floor%2C+Nairobi%2C+Kenya&amp;z=17&amp;output=embed"
+              width="600"
+              height="450"
+              style="border:0;"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}

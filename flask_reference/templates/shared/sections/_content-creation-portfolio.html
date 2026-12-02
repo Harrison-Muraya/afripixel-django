@@ -1,0 +1,41 @@
+<section class="cc-section cc-section--soft" id="portfolio">
+  <div class="container">
+    <header class="cc-head">
+      <h2>Our <span>Portfolio</span></h2>
+      <p>{{ cc_portfolio_intro_subtitle }}</p>
+    </header>
+
+    {% if cc_portfolio_filters and cc_portfolio_filters|length > 1 %}
+    <div class="wd-filters cc-portfolio-filters" data-filter-group>
+      {% for label in cc_portfolio_filters %}
+      <button class="wd-filter{% if loop.first %} is-active{% endif %}" type="button" data-filter="{{ label }}">{{ label }}</button>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if cc_portfolio_cards %}
+    <div class="cc-vidGrid" data-project-grid data-inview-section>
+      {% for v in cc_portfolio_cards %}
+      <article class="cc-vidCard" data-tag="{{ v.tag }}" data-reveal>
+        <div class="cc-vidCard__frame">
+          <iframe class="cc-vidCard__iframe" loading="lazy" title="{{ v.iframe_title }}" src="{{ v.embed_src }}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <div class="cc-vidCard__body">
+          {% if v.badge %}
+          <div class="cc-vidCard__row">
+            <span class="cc-vidCard__badge cc-vidCard__badge--film">{{ v.badge }}</span>
+          </div>
+          {% endif %}
+          {% if v.title %}
+          <h3>{{ v.title }}</h3>
+          {% endif %}
+          {% if v.meta %}
+          <p class="cc-vidCard__meta"><span class="cc-vidCard__loc" aria-hidden="true">⌖</span> {{ v.meta }}</p>
+          {% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>

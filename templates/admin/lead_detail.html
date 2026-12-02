@@ -40,7 +40,7 @@
   {% endif %}
   <div class="card">
     <h3>Pipeline update</h3>
-    <form method="post">
+    <form method="post">{{ csrf_input }}
       <label>Status
         <select name="status">{% for st in ['new','contacted','won','lost'] %}<option value="{{ st }}" {% if lead.status==st %}selected{% endif %}>{{ st }}</option>{% endfor %}</select>
       </label>
@@ -52,3 +52,5 @@
   </div>
 </div>
 {% endblock %}
+
+

@@ -280,7 +280,7 @@ touch to final sale.</p></article>
           <li>Custom strategy recommendations</li>
         </ul>
       </div>
-      <form class="dmx-form" method="post" action="{{ url_for('digital_marketing') }}">
+      <form class="dmx-form" method="post" action="{{ url_for('digital_marketing') }}">{{ csrf_input }}
         {% if request.args.get('sent') %}
         <div class="dmx-success">Request received. We respond within 24 hours.</div>
         {% endif %}
@@ -305,3 +305,5 @@ touch to final sale.</p></article>
   </section>
 </div>
 {% endblock %}
+
+

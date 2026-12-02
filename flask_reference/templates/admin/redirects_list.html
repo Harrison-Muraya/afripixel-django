@@ -1,0 +1,28 @@
+{% extends 'admin/base.html' %}
+{% block title %}URL Redirects | Admin{% endblock %}
+{% block admin_content %}
+<div class="adm-toolbar">
+  <a class="btn red" href="{{ url_for('admin_redirect_new') }}">New redirect</a>
+  <form method="post" action="{{ url_for('admin_redirects_import_json') }}" style="display:inline">
+    <button class="btn" type="submit">Import from JSON ({{ json_count }} file rules)</button>
+  </form>
+</div>
+<p class="adm-hint">301 redirects for old WordPress URLs. Rules in <code>data/legacy_redirects.json</code> apply automatically; database entries override when the path matches.</p>
+<div class="card">
+  <table class="table">
+    <thead><tr><th>Old path</th><th>New path</th><th>Active</th><th></th></tr></thead>
+    <tbody>
+      {% for item in entries %}
+      <tr>
+        <td><code>{{ item.from_path }}</code></td>
+        <td><code>{{ item.to_path }}</code></td>
+        <td>{{ 'Yes' if item.is_active else 'No' }}</td>
+        <td><a href="{{ url_for('admin_redirect_edit', item_id=item.id) }}">Edit</a></td>
+      </tr>
+      {% else %}
+      <tr><td colspan="4">No database redirects yet. File-based rules from legacy_redirects.json are still active.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

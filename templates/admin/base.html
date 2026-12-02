@@ -74,7 +74,7 @@
         <div class="hello">Signed in as <strong>{{ admin_user }}</strong>{% if admin_role_label %} <span class="adm-role-tag">{{ admin_role_label }}</span>{% endif %}</div>
         <div class="top__actions">
           <a class="btn" href="{{ url_for('admin_change_password') }}">Password</a>
-          <a class="btn red" href="{{ url_for('admin_logout') }}">Log out</a>
+          <form method="post" action="{{ url_for('admin_logout') }}" style="display:inline">{{ csrf_input }}<button class="btn red" type="submit">Log out</button></form>
         </div>
       </div>
       {% with messages = get_flashed_messages(with_categories=true) %}
@@ -113,3 +113,6 @@
   {% block admin_scripts %}{% endblock %}
 </body>
 </html>
+
+
+

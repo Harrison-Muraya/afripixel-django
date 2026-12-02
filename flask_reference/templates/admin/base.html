@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Admin | AfriPixel{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body class="adm">
+  <button type="button" class="adm-menu-btn" data-adm-menu aria-label="Open menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="M4 6h16M4 12h16M4 18h16"/>
+    </svg>
+  </button>
+  <div class="adm-backdrop" data-adm-backdrop aria-hidden="true"></div>
+  <div class="wrap">
+    <aside class="sidebar">
+      <div class="sidebar__inner">
+        <p class="brand"><span class="afri">Afri</span><span class="pixel">Pixel</span><span class="tag">Admin</span></p>
+
+        <div class="nav-section">
+          <p class="nav-section__label">Overview</p>
+          <nav class="nav" aria-label="Overview">
+            <a class="{% if request.endpoint=='admin_dashboard' %}active{% endif %}" href="{{ url_for('admin_dashboard') }}">
+              <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
+              Dashboard
+            </a>
+          </nav>
+        </div>
+
+        {% if admin_role in ['superadmin', 'leads'] %}
+        <div class="nav-section">
+          <p class="nav-section__label">CRM</p>
+          <nav class="nav" aria-label="CRM">
+            <a class="{% if request.endpoint in ['admin_leads','admin_lead_detail'] %}active{% endif %}" href="{{ url_for('admin_leads') }}">
+              <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              Leads
+            </a>
+          </nav>
+        </div>
+        {% endif %}
+
+        {% if admin_role in ['superadmin', 'blog'] %}
+        <div class="nav-section">
+          <p class="nav-section__label">Content</p>
+          <nav class="nav" aria-label="Content">
+            <a class="{% if request.endpoint in ['admin_blog','admin_blog_new','admin_blog_edit','admin_blog_categories','admin_blog_upload_image'] %}active{% endif %}" href="{{ url_for('admin_blog') }}">
+              <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+              Blog
+            </a>
+          </nav>
+        </div>
+        {% endif %}
+
+        {% if admin_role == 'superadmin' %}
+        <div class="nav-section">
+          <p class="nav-section__label">Settings</p>
+          <nav class="nav" aria-label="Settings">
+            <a class="{% if request.endpoint in ['admin_users','admin_user_new','admin_user_edit','admin_user_reset_password'] %}active{% endif %}" href="{{ url_for('admin_users') }}">Users</a>
+            <a class="{% if request.endpoint in ['admin_seo','admin_seo_new','admin_seo_edit','admin_seo_seed'] %}active{% endif %}" href="{{ url_for('admin_seo') }}">Page SEO</a>
+            <a class="{% if request.endpoint in ['admin_redirects','admin_redirect_new','admin_redirect_edit','admin_redirects_import_json'] %}active{% endif %}" href="{{ url_for('admin_redirects') }}">Redirects</a>
+            <a class="{% if request.endpoint=='admin_google_reviews' %}active{% endif %}" href="/admin/google-reviews">Google Reviews</a>
+          </nav>
+        </div>
+        {% endif %}
+
+        <div class="sidebar__foot">
+          <a href="{{ url_for('index') }}" target="_blank" rel="noopener">Open website</a>
+        </div>
+      </div>
+    </aside>
+    <main class="content">
+      <div class="top">
+        <div class="hello">Signed in as <strong>{{ admin_user }}</strong>{% if admin_role_label %} <span class="adm-role-tag">{{ admin_role_label }}</span>{% endif %}</div>
+        <div class="top__actions">
+          <a class="btn" href="{{ url_for('admin_change_password') }}">Password</a>
+          <a class="btn red" href="{{ url_for('admin_logout') }}">Log out</a>
+        </div>
+      </div>
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+          <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endwith %}
+      <div class="adm-page">
+        {% block admin_content %}{% endblock %}
+      </div>
+    </main>
+  </div>
+  <script>
+    (function () {
+      var menu = document.querySelector("[data-adm-menu]");
+      var backdrop = document.querySelector("[data-adm-backdrop]");
+      var sidebar = document.querySelector(".sidebar");
+      function open() { document.body.classList.add("adm-sidebar-open"); }
+      function close() { document.body.classList.remove("adm-sidebar-open"); }
+      if (menu) {
+        menu.addEventListener("click", function () {
+          if (document.body.classList.contains("adm-sidebar-open")) close();
+          else open();
+        });
+      }
+      if (backdrop) backdrop.addEventListener("click", close);
+      if (sidebar) {
+        sidebar.querySelectorAll("a").forEach(function (a) {
+          a.addEventListener("click", function () {
+            if (window.matchMedia("(max-width: 960px)").matches) close();
+          });
+        });
+      }
+    })();
+  </script>
+  {% block admin_scripts %}{% endblock %}
+</body>
+</html>

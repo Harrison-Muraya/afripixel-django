@@ -1,0 +1,29 @@
+{
+  "_readme": "Manual cards: list each tour in \"tours\" in display order. Required: \"title\". Put GIFs in the static virtual tour folder (see VIRTUALTOUR_GIF_STATIC_DIR / img/project/virtualtour). Set \"gif_file\" to the exact filename (e.g. penthouse.gif); matching is case-insensitive. Also set \"category\", \"url\" (HTTPS Matterport/Kuula/etc.), and optional \"rooms\". Omit \"gif_file\" (and gif/file/filename/preview) to auto-assign GIFs in alphabetical filename order by row index.",
+  "tours": [
+    {
+      "title": "Afripixel Office",
+      "gif_file": "afripixel.gif",
+      "category": "Office",
+      "url": ""
+    },
+    {
+      "title": "Kitisuru Falls",
+      "gif_file": "Kitisuru.gif",
+      "category": "Apartment",
+      "url": "https://afripixelsolutions.com/kitisuru/index.html"
+    },
+    {
+      "title": "Apple Tree",
+      "gif_file": "appletree.gif",
+      "category": "Airbnb",
+      "url": "https://afripixelsolutions.com/appletree/index.html"
+    },
+    {
+      "title": "Audi A4",
+      "gif_file": "audi.gif",
+      "category": "Car",
+      "url": "https://afripixelsolutions.com/Audi%20A4/index.html"
+    }
+  ]
+}

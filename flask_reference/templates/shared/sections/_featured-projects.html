@@ -1,0 +1,39 @@
+<section class="wd-section wd-section--soft" id="projects">
+  <div class="wd-container">
+    <header class="wd-head">
+      <h2>{{ featured_projects_intro_title }}</h2>
+      <p>{{ featured_projects_intro_subtitle }}</p>
+    </header>
+
+    {% if featured_projects_filters and featured_projects_filters|length > 1 %}
+    <div class="wd-filters" data-filter-group>
+      {% for label in featured_projects_filters %}
+      <button class="wd-filter{% if loop.first %} is-active{% endif %}" type="button" data-filter="{{ label }}">{{ label }}</button>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="wd-grid wd-grid--3" data-project-grid>
+      {% for card in featured_projects_cards %}
+      <article class="wd-project" data-tag="{{ card.tag }}">
+        <div class="wd-project__media">
+          <img data-img-fallback class="wd-project__img wd-project__img--gif" alt="{{ card.title }}"
+            src="{{ url_for('static', filename=card.preview_static) }}"
+            loading="lazy"
+            decoding="async">
+          <span class="wd-project__tag">{{ card.tag }}</span>
+          <div class="wd-project__overlay">
+            <a class="wd-project__btn" href="{{ card.href }}" {% if card.href and card.href.startswith('http') %}target="_blank" rel="noopener noreferrer"{% endif %}>View Project</a>
+          </div>
+        </div>
+        <div class="wd-project__body">
+          <h3>{{ card.title }}</h3>
+          {% if card.description %}
+          <p>{{ card.description }}</p>
+          {% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

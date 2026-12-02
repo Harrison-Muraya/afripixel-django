@@ -1,0 +1,501 @@
+{
+ "page": {
+ "headline": "Custom Systems",
+ "supporting_copy": "We've built custom software that solves real business problems.",
+ "hero_image": "hero.jpg",
+ "hero_image_alt": "AfriPixel custom systems rooftop brand formation"
+ },
+ "systems": [
+ {
+ "slug": "ticketing-system",
+ "nav_label": "Event Ticketing System",
+ "nav_descriptor": "Multi-Currency Events",
+ "number": "01",
+ "client": "",
+ "title": "One Ticketing Platform. Multiple Currencies.",
+ "title_alt": "Ticketing That Works Across Currencies",
+ "eyebrow": "Ticketing System",
+ "summary": "How we built a ticketing platform for events across East Africa, in four weeks.",
+ "intro": "The platform allows event organizers to sell tickets and accept payments in different currencies through one platform, while managing event listings, ticket sales, attendee check-in, complimentary tickets, and live performance data.",
+ "metrics": [
+ {
+ "value": "4 WEEKS",
+ "label": "Concept to launch"
+ },
+ {
+ "value": "3 COUNTRIES",
+ "label": "Kenya · Uganda · Rwanda"
+ },
+ {
+ "value": "MULTI-CURRENCY",
+ "label": "Payments across markets"
+ }
+ ],
+ "challenge": {
+ "body": "The business needed to support events that operate beyond a single country. Existing ticketing platforms were largely designed around single-market transactions, making it difficult to accommodate different currencies and payment methods without creating separate setups for each market.",
+ "goal": "Create one ticketing infrastructure that could serve organizers and attendees across East Africa."
+ },
+ "platform": {
+ "heading": "The Platform",
+ "body": "The platform brings ticket sales, payment processing, event management, QR-code check-in, complimentary tickets, and real-time analytics into one workflow. Organizers can create events, sell tickets, monitor sales and attendance, issue complimentary tickets, and verify attendees at the gate through a browser-based QR scanner, while the payment infrastructure handles transactions across supported currencies."
+ },
+ "features": [
+ {
+ "heading": "Ticket sales · Payments · Event management · QR check-in · Analytics",
+ "body": ""
+ },
+ {
+ "heading": "Built for East Africa",
+ "body": "The platform has been live since July 2026, with events listed across Kenya, Uganda, and Rwanda. The platform's underlying architecture was designed to support additional markets as the business expands.",
+ "tags": "Kenya · Uganda · Rwanda"
+ }
+ ],
+ "flow": "Event listings · Ticket purchase · Checkout · QR scanner · Organizer dashboard",
+ "result": {
+ "body": "The system went from concept to launch in four weeks, delivering a single platform for organizers to sell tickets, process payments, manage entry, and monitor event performance across markets.",
+ "statement": "One platform. Events across borders."
+ },
+ "built_by": {
+ "heading": "Built by AfriPixel",
+ "body": "We build digital platforms around the way businesses operate, connecting complex workflows, payments, data, and customer experiences into systems designed to grow with the business."
+ },
+ "cta": {
+ "headline": "Your system is next.",
+ "action": "Talk To Us"
+ },
+ "card_image": "card.jpg",
+ "hero_image": "hero.jpg",
+ "screenshots_main": [
+ {
+ "slot": "desktop-1",
+ "label": "Event discovery homepage",
+ "type": "desktop"
+ },
+ {
+ "slot": "desktop-2",
+ "label": "Latest published events",
+ "type": "desktop"
+ },
+ {
+ "slot": "desktop-3",
+ "label": "Ticket checkout",
+ "type": "desktop"
+ }
+ ],
+ "screenshots_additional": [],
+ "video": {
+ "filename": "ticketing-system.mp4",
+ "poster": "",
+ "label": "Tik8 walkthrough"
+ },
+ "content_complete": true,
+ "theme": "events",
+ "layout": "reverse"
+ },
+ {
+ "slug": "membership-and-certification",
+ "nav_label": "Membership & Certification",
+ "nav_descriptor": "Registration to Certification",
+ "number": "02",
+ "client": "",
+ "title": "Automating Membership Administration",
+ "eyebrow": "Membership and Certification",
+ "summary": "How we automated registration, payments, event sign-up, and certification in four weeks.",
+ "intro": "The organisation needed to move away from person-by-person administration. AfriPixel built an automated platform that allows members to register, make payments, sign up for conferences and webinars, and receive certificates through one connected workflow.",
+ "metrics": [
+ {
+ "value": "4 WEEKS",
+ "label": "Concept to launch"
+ },
+ {
+ "value": "AUTOMATED",
+ "label": "Membership & event administration"
+ },
+ {
+ "value": "SELF-SERVICE",
+ "label": "Registration to certification"
+ }
+ ],
+ "challenge": {
+ "body": "The organisation was handling membership registration, payments, event sign-ups, and certificate issuance manually. Each member required staff involvement at different stages, creating repetitive administrative work and making it difficult to handle growing membership and event activity efficiently.",
+ "goal": "Automate the entire member journey and reduce the need for manual processing."
+ },
+ "platform": {
+ "heading": "The Platform",
+ "body": "The platform brings member registration, payment collection, conference and webinar sign-ups, and certificate issuance into one automated workflow. Members can register, make payments, sign up for events and receive certificates independently, reducing the need for staff to process each step manually."
+ },
+ "features": [
+ {
+ "heading": "Automated Certification",
+ "body": "Certificate issuance is built directly into the workflow. Once the required registration and payment process is completed, the system automatically generates and issues the member's certificate, removing the need for staff to prepare, process, and send certificates manually."
+ },
+ {
+ "heading": "Automated Event Registration",
+ "body": "Conferences and webinars run through the same system, allowing the organisation to manage event participation without separate manual registration processes. Members can view available events and register through their accounts, while the platform handles the information required for administration."
+ }
+ ],
+ "result": {
+ "body": "The organisation went from concept to a functioning automated platform in four weeks. Members can now manage registrations, payments, events and certificates independently, reducing repetitive admin work and supporting growth without increasing manual effort at the same rate.",
+ "statement": "Automated processes. Less administration. More capacity."
+ },
+ "built_by": {
+ "heading": "Built by AfriPixel",
+ "body": "We build systems that automate repetitive business processes, connect workflows, and give teams more capacity without simply adding more manual work."
+ },
+ "cta": {
+ "headline": "Still Handling Processes Manually?",
+ "action": "Talk To Us"
+ },
+ "card_image": "card.jpg",
+ "hero_image": "hero.jpg",
+ "screenshots_main": [
+ {
+ "slot": "desktop-3",
+ "label": "Membership tiers & registration",
+ "type": "desktop"
+ },
+ {
+ "slot": "desktop-2",
+ "label": "Webinars, CME listings & recordings",
+ "type": "desktop"
+ }
+ ],
+ "screenshots_additional": [],
+ "video": {
+ "filename": "membership-and-certification.mp4",
+ "poster": "video-poster.jpg",
+ "label": "SMSK walkthrough"
+ },
+ "content_complete": true,
+ "theme": "membership",
+ "layout": "editorial"
+ },
+ {
+ "slug": "ai-based-system",
+ "nav_label": "AI-based System",
+ "nav_descriptor": "Product Comparison",
+ "number": "03",
+ "client": "",
+ "title": "AI Product Comparison Built From Scratch",
+ "eyebrow": "Compea · AI commerce intelligence",
+ "summary": "A Kenyan price intelligence platform built from fragmented retail data in eight weeks.",
+ "intro": "The platform brings products from different online retailers into one comparison experience. Shoppers can discover products, compare specifications and pricing, assess which option fits their needs, and then continue to the listed retailer to complete their purchase. With no existing structured product feed or API available, AfriPixel built the data infrastructure and AI comparison engine from scratch.",
+ "metrics": [
+ {
+ "value": "8 WEEKS",
+ "label": "Concept to launch"
+ },
+ {
+ "value": "AI-POWERED",
+ "label": "Product comparison"
+ },
+ {
+ "value": "MULTIPLE RETAILERS",
+ "label": "Products sourced from other sites"
+ }
+ ],
+ "challenge": {
+ "body": "Shoppers often have to visit multiple websites to compare the same type of product, switching between different layouts, specifications, and prices before deciding what to buy. The project set out to bring that research into one place, but there was no ready-made product feed or structured API to power the experience.",
+ "goal": "Aggregate product information from multiple retailers, make it comparable, and help shoppers make a decision before sending them to the retailer to buy."
+ },
+ "platform": {
+ "heading": "How the intelligence works",
+ "body": "Seller listings enter as unstructured pages. The system normalises products, compares price, delivery and fit, then sends the shopper to a verified retailer. AfriPixel built that pipeline from scratch because no product feed or API existed."
+ },
+ "flow": "Collect seller data · Normalize products · Compare price, delivery and fit · Route to verified seller",
+ "features": [
+ {
+ "heading": "The Data Foundation",
+ "body": "AfriPixel built a data pipeline to collect and organise product listings, specifications, prices and retailer details into a consistent, comparable format."
+ },
+ {
+ "heading": "AI-Powered Comparison",
+ "body": "The AI helps shoppers evaluate products side by side, compare key features and identify options that match their needs without visiting multiple retailer websites.",
+ "tags": "Specifications · Pricing · Product Fit"
+ }
+ ],
+ "result": {
+ "body": "The system went from concept to a functioning AI-powered comparison platform in eight weeks. The result is a product discovery layer that brings listings from different retailers together, gives shoppers a single place to compare their options, and directs them back to the original retailer when they're ready to purchase.",
+ "statement": "One comparison layer. Every retailer. Eight weeks."
+ },
+ "built_by": {
+ "heading": "Built by AfriPixel",
+ "body": "We build digital products that connect data, AI, and user experiences into practical platforms, including systems that aggregate information from multiple sources and turn it into something people can actually use."
+ },
+ "cta": {
+ "headline": "Building an AI product around complex market data?",
+ "action": "Talk To Us"
+ },
+ "card_image": "card.png",
+ "hero_image": "hero.png",
+ "screenshots_main": [
+ {
+ "slot": "desktop-1",
+ "label": "AI-powered seller comparison",
+ "type": "desktop"
+ },
+ {
+ "slot": "desktop-2",
+ "label": "Listings across verified sellers",
+ "type": "desktop"
+ },
+ {
+ "slot": "desktop-3",
+ "label": "Checkout with a verified retailer",
+ "type": "desktop"
+ },
+ {
+ "slot": "desktop-4",
+ "label": "Other sellers · AI recommendations",
+ "type": "desktop"
+ }
+ ],
+ "screenshots_additional": [],
+ "video": {
+ "filename": "ai-based-system.mp4",
+ "poster": "video-poster.jpg",
+ "label": "Compare Mart walkthrough"
+ },
+
+ "content_complete": true,
+ "theme": "ai",
+ "layout": "asymmetric"
+ },
+ {
+ "slug": "hr-operations-hospitals",
+ "nav_label": "Automated HR Operations for Hospitals",
+ "nav_descriptor": "",
+ "number": "04",
+ "client": "",
+ "title": "Automating HR Operations for Hospitals",
+ "eyebrow": "Automating HR Operations for Hospitals",
+ "summary": "How we built a multi-server HR management system to automate employee administration, payroll, leave, loans, and workforce scheduling.",
+ "intro": "Built specifically for hospital operations, the system brings core HR processes into one platform, reducing manual administration and giving management a central view of employees, payroll, leave, loans, shifts, and reporting.",
+ "metrics": [
+ {
+ "value": "4 SERVERS",
+ "label": "Distributed system infrastructure"
+ },
+ {
+ "value": "HR AUTOMATION",
+ "label": "From employee records to reporting"
+ },
+ {
+ "value": "HOSPITALS",
+ "label": "Built for healthcare workforce operations"
+ }
+ ],
+ "challenge": {
+ "body": "Hospital HR teams manage large workforces with complex schedules, payroll requirements, leave requests, advances, and reporting needs. Managing these processes manually across spreadsheets and disconnected systems creates repetitive work and makes it harder to maintain accurate, up-to-date employee information.",
+ "goal": "Automate core HR processes through one system built around the operational needs of hospitals."
+ },
+ "platform": {
+ "heading": "The Platform",
+ "body": "The HR management system centralises employee records, payroll, payslips, leave and loan requests, shift scheduling, and automated reporting in one platform, simplifying administration and improving visibility across hospital operations."
+ },
+ "features": [],
+ "result": {
+ "body": "AfriPixel built a hospital-focused HR management system that brings core workforce administration into one automated platform. From employee records and payroll to leave, loans, reporting, and rosters, the system replaces fragmented manual processes with connected digital workflows.",
+ "statement": "One system. Multiple HR processes. Less manual administration."
+ },
+ "built_by": {
+ "heading": "Built by AfriPixel",
+ "body": "We build business systems that automate complex operational processes, from HR and payroll to workforce management and reporting."
+ },
+ "cta": {
+ "headline": "Still Relying on Manual Processes?",
+ "action": "Talk to us."
+ },
+ "card_image": "card.jpg",
+ "hero_image": "hero.jpg",
+ "screenshots_main": [
+ {
+ "slot": "desktop-1",
+ "file": "desktop-1.jpg",
+ "label": "OpEx HRIS Super Admin dashboard",
+ "type": "desktop"
+ }
+ ],
+ "screenshots_additional": [],
+ "video": {
+ "filename": "hr-operations-hospitals.mp4",
+ "poster": "",
+ "label": "Opex walkthrough"
+ },
+ "content_complete": true,
+ "theme": "clinical",
+ "layout": "calm"
+ },
+ {
+ "slug": "construction-industry",
+ "nav_label": "Construction Hub",
+ "nav_descriptor": "Construction Ecosystem for Products, Equipment, Services, Projects & Jobs",
+ "number": "05",
+ "client": "",
+ "title": "One Platform for the Construction Industry",
+ "title_alt": "",
+ "eyebrow": "Construction Industry",
+ "summary": "How AfriPixel built a connected construction ecosystem for products, equipment, services, projects, and jobs.",
+ "intro": "The platform brings the different parts of the construction industry into one digital platform. Buyers can source products, vendors can sell, equipment owners can lease machinery, professionals can offer services, teams can manage projects, and employers can post construction jobs, all within one ecosystem.",
+ "metrics": [
+ {
+ "value": "MULTI-VENDOR",
+ "label": "Products from multiple suppliers"
+ },
+ {
+ "value": "EQUIPMENT LEASING",
+ "label": "Machinery marketplace & management"
+ },
+ {
+ "value": "PROJECT MANAGEMENT",
+ "label": "Sites, teams & project activity"
+ },
+ {
+ "value": "JOBS MARKETPLACE",
+ "label": "Construction roles & opportunities"
+ }
+ ],
+ "challenge": {
+ "body": "Construction is an industry made up of many connected activities, but the people and businesses involved often operate through separate channels. Finding materials, sourcing equipment, hiring professionals, managing projects, and finding construction workers can each require different platforms and processes.",
+ "goal": "Bring the construction ecosystem into one connected digital platform."
+ },
+ "platform": {
+ "heading": "The Platform",
+ "body": "The platform connects construction product marketplaces, equipment leasing, professional services, project management and job listings in one ecosystem, enabling businesses to buy, sell, lease, manage projects and hire talent in one place."
+ },
+ "features": [
+ {
+ "heading": "Products marketplace",
+ "body": "Buyers source construction products and vendors sell through a multi-vendor marketplace.",
+ "tags": "Multi-vendor · Buy · Sell"
+ },
+ {
+ "heading": "Equipment leasing",
+ "body": "Equipment owners lease machinery through a dedicated marketplace with management tools.",
+ "tags": "Machinery marketplace · Management"
+ },
+ {
+ "heading": "Professional services",
+ "body": "Skilled construction providers offer their services in one place.",
+ "tags": "Providers · Hire"
+ },
+ {
+ "heading": "Project management",
+ "body": "Teams manage sites, people, and project activity in one system.",
+ "tags": "Sites · Teams · Activity"
+ },
+ {
+ "heading": "Jobs marketplace",
+ "body": "Employers post construction roles and workers find opportunities on the platform.",
+ "tags": "Roles · Opportunities"
+ }
+ ],
+ "flow": "Buy · Sell · Lease · Manage · Hire",
+ "result": {
+ "body": "The platform connects construction products, equipment, professionals, projects and jobs in one ecosystem, bringing the people, resources and services needed to move construction projects forward.",
+ "statement": "Products. Equipment. People. Projects. One ecosystem."
+ },
+ "built_by": {
+ "heading": "Built by AfriPixel",
+ "body": "We build complex digital platforms that bring fragmented industries together — combining marketplaces, operational tools, management systems, and user networks into one connected experience."
+ },
+ "cta": {
+ "headline": "Building a platform for an entire industry?",
+ "action": "Talk to Us."
+ },
+ "card_image": "card.png",
+ "hero_image": "hero.png",
+ "screenshots_main": [
+ {
+ "slot": "desktop-1",
+ "label": "Marketplace homepage",
+ "type": "desktop"
+ },
+ {
+ "slot": "desktop-2",
+ "label": "Jobs marketplace",
+ "type": "desktop"
+ },
+ {
+ "slot": "desktop-3",
+ "label": "Project management",
+ "type": "desktop"
+ }
+ ],
+ "screenshots_additional": [],
+ "video": {
+ "filename": "construction-industry.mp4",
+ "poster": "video-poster.jpg",
+ "label": "Construction Hub walkthrough"
+ },
+ "content_complete": true,
+ "theme": "industrial",
+ "layout": "brutal"
+ },
+ {
+ "slug": "custom-e-commerce",
+ "nav_label": "Custom Ecommerce",
+ "nav_descriptor": "E-Commerce & Logistics",
+ "number": "06",
+ "client": "",
+ "title": "E-Commerce, Delivery & Rider Operations in One Platform",
+ "eyebrow": "Custom E-commerce",
+ "summary": "How we built a connected commerce and logistics system in eight weeks.",
+ "intro": "This is a custom e-commerce and logistics platform built to connect the customer shopping experience with the operations behind every order, from product discovery and secure payment to delivery verification and rider management.",
+ "metrics": [
+ {
+ "value": "8 WEEKS",
+ "label": "Concept to launch"
+ },
+ {
+ "value": "10+ CATEGORIES",
+ "label": "Across the marketplace"
+ }
+ ],
+ "challenge": {
+ "body": "The business needed to launch a large online marketplace without separating sales from the operations required to fulfil them. Beyond product listings and checkout, the business needed to manage dispatch, delivery, customer communication, verification, and riders through one connected system.",
+ "goal": "Build the infrastructure behind the marketplace, not just the storefront."
+ },
+ "platform": {
+ "heading": "The Marketplace",
+ "body": "The marketplace goes beyond product discovery and checkout. The marketplace supports products across 10+ categories, with secure payments, real-time delivery rates, order tracking, SMS OTP delivery verification, rider management, bulk customer communication, and regional analytics, connecting the customer's purchase to the operations behind every delivery."
+ },
+ "features": [],
+ "result": {
+ "body": "The business launched more than an online store. It launched with a connected system for managing what happens before, during, and after every transaction, giving the business one platform to run its marketplace and the delivery operations behind it.",
+ "statement": "From product discovery to confirmed delivery. One connected system."
+ },
+ "built_by": {
+ "heading": "Built by AfriPixel",
+ "body": "We build digital systems around the way businesses actually operate, combining customer-facing experiences with the workflows, automation, and infrastructure that keep the business moving."
+ },
+ "cta": {
+ "headline": "Ready to Improve Your Workflow?",
+ "action": "Talk To Us"
+ },
+ "card_image": "card.png",
+ "hero_image": "hero.png",
+ "screenshots_main": [
+ {
+ "slot": "desktop-1",
+ "label": "Product listings",
+ "type": "desktop"
+ },
+ {
+ "slot": "desktop-2",
+ "label": "Delivery details",
+ "type": "desktop"
+ }
+ ],
+ "screenshots_additional": [],
+ "video": {
+ "filename": "custom-e-commerce.mp4",
+ "poster": "video-poster.jpg",
+ "label": "OrdeMania walkthrough"
+ },
+ "content_complete": true,
+ "theme": "commerce",
+ "layout": "stack"
+ }
+ ]
+}

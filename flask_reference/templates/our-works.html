@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+
+{% block title %}Our Works | AfriPixel{% endblock %}
+{% block description %}A glimpse into the websites and digital systems we've built.{% endblock %}
+
+{% block content %}
+<div class="wp-page wp-page--works wp-landing" data-wp-landing>
+  <section class="wp-hero" id="top" data-wp-reveal aria-labelledby="ow-hero-title">
+    <div class="wp-wrap">
+      <div class="wp-hero__content">
+        <p class="wp-eyebrow">OUR PORTFOLIO</p>
+        <h1 class="wp-hero__title" id="ow-hero-title">
+          <span>Ideas We've Built.</span>
+          <span>Solutions We've Delivered.</span>
+        </h1>
+        <p class="wp-hero__lead">A glimpse into the websites and digital systems we've built.</p>
+      </div>
+    </div>
+    <div class="wp-wrap">
+      <a class="wp-scroll-cue" href="#works">Don't Just Look. Scroll to Explore.</a>
+    </div>
+  </section>
+
+  <section class="wp-band wp-band--ink" id="works" aria-label="Portfolio">
+    <div class="wp-wrap">
+      <ul class="ow-lanes">
+        <li data-wp-reveal>
+          <article class="wp-card ow-lane">
+            <div class="ow-lane__visual" aria-hidden="true">
+              <img src="{{ url_for('static', filename='img/work-pages/our-works/online-stores.png') }}" alt="" loading="lazy" decoding="async">
+            </div>
+            <p class="wp-card__meta">
+              <span class="wp-card__index">01</span>
+              <span class="wp-card__cat">E-commerce</span>
+            </p>
+            <h2 class="wp-card__title">Online Stores</h2>
+            <p class="wp-card__summary">Digital storefronts built for online selling.</p>
+            <a class="wp-card__link" href="{{ url_for('ecommerce_websites') }}">EXPLORE E-COMMERCE WORK →</a>
+          </article>
+        </li>
+        <li data-wp-reveal>
+          <article class="wp-card ow-lane">
+            <div class="ow-lane__visual" aria-hidden="true">
+              <img src="{{ url_for('static', filename='img/work-pages/our-works/corporate-informational.png') }}" alt="" loading="lazy" decoding="async">
+            </div>
+            <p class="wp-card__meta">
+              <span class="wp-card__index">02</span>
+              <span class="wp-card__cat">Corporate</span>
+            </p>
+            <h2 class="wp-card__title">Corporate &amp; Informational</h2>
+            <p class="wp-card__summary">Professional websites for businesses and organisations.</p>
+            <a class="wp-card__link" href="{{ url_for('corporate_websites') }}">EXPLORE CORPORATE WORK →</a>
+          </article>
+        </li>
+        <li data-wp-reveal>
+          <article class="wp-card ow-lane">
+            <div class="ow-lane__visual" aria-hidden="true">
+              <img src="{{ url_for('static', filename='img/work-pages/our-works/custom-software.png') }}" alt="" loading="lazy" decoding="async">
+            </div>
+            <p class="wp-card__meta">
+              <span class="wp-card__index">03</span>
+              <span class="wp-card__cat">Custom Systems</span>
+            </p>
+            <h2 class="wp-card__title">Custom Software</h2>
+            <p class="wp-card__summary">Purpose-built systems for unique business operations.</p>
+            <a class="wp-card__link" href="{{ url_for('custom_systems') }}">EXPLORE CUSTOM SYSTEMS →</a>
+          </article>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  {% with client_logos_home_style=true %}
+  {% include 'shared/sections/_client-logos-marquee.html' %}
+  {% endwith %}
+
+  <section class="wp-cta wp-cta--red wp-band wp-band--red" data-wp-reveal aria-labelledby="ow-next-title">
+    <div class="wp-wrap wp-cta__inner">
+      <div>
+        <p class="wp-eyebrow">INTERACTIVE</p>
+        <h2 id="ow-next-title">Your Project Is Next</h2>
+        <p>Explore our websites. Experience our work for yourself.</p>
+      </div>
+      <div class="wp-hero__actions">
+        <a class="wp-btn wp-btn--ghost" href="{{ url_for('contact') }}">Start a Project ↗</a>
+        <a class="wp-btn wp-btn--ghost" href="{{ url_for('contact') }}">Contact Us ↗</a>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}
