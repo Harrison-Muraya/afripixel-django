@@ -41,6 +41,8 @@ class LegacyRedirectMiddleware:
         if request.method in {"GET", "HEAD"}:
             path = request.path_info.rstrip("/") or "/"
             target = ""
+            if path.startswith("/work/success-stories/"):
+                target = "/our-works"
             if legacy_database_exists():
                 try:
                     from apps.website.models import LegacyRedirect

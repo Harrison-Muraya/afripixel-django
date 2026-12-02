@@ -31,7 +31,7 @@ def _noindex_paths():
 
 
 def sitemap_xml(request):
-    names = ["index", "services", "our_works", "ecommerce_websites", "corporate_websites", "custom_systems", "about", "contact"]
+    names = ["index", "services", "our_works", "ecommerce_websites", "corporate_websites", "custom_systems", "about", "contact", "blog_index"]
     noindex = _noindex_paths()
     urls = [request.build_absolute_uri(reverse(name)) for name in names]
     data_root = Path(settings.BASE_DIR) / "data"

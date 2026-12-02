@@ -29,7 +29,7 @@ class MigratedPublicRoutesTests(SimpleTestCase):
                 response = client.get(path, HTTP_HOST="localhost")
                 self.assertEqual(response.status_code, 200, response.content[:300])
 
-    def test_removed_work_pages_return_not_found(self):
+    def test_removed_work_pages_redirect(self):
         client = Client()
         paths = [
             "/work/website-development", "/work/real-estate",
@@ -39,7 +39,9 @@ class MigratedPublicRoutesTests(SimpleTestCase):
         ]
         for path in paths:
             with self.subTest(path=path):
-                self.assertEqual(client.get(path, HTTP_HOST="localhost").status_code, 404)
+                response = client.get(path, HTTP_HOST="localhost")
+                self.assertEqual(response.status_code, 301)
+                self.assertEqual(response["Location"], "/our-works")
 
     def test_retired_and_legacy_paths_redirect(self):
         client = Client()
@@ -192,6 +194,14 @@ class MigratedPublicRoutesTests(SimpleTestCase):
         }
         self.assertNotIn("/about", paths)
         self.assertIn("/services", paths)
+        self.assertIn("/our-works", paths)
+        self.assertIn("/blog", paths)
+        for removed_path in (
+            "/work/website-development", "/work/real-estate",
+            "/work/virtual-tours", "/work/digital-marketing",
+            "/work/content-creation", "/work/success-stories",
+        ):
+            self.assertNotIn(removed_path, paths)
 
     def test_login_route_throttles_repeated_bad_credentials(self):
         from apps.accounts.rate_limit import LOGIN_MAX_FAILURES
