@@ -11,16 +11,16 @@ from apps.website.models import LegacyRedirect, PageSeo
 
 
 def _known_paths():
-    paths = ["/", "/services", "/work/website-development", "/work/real-estate", "/work/virtual-tours", "/work/digital-marketing", "/work/content-creation", "/work/success-stories", "/our-works", "/ecommerce-websites", "/corporate-websites", "/custom-systems", "/about", "/contact", "/blog"]
+    paths = ["/", "/services", "/our-works", "/ecommerce-websites", "/corporate-websites", "/custom-systems", "/about", "/contact"]
     try:
         data = json.loads((Path(settings.BASE_DIR) / "data" / "page_seo_defaults.json").read_text(encoding="utf-8"))
         paths.extend(row.get("path", "") for row in data.get("pages", []) if row.get("path"))
     except (OSError, ValueError, TypeError):
         pass
-    for filename, key in (("case_studies.json", "studies"), ("custom_systems.json", "systems")):
+    for filename, key in (("custom_systems.json", "systems"),):
         try:
             data = json.loads((Path(settings.BASE_DIR) / "data" / filename).read_text(encoding="utf-8"))
-            paths.extend(("/work/success-stories/" if key == "studies" else "/custom-systems/") + row["slug"] for row in data.get(key, []) if row.get("slug"))
+            paths.extend("/custom-systems/" + row["slug"] for row in data.get(key, []) if row.get("slug"))
         except (OSError, ValueError, TypeError):
             pass
     return sorted(set(paths))
@@ -58,13 +58,6 @@ def admin_seo_seed(request):
         defaults = json.loads((Path(settings.BASE_DIR) / "data" / "page_seo_defaults.json").read_text(encoding="utf-8")).get("pages", [])
     except (OSError, ValueError, TypeError):
         defaults = []
-    try:
-        case_data = json.loads((Path(settings.BASE_DIR) / "data" / "case_studies.json").read_text(encoding="utf-8"))
-        for study in case_data.get("studies", []):
-            if isinstance(study, dict) and study.get("slug"):
-                defaults.append({"path": "/work/success-stories/" + study["slug"], "title": (study.get("title") or "") + " Case Study | AfriPixel", "description": study.get("excerpt", "")})
-    except (OSError, ValueError, TypeError):
-        pass
     created = updated = 0
     for row in defaults:
         path = _path(row.get("path")) if isinstance(row, dict) else ""

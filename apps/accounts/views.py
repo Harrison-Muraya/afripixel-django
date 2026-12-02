@@ -238,7 +238,7 @@ def admin_google_reviews(request):
         messages.success(request, "Google reviews cache cleared and data refreshed.")
     return render(request, "admin/google_reviews.html", {
         "status": debug_status(refresh=refresh),
-        "public_test_url": reverse("digital_marketing") + "#google-reviews",
+        "public_test_url": reverse("contact") + "#google-reviews",
     })
 
 

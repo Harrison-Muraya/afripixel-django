@@ -9,7 +9,7 @@ from django.utils.html import format_html
 from jinja2 import Environment, pass_context, select_autoescape
 
 _ROUTE_ARGS = {
-    "case_study_detail": {"slug"}, "custom_system_detail": {"slug"}, "blog_post": {"slug"},
+    "custom_system_detail": {"slug"},
     "admin_reset_password": {"token"}, "admin_user_edit": {"user_id"}, "admin_user_reset_password": {"user_id"},
     "admin_lead_detail": {"lead_id"}, "admin_blog_edit": {"post_id"}, "admin_blog_delete": {"post_id"},
     "admin_seo_edit": {"item_id"}, "admin_redirect_edit": {"item_id"}, "preview_afripixel_flow": {"subpath"},

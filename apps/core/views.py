@@ -31,17 +31,17 @@ def _noindex_paths():
 
 
 def sitemap_xml(request):
-    names = ["index", "services", "website_development", "real_estate", "virtual_tours", "digital_marketing", "content_creation", "success_stories", "our_works", "ecommerce_websites", "corporate_websites", "custom_systems", "about", "contact", "blog_index"]
+    names = ["index", "services", "our_works", "ecommerce_websites", "corporate_websites", "custom_systems", "about", "contact"]
     noindex = _noindex_paths()
     urls = [request.build_absolute_uri(reverse(name)) for name in names]
     data_root = Path(settings.BASE_DIR) / "data"
-    for filename, collection in (("case_studies.json", "studies"), ("custom_systems.json", "systems")):
+    for filename, collection in (("custom_systems.json", "systems"),):
         try:
             data = json.loads((data_root / filename).read_text(encoding="utf-8"))
             for item in data.get(collection, []):
                 slug = item.get("slug")
                 if slug:
-                    route = "case_study_detail" if collection == "studies" else "custom_system_detail"
+                    route = "custom_system_detail"
                     urls.append(request.build_absolute_uri(reverse(route, kwargs={"slug": slug})))
         except (OSError, ValueError, TypeError):
             continue

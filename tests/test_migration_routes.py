@@ -18,10 +18,7 @@ from apps.blog.sanitizer import sanitize_blog_html
 class MigratedPublicRoutesTests(SimpleTestCase):
     def test_public_pages_render(self):
         paths = [
-            "/", "/services", "/work/website-development", "/work/real-estate",
-            "/work/virtual-tours", "/work/digital-marketing", "/work/content-creation",
-            "/work/success-stories", "/work/success-stories/lekha-trading",
-            "/our-works", "/ecommerce-websites", "/corporate-websites",
+            "/", "/services", "/our-works", "/ecommerce-websites", "/corporate-websites",
             "/custom-systems", "/custom-systems/ticketing-system", "/about",
             "/contact", "/blog", "/robots.txt", "/sitemap.xml", "/favicon.ico", "/admin/login",
             "/admin/forgot-password",
@@ -31,6 +28,18 @@ class MigratedPublicRoutesTests(SimpleTestCase):
             with self.subTest(path=path):
                 response = client.get(path, HTTP_HOST="localhost")
                 self.assertEqual(response.status_code, 200, response.content[:300])
+
+    def test_removed_work_pages_return_not_found(self):
+        client = Client()
+        paths = [
+            "/work/website-development", "/work/real-estate",
+            "/work/virtual-tours", "/work/digital-marketing",
+            "/work/content-creation", "/work/success-stories",
+            "/work/success-stories/lekha-trading",
+        ]
+        for path in paths:
+            with self.subTest(path=path):
+                self.assertEqual(client.get(path, HTTP_HOST="localhost").status_code, 404)
 
     def test_retired_and_legacy_paths_redirect(self):
         client = Client()
@@ -46,7 +55,7 @@ class MigratedPublicRoutesTests(SimpleTestCase):
     def test_all_copied_templates_compile(self):
         root = Path(__file__).resolve().parents[1] / "templates"
         files = list(root.rglob("*.html"))
-        self.assertEqual(len(files), 63)
+        self.assertEqual(len(files), 56)
         for path in files:
             with self.subTest(template_bom=path.relative_to(root)):
                 self.assertFalse(path.read_bytes().startswith(b"\xef\xbb\xbf"))
@@ -125,19 +134,6 @@ class MigratedPublicRoutesTests(SimpleTestCase):
         systems = get_custom_systems()
         item = next(row for row in systems if row["slug"] == "ticketing-system")
         self.assertIn("/assets/img/custom-systems/ticketing-system/hero.jpg", item["video"]["poster_src"])
-
-    def test_case_study_has_seo_and_structured_data(self):
-        response = Client().get("/work/success-stories/lekha-trading", HTTP_HOST="localhost")
-        self.assertEqual(response.status_code, 200)
-        html = response.content.decode("utf-8")
-        match = re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
-        self.assertIsNotNone(match)
-        schema = json.loads(match.group(1))
-        types = {node.get("@type") for node in schema["@graph"]}
-        self.assertIn("Organization", types)
-        self.assertIn("WebPage", types)
-        self.assertIn("Article", types)
-        self.assertIn("Case Study | AfriPixel", html)
 
     @override_settings(SITE_BASE_PATH="/afripixel", FORCE_SCRIPT_NAME="/afripixel", STATIC_URL="/afripixel/assets/", MEDIA_URL="/afripixel/media/", SITE_URL="https://example.test", ALLOWED_HOSTS=["example.test"])
     def test_password_reset_email_uses_mounted_subpath(self):

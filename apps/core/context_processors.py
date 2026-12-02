@@ -64,25 +64,6 @@ def _media_url(request, value):
     return _absolute_url(request, relative)
 
 
-def _case_study_for_path(path, request):
-    prefix = "/work/success-stories/"
-    if not path.startswith(prefix):
-        return None
-    slug = path[len(prefix):].strip("/")
-    data = _json("case_studies.json", {})
-    studies = data.get("studies", []) if isinstance(data, dict) else []
-    study = next((row for row in studies if isinstance(row, dict) and row.get("slug") == slug), None)
-    if not study:
-        return None
-    study = dict(study)
-    for kind in ("hero", "card"):
-        image = study.get(f"{kind}_image_url") or study.get(f"{kind}_image") or ""
-        if image and not str(image).startswith(("http://", "https://")):
-            image = f"img/case-studies/{slug}/{str(image).lstrip('/')}"
-        study[f"{kind}_image_abs"] = _media_url(request, image)
-    return study
-
-
 def _iso_datetime(value):
     if not value:
         return None
@@ -181,21 +162,6 @@ def _schema_for_request(request, seo, study=None, post=None, default_image=""):
         if post.category:
             article["articleSection"] = post.category.name
         graph.extend([article, breadcrumbs([("Home", "/"), ("Blog", "/blog"), (post.title, article_path)])])
-    elif study:
-        article_path = f"/work/success-stories/{study['slug']}"
-        graph.extend([
-            {"@type": "Article", "@id": absolute(article_path + "#article"),
-             "mainEntityOfPage": {"@id": absolute(article_path + "#webpage")},
-             "headline": study.get("title", ""), "description": (study.get("excerpt") or "").strip(),
-             "url": absolute(article_path),
-             "author": {"@type": "Organization", "name": business},
-             "publisher": {"@type": "Organization", "name": business,
-                           "logo": {"@type": "ImageObject", "url": logo_url}},
-             "image": study.get("hero_image_abs") or study.get("card_image_abs") or logo_url,
-             "inLanguage": "en-KE"},
-            breadcrumbs([("Home", "/"), ("Success Stories", "/work/success-stories"),
-                         (study.get("title", ""), article_path)]),
-        ])
     elif endpoint == "blog_index":
         graph.append(breadcrumbs([("Home", "/"), ("Blog", "/blog")]))
     return {"@context": "https://schema.org", "@graph": graph}
@@ -206,16 +172,9 @@ def site_context(request):
     defaults = _json("page_seo_defaults.json", {}).get("pages", [])
     seo = next((dict(row) for row in defaults if isinstance(row, dict) and
                 (row.get("path", "").rstrip("/") or "/") == path), {})
-    study = _case_study_for_path(path, request)
     post = None
 
-    if study:
-        title = f"{study.get('title', '')} Case Study | AfriPixel"
-        description = (study.get("excerpt") or "").strip()
-        image = study.get("hero_image_abs") or study.get("card_image_abs")
-        seo = {"title": title, "description": description, "canonical_url": _absolute_url(request, path),
-               "og_title": title, "og_description": description, "og_image": image, "noindex": False}
-    elif path.startswith("/blog/") and path != "/blog" and legacy_database_exists():
+    if path.startswith("/blog/") and path != "/blog" and legacy_database_exists():
         try:
             from apps.blog.models import BlogPost
             post = BlogPost.objects.filter(slug=path.rsplit("/", 1)[-1], status="published").select_related("category").first()
@@ -252,7 +211,7 @@ def site_context(request):
         default_image = _absolute_url(request, "img/afripixel-logo.png")
     seo.setdefault("canonical_url", _absolute_url(request, path) if path != "/" else "")
     seo.setdefault("noindex", False)
-    schema = _schema_for_request(request, seo, study=study, post=post, default_image=default_image)
+    schema = _schema_for_request(request, seo, post=post, default_image=default_image)
 
     logo_cfg = _json("client_logos.json", {})
     logo_dir = str(logo_cfg.get("static_dir") or "img/clients").replace("\\", "/").strip("/")
